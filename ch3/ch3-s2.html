@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§2 線性相關與線性無關的向量組 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch3.html">第三章</a>
+    <a href="ch3-s1.html">§1</a>
+    <a href="ch3-s2.html">§2</a>
+    <a href="ch3-s3.html">§3</a>
+    <a href="ch3-s4.html">§4</a>
+    <a href="ch3-s5.html">§5</a>
+    <a href="ch3-s6.html">§6</a>
+    <a href="ch3-s7.html">§7</a>
+    <a href="ch3-s8.html">§8</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§2 線性相關與線性無關</h2>
+    <div class="crumb">Linearly dependent and independent vector systems</div>
+    <ul>
+      <li><a href="ch3.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch3-s1.html">§1 <i>n</i> 維向量空間</a></li>
+      <li class="current"><a href="ch3-s2.html">§2 線性相關與線性無關</a></li>
+      <li><a href="#ex32">習題 3.2 Exercises</a></li>
+      <li><a href="ch3-s3.html">§3 向量組的秩</a></li>
+      <li><a href="ch3-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§2 線性相關與線性無關的向量組</h1>
+      <p class="page-subtitle">Linearly dependent and linearly independent vector systems <span class="en">（書頁 72–81）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 從幾何空間受到啟發 <span class="en">Inspired by geometric space</span></h2>
+      <p>在上一節中，我們把線性方程組有沒有解的問題歸結為：常數項列向量能不能由係數矩陣的列向量組線性表出。如何研究 $K^n$ 中一個向量能不能由一個向量組線性表出呢？</p>
+      <p>實數域 $\mathbb{R}$ 上的 3 維向量空間 $\mathbb{R}^3$ 的元素是 3 元有序實數組。在幾何空間（由所有以原點為起點的向量組成）中，取定坐標系後，每個 3 元有序實數組表示一個向量，因此可以把 $\mathbb{R}^3$ 看成幾何空間。</p>
+      <p>幾何空間中，設 $\alpha_1,\alpha_2$ <strong>不共線</strong> <span class="en">(non-collinear)</span>。如果 $\alpha_3$ 可以由 $\alpha_1,\alpha_2$ 線性表出，則 $\alpha_1,\alpha_2,\alpha_3$ <strong>共面</strong> <span class="en">(coplanar)</span>；如果 $\alpha_4$ 不能由 $\alpha_1,\alpha_2$ 線性表出，則 $\alpha_1,\alpha_2,\alpha_4$ 不共面（見書中圖 3-1）。從解析幾何知道：</p>
+      <ul>
+        <li>$\alpha_1,\alpha_2,\alpha_3$ 共面的充分必要條件是：有<strong>不全為零</strong> <span class="en">(not all zero)</span>的實數 $k_1,k_2,k_3$ 使得 $k_1\alpha_1+k_2\alpha_2+k_3\alpha_3=0$。</li>
+        <li>$\alpha_1,\alpha_2,\alpha_4$ 不共面的充分必要條件是：從 $k_1\alpha_1+k_2\alpha_2+k_4\alpha_4=0$ 可以推出 $k_1=0,\;k_2=0,\;k_4=0$。</li>
+      </ul>
+      <p>從幾何空間的例子受到啟發，在 $K^n$ 中為了研究一個向量能不能由一個向量組線性表出，就需要研究上述兩種類型的向量組。</p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 定義 <span class="en">Definitions</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 1</span> <span class="en">Definition 1</span></div>
+        <p>$K^n$ 中向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s\;(s\geq1)$ 稱為是<strong>線性相關的</strong> <span class="en">(linearly dependent)</span>，如果存在 <i>K</i> 中<strong>不全為零</strong>的數 $k_1,k_2,\cdots,k_s$ 使得</p>
+        $$k_1\alpha_1+k_2\alpha_2+\cdots+k_s\alpha_s=0.$$
+      </div>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 2</span> <span class="en">Definition 2</span></div>
+        <p>$K^n$ 中向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s\;(s\geq1)$ 如果不是線性相關的，則稱為<strong>線性無關的</strong> <span class="en">(linearly independent)</span>。即：如果從 $k_1\alpha_1+k_2\alpha_2+\cdots+k_s\alpha_s=0$ 可以推出所有係數 $k_1,k_2,\cdots,k_s$ 全為 0，則稱向量組線性無關。</p>
+      </div>
+      <p>根據定義 1、定義 2 以及解析幾何的結論：幾何空間中，共面的三個向量是線性相關的，不共面的三個向量是線性無關的；共線的兩個向量是線性相關的，不共線的兩個向量是線性無關的。</p>
+
+      <h2 class="sec">簡單例子 <span class="en">Simple examples</span></h2>
+      <ul>
+        <li>（1）包含<strong>零向量</strong> <span class="en">(zero vector)</span>的向量組一定線性相關：因為 $1\cdot0+0\alpha_2+\cdots+0\alpha_s=0$。</li>
+        <li>（2）單個向量 $\alpha$ 線性相關 $\iff$ 存在 $k\neq0$ 使得 $k\alpha=0$ $\iff$ $\alpha=0$。由此立即得出：單個向量 $\alpha$ 線性無關 $\iff\alpha\neq0$。</li>
+        <li>（3）在 $K^n$ 中，向量組 $\varepsilon_1=(1,0,\cdots,0)'$，$\varepsilon_2=(0,1,0,\cdots,0)'$，$\cdots$，$\varepsilon_n=(0,\cdots,0,1)'$ 是線性無關的。<strong>證明：</strong>設 $k_1\varepsilon_1+k_2\varepsilon_2+\cdots+k_n\varepsilon_n=0$，按分量比較即得 $(k_1,k_2,\cdots,k_n)'=(0,0,\cdots,0)'$，從而所有 $k_i=0$。這個向量組稱為 $K^n$ 的<strong>標準基</strong> <span class="en">(standard basis)</span>（見 §8）。</li>
+      </ul>
+
+      <h2 class="sec"><span class="tag tag-pingzhu">評註</span> 相關與無關的本質區別：四個 viewpoints <span class="en">Four characterizations</span></h2>
+      <p><strong>1. 從線性組合看。</strong>向量組 $\alpha_1,\cdots,\alpha_s\;(s\geq1)$ 線性相關 $\iff$ 它們有<strong>係數不全為零</strong>的線性組合等於零向量；線性無關 $\iff$ 它們只有係數全為零的線性組合才會等於零向量。</p>
+      <p><strong>2. 從線性表出看。</strong>向量組 $\alpha_1,\cdots,\alpha_s\;(s\geq2)$ 線性相關 $\iff$ 其中<strong>至少有一個向量可以由其餘向量線性表出</strong>；線性無關 $\iff$ 其中<strong>每一個向量都不能由其餘向量線性表出</strong>。</p>
+      <p><strong>證明（必要性的思路）：</strong>設向量組線性相關，有不全為零的 $k_1,\cdots,k_s$ 使得 $\sum k_i\alpha_i=0$。設 $k_i\neq0$，則</p>
+      $$\alpha_i=-\frac{k_1}{k_i}\alpha_1-\cdots-\frac{k_{i-1}}{k_i}\alpha_{i-1}-\frac{k_{i+1}}{k_i}\alpha_{i+1}-\cdots-\frac{k_s}{k_i}\alpha_s,$$
+      <p>這表明 $\alpha_i$ 可以由其餘向量線性表出。充分性：設某個 $\alpha_j$ 可由其餘向量表出，移項得到一個係數中至少有一個 $-1\neq0$ 的零線性組合，故相關。</p>
+      <p><strong>3. 從齊次線性方程組看。</strong>列向量組 $\alpha_1,\cdots,\alpha_s\;(s\geq1)$ 線性相關 $\iff$ 齊次線性方程組 $x_1\alpha_1+x_2\alpha_2+\cdots+x_s\alpha_s=0$ <strong>有非零解</strong> <span class="en">(has a nonzero solution)</span>；線性無關 $\iff$ 該方程組<strong>只有零解</strong> <span class="en">(has only the zero solution)</span>。</p>
+      <p><strong>4. 從行列式看。</strong>$n$ 個 $n$ 維列向量 $\alpha_1,\cdots,\alpha_n$ 線性相關 $\iff$ 以它們為列向量組的矩陣的<strong>行列式</strong> <span class="en">(determinant)</span>等於零；線性無關 $\iff$ 行列式不等於零。由於行向量組 $\alpha_1',\cdots,\alpha_n'$ 線性相關當且僅當列向量組 $A'$ 線性相關，並且 $|A|=|A'|$，因此對行向量組也有同樣的結論。</p>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> 例題 <span class="en">Worked examples</span></h2>
+      <div class="box example">
+        <div class="box-title"><span class="tag tag-shifan">例 1</span> <span class="en">Example 1</span></div>
+        <p>證明：如果向量組的一個<strong>部分組</strong> <span class="en">(partial system / subset)</span>線性相關，則整個向量組也線性相關。</p>
+        <p><strong>證明：</strong>設 $\alpha_1,\cdots,\alpha_t$ 是向量組 $\alpha_1,\cdots,\alpha_t,\alpha_{t+1},\cdots,\alpha_s$ 的一個部分組，且線性相關，則有不全為零的 $k_1,\cdots,k_t$ 使得 $k_1\alpha_1+\cdots+k_t\alpha_t=0$。從而有</p>
+        $$k_1\alpha_1+\cdots+k_t\alpha_t+0\alpha_{t+1}+\cdots+0\alpha_s=0.$$
+        <p>由於 $k_1,\cdots,k_t,0,\cdots,0$ 不全為零，因此整個向量組線性相關。</p>
+        <p>由例 1 立即得到：<strong>如果向量組線性無關，則它的任何一個部分組也線性無關。</strong></p>
+      </div>
+      <div class="box example">
+        <div class="box-title"><span class="tag tag-shifan">例 2</span> <span class="en">Example 2</span></div>
+        <p>證明：如果向量組 $\alpha_1,\alpha_2,\alpha_3$ 線性無關，則向量組 $\alpha_1+\alpha_2,\;\alpha_2+\alpha_3,\;\alpha_3+\alpha_1$ 也線性無關。</p>
+        <p><strong>證明：</strong>設 $k_1(\alpha_1+\alpha_2)+k_2(\alpha_2+\alpha_3)+k_3(\alpha_3+\alpha_1)=0$，整理得</p>
+        $$\begin{cases}(k_1+k_3)\alpha_1+(k_1+k_2)\alpha_2+(k_2+k_3)\alpha_3=0.\end{cases}$$
+        <p>已知 $\alpha_1,\alpha_2,\alpha_3$ 線性無關，於是 $k_1+k_3=0$，$k_1+k_2=0$，$k_2+k_3=0$。這個齊次方程組的係數行列式</p>
+        $$\begin{vmatrix}1&0&1\\ 1&1&0\\ 0&1&1\end{vmatrix}=2\neq0,$$
+        <p>因此只有零解，即 $k_1=k_2=k_3=0$，從而新向量組線性無關。</p>
+      </div>
+      <div class="box example">
+        <div class="box-title"><span class="tag tag-shifan">例 3</span> <span class="en">Example 3</span></div>
+        <p>判斷下列向量組是線性相關還是線性無關？如果相關，試找出一個向量，使得它可以由其餘向量線性表出，並寫出的一種表達式。</p>
+        <p><strong>解（1）：</strong>考慮齊次方程組 $x_1\alpha_1+x_2\alpha_2+x_3\alpha_3=0$，把係數矩陣經初等行變換化成階梯形矩陣：</p>
+        <p class="flow">
+        $$\begin{bmatrix}1&2&3\\ -2&5&4\\ 0&-1&1\\ 3&0&2\end{bmatrix}\rightarrow\begin{bmatrix}1&2&3\\ 0&9&10\\ 0&-1&1\\ 0&-6&-7\end{bmatrix}\rightarrow\begin{bmatrix}1&2&3\\ 0&-1&1\\ 0&0&1\\ 0&0&0\end{bmatrix}.$$
+        </p>
+        <p>階梯形矩陣的非零行個數 3 等於未知量個數，因此方程組只有零解，從而向量組線性無關。</p>
+        <p><strong>（2）：</strong>方程個數 3 小於未知量個數 4，必有非零解，故向量組線性相關。求一般解：$x_1=-2x_4$，$x_2=-x_4$，$x_3=x_4$（$x_4$ 是自由未知量）。令 $x_4=-1$，得解 $(2,1,-1,-1)'$，於是</p>
+        $$2\alpha_1+\alpha_2-\alpha_3-\alpha_4=0,\qquad\alpha_4=2\alpha_1+\alpha_2-\alpha_3.$$
+        <p><strong>（3）：</strong>由於 $a,b,c$ 兩兩不同，范德蒙行列式 $\begin{vmatrix}1&1&1\\ a&b&c\\ a^2&b^2&c^2\end{vmatrix}\neq0$，從而向量組線性無關。</p>
+      </div>
+      <div class="box example">
+        <div class="box-title"><span class="tag tag-shifan">例 4</span> <span class="en">Example 4 — 延伸組與縮短組</span></div>
+        <p>設 3 維向量組 $\alpha_1,\alpha_2,\alpha_3$ 線性無關。把每個向量都添上 2 個分量，得到的 5 維向量組 $\widetilde{\alpha_1},\widetilde{\alpha_2},\widetilde{\alpha_3}$ 也線性無關。稱 $\widetilde{\alpha_1},\widetilde{\alpha_2},\widetilde{\alpha_3}$ 為 $\alpha_1,\alpha_2,\alpha_3$ 的<strong>延伸組</strong> <span class="en">(extended system)</span>；反過來，$\alpha_1,\alpha_2,\alpha_3$ 稱為 $\widetilde{\alpha_1},\widetilde{\alpha_2},\widetilde{\alpha_3}$ 的<strong>縮短組</strong> <span class="en">(reduced system)</span>。</p>
+        <p><strong>證明思路：</strong>$\alpha_1,\alpha_2,\alpha_3$ 線性無關 $\Rightarrow$ 3 元齊次方程組 $x_1\alpha_1'+x_2\alpha_2'+x_3\alpha_3'=0$（方程也是 3 個）只有零解 $\Rightarrow$ 5 元齊次方程組（方程個數仍是 3）只有零解（否則 3 元方程組也有非零解，矛盾）$\Rightarrow$ 延伸組線性無關。</p>
+        <p>用同樣方法可證：如果 $n$ 維向量組線性無關，把每個向量都添上 $m$ 個分量（所添分量的位置對每個向量都一樣），則得到的 $n+m$ 維向量組也線性無關。由此立即得出：</p>
+        <ul>
+          <li>如果向量組線性無關，則它的<strong>延伸組</strong>也線性無關；</li>
+          <li>如果向量組線性相關，則它的<strong>縮短組</strong>也線性相關。</li>
+        </ul>
+      </div>
+
+      <h2 class="sec">命題 1 與推論 2 <span class="en">Proposition 1 and Corollary 2</span></h2>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">命題 1</span> <span class="en">Proposition 1</span></div>
+        <p>設向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 線性無關，則向量 $\beta$ 可以由 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 線性表出的<strong>充分必要條件</strong> <span class="en">(necessary and sufficient condition)</span>是：$\alpha_1,\alpha_2,\cdots,\alpha_s,\beta$ 線性相關。</p>
+        <p><strong>證明：</strong>必要性是顯然的。下證充分性。設 $\alpha_1,\cdots,\alpha_s,\beta$ 線性相關，則有不全為零的 $k_1,\cdots,k_s,l$ 使得</p>
+        $$k_1\alpha_1+\cdots+k_s\alpha_s+l\beta=0.\qquad(9)$$
+        <p>假如 $l=0$，則 $k_1,\cdots,k_s$ 不全為 0，並且從 (9) 式得 $k_1\alpha_1+\cdots+k_s\alpha_s=0$，於是 $\alpha_1,\cdots,\alpha_s$ 線性相關，與已知矛盾。因此 $l\neq0$，從 (9) 式得</p>
+        $$\beta=-\frac{k_1}{l}\alpha_1-\frac{k_2}{l}\alpha_2-\cdots-\frac{k_s}{l}\alpha_s.\qquad\blacksquare$$
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-tuilun">推論 2</span> <span class="en">Corollary 2</span></div>
+        <p>設向量組 $\alpha_1,\cdots,\alpha_s$ 線性無關，則向量 $\beta$ <strong>不能</strong>由 $\alpha_1,\cdots,\alpha_s$ 線性表出的充分必要條件是：$\alpha_1,\cdots,\alpha_s,\beta$ 線性無關。</p>
+      </div>
+      <p>命題 1 和推論 2 解決了當向量組線性無關時，$\beta$ 能不能由它線性表出的問題：若 $\alpha_1,\cdots,\alpha_s,\beta$ 線性相關，則 $\beta$ 可以由 $\alpha_1,\cdots,\alpha_s$ 線性表出；若它們線性無關，則不能。我們還需要研究當向量組<strong>線性相關</strong>時，$\beta$ 能不能由它線性表出的問題——這在下一節（向量組的秩）來研究。</p>
+
+      <h2 class="sec" id="ex32">習題 3.2 <span class="en">Exercises 3.2</span></h2>
+      <div class="exercise">
+        <ol>
+          <li>下述說法對嗎？為什麼？<br><span class="en-inline">Are the following statements correct? Why?</span>
+            <ol type="1">
+              <li>「向量組 $\alpha_1,\cdots,\alpha_s$，如果有全為零的數 $k_1,\cdots,k_s$ 使得 $k_1\alpha_1+\cdots+k_s\alpha_s=0$，則向量組線性無關。」</li>
+              <li>「如果有一組<strong>不全為零</strong>的數 $k_1,\cdots,k_s$ 使得 $k_1\alpha_1+k_1\alpha_2+\cdots+k_s\alpha_s\neq0$，則 $\alpha_1,\cdots,\alpha_s$ 線性無關。」</li>
+              <li>「若向量組 $\alpha_1,\cdots,\alpha_s\;(s\geq2)$ 線性相關，則其中每一個向量都可以由其餘向量線性表出。」</li>
+            </ol>
+          </li>
+          <li>判斷下列向量組是線性相關還是線性無關？如果線性相關，試找出一個向量，使得它可以由其餘向量線性表出，並且寫出它的一種表達式。<br><span class="en-inline">Decide dependence/independence; if dependent, exhibit one vector as a combination of the others.</span></li>
+          <li>證明：幾何空間中任意 4 個向量都線性相關。<br><span class="en-inline">Show any 4 vectors in geometric space are linearly dependent.</span></li>
+          <li>（帶 * 題）證明：$K^n$ 中，任意 $n+1$ 個向量都線性相關。<br><span class="en-inline">Show any <i>n</i>+1 vectors in <i>K</i><sup><i>n</i></sup> are linearly dependent.</span></li>
+          <li>證明：如果向量組 $\alpha_1,\alpha_2,\alpha_3$ 線性無關，則向量組 $2\alpha_1+\alpha_2,\;\alpha_2+5\alpha_3,\;4\alpha_3+3\alpha_1$ 也線性無關。<br><span class="en-inline">Show the new system built from <i>&alpha;</i><sub>1</sub>, <i>&alpha;</i><sub>2</sub>, <i>&alpha;</i><sub>3</sub> is independent.</span></li>
+          <li>設向量組 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 線性無關，判斷向量組 $\alpha_1+\alpha_2,\;\alpha_2+\alpha_3,\;\alpha_3+\alpha_4,\;\alpha_4+\alpha_1$ 是否線性無關？<br><span class="en-inline">Decide whether the cyclic-sum system is independent.</span></li>
+          <li>（帶 * 題）證明：如果向量 $\beta$ 可以由向量組 $\alpha_1,\cdots,\alpha_s$ 線性表出，則表出方式惟一的充分必要條件是 $\alpha_1,\cdots,\alpha_s$ 線性無關。<br><span class="en-inline">Show the representation of <i>&beta;</i> is unique iff <i>&alpha;</i><sub>1</sub>,...,<i>&alpha;<sub>s</sub></i> are independent.</span></li>
+          <li>（帶 * 題）設向量組 $\alpha_1,\cdots,\alpha_s$ 線性無關，$\beta=b_1\alpha_1+\cdots+b_s\alpha_s$。如果對於某個 $b_i\neq0$，則用 $\beta$ 替換 $\alpha_i$ 以後得到的向量組也線性無關。<br><span class="en-inline">Replacing one vector by a combination with nonzero coefficient preserves independence.</span></li>
+          <li>（帶 * 題）設 $a_1,a_2,\cdots,a_r$ 是兩兩不同的數，$r\leq n$。令
+          $$\alpha_1=\begin{bmatrix}1\\ a_1\\ \vdots\\ a_1^{\,n-1}\end{bmatrix},\quad
+          \alpha_2=\begin{bmatrix}1\\ a_2\\ \vdots\\ a_2^{\,n-1}\end{bmatrix},\quad\cdots,\quad
+          \alpha_r=\begin{bmatrix}1\\ a_r\\ \vdots\\ a_r^{\,n-1}\end{bmatrix}.$$
+          證明：$\alpha_1,\alpha_2,\cdots,\alpha_r$ 是線性無關的。<br><span class="en-inline">Show these Vandermonde-type vectors are linearly independent.</span></li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch3-s1.html"><span class="dir">上一頁 previous</span>§1 <i>n</i> 維向量空間</a>
+        <a href="ch3-s3.html"><span class="dir">下一頁 next</span>§3 向量組的秩</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

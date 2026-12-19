@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§8 基·維數 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch3.html">第三章</a>
+    <a href="ch3-s1.html">§1</a>
+    <a href="ch3-s2.html">§2</a>
+    <a href="ch3-s3.html">§3</a>
+    <a href="ch3-s4.html">§4</a>
+    <a href="ch3-s5.html">§5</a>
+    <a href="ch3-s6.html">§6</a>
+    <a href="ch3-s7.html">§7</a>
+    <a href="ch3-s8.html">§8</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§8 基·維數</h2>
+    <div class="crumb">Basis and dimension</div>
+    <ul>
+      <li><a href="ch3.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch3-s7.html">§7 非齊次方程組解集的結構</a></li>
+      <li class="current"><a href="ch3-s8.html">§8 基·維數</a></li>
+      <li><a href="#ex38">習題 3.8 Exercises</a></li>
+      <li><a href="ch3-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§8 基·維數</h1>
+      <p class="page-subtitle">Basis and dimension <span class="en">（書頁 112–116）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 從基礎解系到基 <span class="en">From fundamental systems to bases</span></h2>
+      <p>數域 $K$ 上 $n$ 元齊次線性方程組</p>
+      <div class="eqno">
+        <div>$$x_1\alpha_1+x_2\alpha_2+\cdots+x_n\alpha_n=0 \tag{1}$$</div>
+      </div>
+      <p>的解集 $W$ 是 $K^n$ 的一個子空間。當方程組 (1) 有非零解時，它有一個基礎解系 $\eta_1,\eta_2,\cdots,\eta_t$。此時</p>
+      <div class="eqno">
+        <div>$$W=\{k_1\eta_1+k_2\eta_2+\cdots+k_t\eta_t\mid k_1,k_2,\cdots,k_t\in K\}. \tag{2}$$</div>
+      </div>
+      <p>(2) 式表明解空間 $W$ 完全被基礎解系 $\eta_1,\eta_2,\cdots,\eta_t$ 決定。而方程組 (1) 的基礎解系 $\eta_1,\eta_2,\cdots,\eta_t$ 是 $W$ 中滿足下述兩個條件的向量組：</p>
+      <p>1° $\eta_1,\eta_2,\cdots,\eta_t$ 線性無關；<br>
+      2° $W$ 中每一個向量可以由 $\eta_1,\eta_2,\cdots,\eta_t$ 線性表出。</p>
+      <p>由上述受到啟發，為了研究 $K^n$ 的一個子空間 $U$ 的結構，應當引進像齊次線性方程組的基礎解系那樣的抽象概念。</p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 子空間的基與維數 <span class="en">Basis and dimension of a subspace</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 1</span> <span class="en">Definition 1</span></div>
+        <p>設 $U$ 是 $K^n$ 的一個子空間，$U$ 中的向量組 $\alpha_1,\alpha_2,\cdots,\alpha_r$ 如果滿足下述兩個條件：</p>
+        <p>1° $\alpha_1,\alpha_2,\cdots,\alpha_r$ 線性無關；<br>
+        2° $U$ 中每一個向量都可以由 $\alpha_1,\alpha_2,\cdots,\alpha_r$ 線性表出，</p>
+        <p>則稱 $\alpha_1,\alpha_2,\cdots,\alpha_r$ 是 $U$ 的一個<strong>基</strong> <span class="en">(basis)</span>。</p>
+      </div>
+      <p>於是，如果 $\eta_1,\eta_2,\cdots,\eta_t$ 是齊次線性方程組 (1) 的一個基礎解系，則 $\eta_1,\eta_2,\cdots,\eta_t$ 是解空間 $W$ 的一個基。</p>
+      <p>由於 $\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n$（單位坐標向量 <span class="en">(standard unit vectors)</span>）線性無關，並且 $K^n$ 中每一個向量 $\alpha=(a_1,a_2,\cdots,a_n)'$ 可以由 $\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n$ 線性表出，即</p>
+      <div class="eqno">
+        <div>$$\alpha=a_1\varepsilon_1+a_2\varepsilon_2+\cdots+a_n\varepsilon_n, \tag{3}$$</div>
+      </div>
+      <p>因此 $\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n$ 是 $K^n$ 的一個基，稱它為 $K^n$ 的<strong>標準基</strong> <span class="en">(standard basis)</span>。</p>
+      <p>幾何空間中，任取三個不共面的向量 $\alpha_1,\alpha_2,\alpha_3$。由於任一向量 $\beta$ 可以由 $\alpha_1,\alpha_2,\alpha_3$ 線性表出，並且 $\alpha_1,\alpha_2,\alpha_3$ 線性無關，因此 $\alpha_1,\alpha_2,\alpha_3$ 是幾何空間的一個基。</p>
+      <p>$K^n$ 的每一個非零子空間 $U$ 都有一個基（證明可看丘維聲編著《高等代數（上册）》第 102 頁）。從這個證明過程還可以看出：從 $U$ 的任意一個非零向量出發，可以扩充成 <span class="en">(extend)</span> $U$ 的一個基。</p>
+
+      <h2 class="sec"><span class="tag tag-dingli">定理 1</span> 基的向量個數是定義好的 <span class="en">All bases of a subspace have the same size</span></h2>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 1</span> <span class="en">Theorem 1</span></div>
+        <p>$K^n$ 的非零子空間 $U$ 的任意兩個基所含向量的個數相等。</p>
+        <p><strong>證明：</strong>設 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 與 $\beta_1,\beta_2,\cdots,\beta_t$ 是子空間 $U$ 的任意兩個基。由基的定義，它們線性無關，並且可以互相線性表出（從而等價），因此它們所含向量的個數相等。$\blacksquare$</p>
+      </div>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 2</span> <span class="en">Definition 2</span></div>
+        <p>設 $U$ 是 $K^n$的一個非零子空間，$U$ 的一個基所含向量的個數稱為 $U$ 的<strong>維數</strong> <span class="en">(dimension)</span>，記作 $\dim_K U$，或者簡記作 $\dim U$。零子空間的維數規定為 0。</p>
+      </div>
+      <p>由於 $\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n$ 是 $K^n$ 的一個基，因此 $\dim K^n=n$。這就是為什麼我們把 $K^n$ 稱為 $n$ 維向量空間的原因。</p>
+      <p>幾何空間中，任意三個不共面的向量是它的一個基，因此幾何空間是 3 維的空間。對於過原點的一個平面 $\pi$，它的兩個不共線向量是 $\pi$ 的一個基，因此過原點的平面 $\pi$ 是 2 維的子空間。對於過原點的一條直線 $L$，它的一個方向向量是 $L$ 的一個基，因此過原點的直線 $L$ 是 1 維的子空間。</p>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">重要公式</span> <span class="en">Key formula</span></div>
+        <p>數域 $K$ 上 $n$ 元齊次線性方程組有非零解時，它的解空間 $W$ 的每一個基所含向量的個數為 $n-\mathrm{rank}(A)$，其中 $A$ 是方程組的係數矩陣。因此解空間 $W$ 的維數為</p>
+        <div class="eqno">
+          <div>$$\boxed{\dim W=n-\mathrm{rank}(A).}$$</div>
+          <span class="no">(4)</span>
+        </div>
+        <p>若 $n$ 元齊次線性方程組只有零解，則 $\mathrm{rank}(A)=n$，於是此時 (4) 式也成立。$n$ 元齊次線性方程組的解空間 $W$ 的維數公式 (4) 是非常有用的公式，它在許多問題的研究中起著關鍵作用。</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-pingzhu">評註</span> 坐標的唯一性 <span class="en">Uniqueness of representation and coordinates</span></h2>
+      <p>基對於決定子空間的結構起了十分重要的作用。如果知道了子空間 $U$ 的一個基 $\alpha_1,\alpha_2,\cdots,\alpha_r$，那麼 $U$ 中每一個向量 $\alpha$ 可以由 $\alpha_1,\alpha_2,\cdots,\alpha_r$ 線性表出，並且<strong>表出的方式是惟一的</strong>。理由如下：</p>
+      <p>假如 $\alpha$ 由基 $\alpha_1,\alpha_2,\cdots,\alpha_r$ 表出的方式有兩種：</p>
+      $$\alpha=a_1\alpha_1+a_2\alpha_2+\cdots+a_r\alpha_r,\qquad \alpha=b_1\alpha_1+b_2\alpha_2+\cdots+b_r\alpha_r,$$
+      <p>把上面兩個式子相減得</p>
+      $$(a_1-b_1)\alpha_1+(a_2-b_2)\alpha_2+\cdots+(a_r-b_r)\alpha_r=0.\tag{5}$$
+      <p>由於 $\alpha_1,\alpha_2,\cdots,\alpha_r$ 線性無關，因此由 (5) 式得</p>
+      $$a_1-b_1=0,\quad a_2-b_2=0,\quad\cdots,\quad a_r-b_r=0,$$
+      <p>從而 $\alpha$ 由基 $\alpha_1,\alpha_2,\cdots,\alpha_r$ 線性表出的方式惟一，其中組成的有序數組 $(a_1,a_2,\cdots,a_r)$ 稱為 $\alpha$ 在基 $\alpha_1,\alpha_2,\cdots,\alpha_r$ 下的<strong>坐標</strong> <span class="en">(coordinates)</span>。</p>
+
+      <h2 class="sec">生成子空間·列空間·行空間 <span class="en">Span; column space; row space</span></h2>
+      <p>數域 $K$ 上 $n$ 元齊次線性方程組 (1) 有非零解時，它的解集 $W=\{k_1\eta_1+\cdots+k_t\eta_t\}$，其中 $\eta_1,\cdots,\eta_t$ 是基礎解系。我們又知道解集 $W$ 是 $K^n$ 的一個子空間。從這看出，$\eta_1,\eta_2,\cdots,\eta_t$ 的所有線性組合組成的集合 $W$ 是 $K^n$ 的一個子空間。對於 $K^n$ 的任意一個向量組是否也有類似的結論？</p>
+      <p>設 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 是 $K^n$ 的任意一個向量組，令</p>
+      <div class="eqno">
+        <div>$$U=\{k_1\alpha_1+k_2\alpha_2+\cdots+k_s\alpha_s\mid k_1,k_2,\cdots,k_s\in K\}. \tag{6}$$</div>
+      </div>
+      <p>顯然，$0\in U$。由於</p>
+      <p class="flow">
+      $$(k_1\alpha_1+\cdots+k_s\alpha_s)+(l_1\alpha_1+\cdots+l_s\alpha_s)=(k_1+l_1)\alpha_1+\cdots+(k_s+l_s)\alpha_s,$$
+      $$c(k_1\alpha_1+\cdots+k_s\alpha_s)=(ck_1)\alpha_1+\cdots+(ck_s)\alpha_s,$$
+      </p>
+      <p>因此 $U$ 對於加法和數量乘法封閉，從而 $U$ 是 $K^n$ 的一個子空間。我們把 $U$ 稱為由 $\alpha_1,\alpha_2,\cdots,\alpha_s$ <strong>生成的子空間</strong> <span class="en">(the subspace generated (spanned) by)</span>，記作</p>
+      $$\langle\alpha_1,\alpha_2,\cdots,\alpha_s\rangle.$$
+      <p>設數域 $K$ 上 $n$ 元齊次線性方程組 (1) 的一個基礎解系是 $\eta_1,\eta_2,\cdots,\eta_t$，則方程組 (1) 的解空間 $W$ 是由 $\eta_1,\eta_2,\cdots,\eta_t$ 生成的子空間，即</p>
+      $$W=\langle\eta_1,\eta_2,\cdots,\eta_t\rangle.$$
+      <p>設 $U=\langle\alpha_1,\alpha_2,\cdots,\alpha_s\rangle$。設 $\alpha_{i_1},\alpha_{i_2},\cdots,\alpha_{i_r}$ 是向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 的一個極大線性無關組。由於 $U$ 中每一個向量 $\beta$ 可以由 $\alpha_1,\cdots,\alpha_s$ 線性表出，又 $\alpha_1,\cdots,\alpha_s$ 與它的極大線性無關組等價，因此 $\beta$ 可以由 $\alpha_{i_1},\cdots,\alpha_{i_r}$ 線性表出。從而 $\alpha_{i_1},\cdots,\alpha_{i_r}$ 是 $U$ 的一個基。這證明了下述結論：</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 2</span> <span class="en">Theorem 2</span></div>
+        <p>$K^n$ 中向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 的一個極大線性無關組是子空間 $U=\langle\alpha_1,\alpha_2,\cdots,\alpha_s\rangle$ 的一個基，從而</p>
+        $$\mathrm{rank}\{\alpha_1,\alpha_2,\cdots,\alpha_s\}=\dim\langle\alpha_1,\alpha_2,\cdots,\alpha_s\rangle.\ \blacksquare$$
+      </div>
+      <p>定理 2 告訴我們：<strong>向量組的秩等於由它生成的子空間的維數</strong>。</p>
+      <p>數域 $K$ 上 $s\times n$ 矩陣 $A$ 的列向量組 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 生成的子空間稱為 $A$ 的<strong>列空間</strong> <span class="en">(column space)</span>；$A$ 的行向量組 $\gamma_1,\gamma_2,\cdots,\gamma_s$ 生成的子空間稱為 $A$ 的<strong>行空間</strong> <span class="en">(row space)</span>。據定理 2 得：矩陣 $A$ 的列秩等於它的列空間的維數；矩陣 $A$ 的行秩等於它的行空間的維數。由於 $A$ 的列秩等於行秩，因此 $A$ 的列空間的維數等於它的行空間的維數。注意 $A$ 的列空間是 $K^s$ 的子空間，而 $A$ 的行空間是 $K^n$ 的子空間，它們的維數竟然一樣！</p>
+
+      <h2 class="sec" id="ex38">習題 3.8</h2>
+      <div class="exercise">
+        <ol>
+          <li>設 $r<n$，令 <span class="en-inline">Let $r<n$ and set</span>
+            $$U=\{(a_1,a_2,\cdots,a_r,0,\cdots,0)'\mid a_i\in K,\ i=1,2,\cdots,r\},$$
+            <p>說明 $U$ 是 $K^n$ 的一個子空間，並且求 $U$ 的一個基和維數。<span class="en-inline">Show that $U$ is a subspace of $K^n$, and find a basis and the dimension of $U$.</span></p>
+          </li>
+          <li>證明：$K^n$ 中的向量組 <span class="en-inline">Prove that the vector system</span>
+            $$\alpha_1=\begin{bmatrix}1\\0\\ \vdots\\ 0\end{bmatrix},\quad \alpha_2=\begin{bmatrix}1\\1\\ \vdots\\ 0\end{bmatrix},\quad\cdots,\quad \alpha_n=\begin{bmatrix}1\\1\\ \vdots\\ 1\end{bmatrix}$$
+            <p>是 $K^n$ 的一個基。<span class="en-inline">is a basis of $K^n$.</span></p>
+          </li>
+          <li>在 $K^4$ 中，求下述向量組生成的子空間的一個基和維數：<span class="en-inline">In $K^4$, find a basis and the dimension of the subspace generated by the following vector system:</span>
+            $$\alpha_1=\begin{bmatrix}1\\1\\4\\2\end{bmatrix},\quad \alpha_2=\begin{bmatrix}-1\\-1\\-4\\-2\end{bmatrix},\quad \alpha_3=\begin{bmatrix}-3\\2\\3\\-11\end{bmatrix},\quad \alpha_4=\begin{bmatrix}1\\-1\\-2\\4\end{bmatrix}.$$
+          </li>
+          <li>求下述矩陣的列空間的維數和一個基：<span class="en-inline">Find the dimension of the column space of the matrix and a basis:</span>
+            $$A=\begin{bmatrix} 1&3&-2&-7\\ 0&-1&-3&4\\ 5&2&0&1\\ 1&4&1&-11\end{bmatrix}.$$
+          </li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch3-s7.html"><span class="dir">上一頁 previous</span>§7 非齊次線性方程組的解集的結構</a>
+        <a href="ch3-glossary.html"><span class="dir">下一頁 next</span>第三章 術語中英對照</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§1 線性映射及其運算 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch8.html">第八章</a>
+    <a href="ch8-s1.html">§1</a>
+    <a href="ch8-s2.html">§2</a>
+    <a href="ch8-s3.html">§3</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§1 線性映射及其運算</h2>
+    <div class="crumb">Linear mappings and their operations</div>
+    <ul>
+      <li><a href="ch8.html">章導讀 Chapter opening</a></li>
+      <li class="current"><a href="ch8-s1.html">§1 線性映射及其運算</a></li>
+      <li><a href="#ex81">習題 8.1 Exercises</a></li>
+      <li><a href="ch8-s2.html">§2 線性映射的矩陣表示</a></li>
+      <li><a href="ch8-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§1 線性映射及其運算</h1>
+      <p class="page-subtitle">Linear mappings and their operations <span class="en">（書頁 244–251）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">回顧與提高</span> 映射的基本概念 <span class="en">Mappings: review</span></h2>
+      <div class="box definition">
+        <h3>定義 1 <span class="en">Definition 1</span></h3>
+        <p>設 $S$ 和 $S'$ 是兩個集合，如果存在一個法則 $f$，使得集合 $S$ 中每一個元素 $a$，都有集合 $S'$ 中惟一確定的元素 $b$ 與它對應，則稱 $f$ 是 $S$ 到 $S'$ 的一個<strong>映射</strong> <span class="en">(mapping)</span>，記作</p>
+        <div class="eqno">$$f:S\to S',\qquad a\mapsto b,$$<span class="no"></span></div>
+        <p>其中 $b$ 稱為 $a$ 在 $f$ 下的<strong>像</strong> <span class="en">(image)</span>，$a$ 稱為 $b$ 在 $f$ 下的一個<strong>原像</strong> <span class="en">(preimage)</span>。設 $f$ 是集合 $S$ 到集合 $S'$ 的一個映射，則把 $S$ 叫做映射 $f$ 的<strong>定義域</strong> <span class="en">(domain)</span>，把 $S'$ 叫做 $f$ 的<strong>陪域</strong> <span class="en">(codomain)</span>。$S$ 的所有元素在 $f$ 下的像組成的集合叫做 $f$ 的<strong>值域</strong>或 $f$ 的像，記作 $f(S)$ 或 $\mathrm{Im}f$，即</p>
+        <div class="eqno">$$f(S)\overset{\mathrm{def}}{=}\{f(a)\mid a\in S\}.$$<span class="no"></span></div>
+        <p>容易看出，$f(S)\subseteq S'$，即 $f$ 的值域是 $f$ 的陪域的子集。</p>
+      </div>
+      <p>設 $f$ 是集合 $S$ 到集合 $S'$ 的一個映射，如果 $f$ 的值域 $f(S)$ 與陪域 $S'$ 相等，則稱 $f$ 是<strong>滿射</strong> <span class="en">(surjection / onto mapping)</span>。顯然，$f$ 是滿射當且僅當 $f$ 的陪域中的每一個元素都有至少一個原像。</p>
+      <p>如果定義域 $S$ 中不同的元素在映射 $f$ 下的像也不同，則稱 $f$ 是<strong>單射</strong> <span class="en">(injection / one-to-one mapping)</span>。顯然，$f$ 是單射當且僅當從 $a_1,a_2\in S$，且 $f(a_1)=f(a_2)$ 可以推出 $a_1=a_2$。</p>
+      <p>如果映射 $f$ 既是單射，又是滿射，則稱 $f$ 是<strong>雙射</strong> <span class="en">(bijection)</span>（或 $f$ 是 $S$ 到 $S'$ 的<strong>一一對應</strong>）。顯然，$f$ 是雙射當且僅當陪域中每一個元素都有惟一的一個原像。</p>
+      <p>映射 $f$ 與映射 $g$ 稱為<strong>相等</strong>，如果它們的定義域相同，陪域相同，並且對應法則也相同（即 $\forall x\in S$，有 $f(x)=g(x)$）。</p>
+      <p>集合 $S$ 到自身的每一個映射，通常稱為 $S$ 上的一個<strong>變換</strong> <span class="en">(transformation)</span>。集合 $S$ 到數集（數域 $K$ 的任一非空子集）的每一個映射，通常稱為 $S$ 上的一個<strong>函數</strong> <span class="en">(function)</span>。陪域 $S'$ 中的元素 $b$ 在映射 $f$ 下的所有原像組成的集合稱為 $b$ 在 $f$ 下的<strong>原像集</strong>，記作 $f^{-1}(b)$，它是定義域 $S$ 的一個子集。</p>
+      <div class="box definition">
+        <h3>定義 2・3・4 <span class="en">Definitions 2–4</span></h3>
+        <p><strong>定義 2：</strong>映射 $f:S\to S$ 如果把 $S$ 中每一個元素對應到它自身，即 $\forall x\in S$，有 $f(x)=x$，則稱 $f$ 是<strong>恒等映射</strong> <span class="en">(identity mapping)</span>（或 $V$ 上的<strong>恒等變換</strong>），記作 $1_S$。</p>
+        <p><strong>定義 3：</strong>相繼施行映射 $g:S\to S'$ 和 $f:S'\to S''$，得到一個 $S$ 到 $S''$ 的映射，稱為 $f$ 與 $g$ 的<strong>乘積（合成）</strong> <span class="en">(product / composition)</span>，記作 $fg$，即</p>
+        <div class="eqno">$$(fg)(a)\overset{\mathrm{def}}{=}f(g(a)),\qquad\forall\,a\in S.\tag{1}$$<span class="no">(1)</span></div>
+        <p>容易證明，映射的乘法適合結合律。注意映射的乘法不適合交換律。容易直接驗證，對於任意一個映射 $f:S\to S'$，有</p>
+        <div class="eqno">$$f1_S=f,\qquad 1_S'f=f.\tag{2}$$<span class="no">(2)</span></div>
+        <p><strong>定義 4：</strong>設 $f:S\to S'$，如果存在一個映射 $g:S'\to S$，使得</p>
+        <div class="eqno">$$fg=1_{S'},\qquad gf=1_S,\tag{3}$$<span class="no">(3)</span></div>
+        <p>則稱映射 $f$ 是<strong>可逆的</strong> <span class="en">(invertible)</span>，此時稱 $g$ 是 $f$ 的一個<strong>逆映射</strong> <span class="en">(inverse mapping)</span>。容易證明，如果 $f$ 是可逆的，則它的逆映射是惟一的。我們把 $f$ 的逆映射記作 $f^{-1}$。從 (3) 式得</p>
+        <div class="eqno">$$ff^{-1}=1_{S'},\qquad f^{-1}f=1_S.\tag{4}$$<span class="no">(4)</span></div>
+        <p>(4) 式表明，當 $f$ 是可逆映射時，它的逆映射 $f^{-1}$ 也可逆，並且</p>
+        <div class="eqno">$$(f^{-1})^{-1}=f.\tag{5}$$<span class="no">(5)</span></div>
+      </div>
+      <div class="box theorem">
+        <h3>定理 1 <span class="en">Theorem 1</span></h3>
+        <p><strong>映射 $f:S\to S'$ 是可逆的充分必要條件為 $f$ 是雙射。</strong> <span class="en">A mapping is invertible iff it is a bijection.</span></p>
+      </div>
+      <p><strong>證明：</strong>必要性 設 $f:S\to S'$ 是可逆的，則有逆映射 $f^{-1}:S'\to S$，並且</p>
+      <div class="eqno">$$ff^{-1}=1_{S'},\qquad f^{-1}f=1_S.$$<span class="no"></span></div>
+      <p>任給 $a'\in S'$，有 $f^{-1}(a')\in S$，且</p>
+      <div class="eqno">$$f(f^{-1}(a'))=(ff^{-1})(a')=1_{S'}(a')=a',$$<span class="no"></span></div>
+      <p>因此 $a'$ 在 $f$ 下有至少一個原像 $f^{-1}(a')$，從而 $f$ 是滿射。</p>
+      <p>任給 $a_1,a_2\in S$，假如 $f(a_1)=f(a_2)$，則</p>
+      <div class="eqno">$$f^{-1}(f(a_1))=f^{-1}(f(a_2)).$$<span class="no"></span></div>
+      <p>由於 $f^{-1}(f(a_1))=(f^{-1}f)(a_1)=1_S(a_1)=a_1$，同理 $f^{-1}(f(a_2))=a_2$，因此 $a_1=a_2$，從而 $f$ 是單射，因此 $f$ 是雙射。</p>
+      <p>充分性 設 $f:S\to S'$ 是雙射。則對於任意 $a'\in S'$，$a'$ 在 $f$ 下有惟一的一個原像 $a$，此時 $f(a)=a'$。令</p>
+      <div class="eqno">$$g:S'\to S,\qquad a'\mapsto a,$$<span class="no"></span></div>
+      <p>則 $g$ 是 $S'$ 到 $S$ 的一個映射，並且</p>
+      <div class="eqno">$$(fg)(a')=f(g(a'))=f(a)=a',$$<span class="no"></span></div>
+      <p>因此 $fg=1_{S'}$。</p>
+      <p>任取 $x\in S$，由映射 $g$ 的定義知道，$g(f(x))=x$。因此</p>
+      <div class="eqno">$$(gf)(x)=g(f(x))=x,$$<span class="no"></span></div>
+      <p>從而 $gf=1_S$，因此 $f$ 是可逆的。$\blacksquare$</p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 保持線性運算的映射 <span class="en">Linear mappings</span></h2>
+      <p>$M_n(K)$ 上的蹟函數具有下述性質：</p>
+      <div class="eqno">$$\mathrm{tr}(A+B)=\mathrm{tr}(A)+\mathrm{tr}(B),\qquad \mathrm{tr}(kA)=k\,\mathrm{tr}(A).$$<span class="no"></span></div>
+      <p>在閉區間 $[a,b]$ 上所有連續函數組成的集合 $C[a,b]$ 中，求函數的定積分具有下述性質：</p>
+      <div class="eqno">$$\int_a^b[f(x)+g(x)]\mathrm{d}x=\int_a^b f(x)\mathrm{d}x+\int_a^b g(x)\mathrm{d}x,\qquad \int_a^b kf(x)\mathrm{d}x=k\int_a^b f(x)\mathrm{d}x.$$<span class="no"></span></div>
+      <p>注意 $M_n(K)$ 是數域 $K$ 上的線性空間，$K$ 可看成自身上的線性空間；$C[a,b]$ 是實數域 $\boldsymbol{R}$ 上的線性空間，$\boldsymbol{R}$ 可看成自身上的線性空間。因此蹟函數和求定積分分別是線性空間 $M_n(K)$ 到 $K$ 的一個映射、$\boldsymbol{R}$ 上的線性空間 $C[a,b]$ 到 $\boldsymbol{R}$ 的一個映射，並且它們都保持加法運算和數量乘法運算。我們把這样的映射叫做<strong>線性映射</strong> <span class="en">(linear mapping)</span>。</p>
+      <div class="box definition">
+        <h3>定義 1 <span class="en">Definition 1</span></h3>
+        <p>設 $V$ 與 $V'$ 是數域 $K$ 上的兩個線性空間，$V$ 到 $V'$ 的一個映射 $\mathcal{A}$ 如果保持加法運算和數量乘法運算，即</p>
+        <div class="eqno">$$\mathcal{A}(\alpha+\beta)=\mathcal{A}(\alpha)+\mathcal{A}(\beta),\qquad\forall\,\alpha,\beta\in V,\tag{1}$$<span class="no">(1)</span></div>
+        <div class="eqno">$$\mathcal{A}(k\alpha)=k\mathcal{A}(\alpha),\qquad\forall\,\alpha\in V,\ k\in K,\tag{2}$$<span class="no">(2)</span></div>
+        <p>則稱 $\mathcal{A}$ 是 $V$ 到 $V'$ 的一個<strong>線性映射</strong> <span class="en">(linear mapping)</span>。</p>
+      </div>
+      <p>線性空間 $V$ 到自身的線性映射通常稱為 $V$ 上的<strong>線性變換</strong> <span class="en">(linear transformation)</span>。數域 $K$ 上的線性空間 $V$ 到 $K$ 的線性映射稱為 $V$ 上的<strong>線性函數</strong> <span class="en">(linear function)</span>。</p>
+      <div class="box example">
+        <h3>例 1–6 <span class="en">Examples 1–6</span></h3>
+        <p><strong>例 1：</strong>線性空間 $V$ 到 $V'$ 的<strong>零映射</strong> <span class="en">(zero mapping)</span>（即 $\mathcal{A}(\alpha)=0$，$\forall\,\alpha\in V$）是線性映射，記作 $0$。</p>
+        <p><strong>例 2：</strong>線性空間 $V$ 上的<strong>恒等變換</strong> <span class="en">(identity transformation)</span> $1_V$ 是 $V$ 上的一個線性變換，也可記成 $I$。</p>
+        <p><strong>例 3：</strong>給定 $k\in K$，$K$ 上線性空間 $V$ 到自身的一個映射 $k(\alpha)=k\alpha$，稱為 $V$ 上由 $k$ 決定的<strong>數乘變換</strong> <span class="en">(scalar multiplication transformation)</span>。當 $k=0$ 時，便得到零變換；當 $k=1$ 時，便得到恒等變換。</p>
+        <p><strong>例 4：</strong>設 $A$ 是數域 $K$ 上的一個 $s\times n$ 矩陣，令</p>
+        <div class="eqno">$$\mathcal{A}(\alpha)\overset{\mathrm{def}}{=}A\alpha,\qquad\forall\,\alpha\in K^n,$$<span class="no"></span></div>
+        <p>則 $\mathcal{A}$ 是 $K^n$ 到 $K^s$ 的一個線性映射。</p>
+        <p><strong>例 5：</strong>用 $C^{(1)}(a,b)$ 表示區間 $(a,b)$ 上所有一次可微函數組成的集合，容易驗證它是實數域 $\boldsymbol{R}$ 上的線性空間 $\boldsymbol{R}^{(a,b)}$ 的一個子空間。用 $D$ 表示求導數，即</p>
+        <div class="eqno">$$D(f(x))=f'(x),\qquad\forall\,f(x)\in C^{(1)}(a,b),$$<span class="no"></span></div>
+        <p>則 $D$ 是 $C^{(1)}(a,b)$ 到 $\boldsymbol{R}^{(a,b)}$ 的一個線性映射。</p>
+        <p><strong>例 6：</strong>$\sigma$ 是線性空間 $V$ 到 $V'$ 的一個同構映射當且僅當 $\sigma$ 是 $V$ 到 $V'$ 的一個<strong>可逆線性映射</strong> <span class="en">(invertible linear mapping)</span>。</p>
+      </div>
+      <p><strong>例 6 證明：</strong>由於同構映射比線性映射多一個條件：一一對應（即雙射），而一個映射是雙射當且僅當它是可逆映射，因此命題成立。$\blacksquare$</p>
+      <p>由於線性映射只比同構映射少了雙射這一條件，因此同構映射的性質中，只要它的證明沒有用到單射和滿射的條件，那麼對於線性映射也成立。於是如果 $\mathcal{A}$ 是數域 $K$ 上線性空間 $V$ 到 $V'$ 的線性映射，則 $\mathcal{A}$ 有下述性質：</p>
+      <div class="box pingzhu">
+        <p>$1^\circ$ $\mathcal{A}(0)=0'$，其中 $0'$ 是 $V'$ 的零向量；</p>
+        <p>$2^\circ$ $\mathcal{A}(-\alpha)=-\mathcal{A}(\alpha)$，$\forall\,\alpha\in V$；</p>
+        <p>$3^\circ$ $\mathcal{A}(k_1\alpha_1+k_2\alpha_2+\cdots+k_s\alpha_s)=k_1\mathcal{A}(\alpha_1)+k_2\mathcal{A}(\alpha_2)+\cdots+k_s\mathcal{A}(\alpha_s)$；</p>
+        <p>$4^\circ$ 如果 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 是 $V$ 的一個<strong>線性相關</strong>的向量組，則 $\mathcal{A}(\alpha_1),\mathcal{A}(\alpha_2),\cdots,\mathcal{A}(\alpha_s)$ 是 $V'$ 的一個線性相關的向量組；但是反之不成立。即線性映射可能把<strong>線性無關</strong>的向量組變成線性相關的向量組；</p>
+        <p>$5^\circ$ 如果 $V$ 是有限維的，且 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 是 $V$ 的一個基，則對於 $V$ 中任一向量 $\alpha=a_1\alpha_1+a_2\alpha_2+\cdots+a_n\alpha_n$，有</p>
+        <div class="eqno">$$\mathcal{A}(\alpha)=a_1\mathcal{A}(\alpha_1)+a_2\mathcal{A}(\alpha_2)+\cdots+a_n\mathcal{A}(\alpha_n).\tag{3}$$<span class="no">(3)</span></div>
+        <p>這表明，只要知道了 $V$ 的一個基 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 在 $\mathcal{A}$ 下的像，那麼 $V$ 中任一向量在 $\mathcal{A}$ 下的像就都確定了。即 $n$ 維線性空間 $V$ 到 $V'$ 的線性映射<strong>完全被它在 $V$ 的一個基上的作用所決定</strong>。</p>
+      </div>
+      <p>數域 $K$ 上有限維線性空間 $V$ 到 $K$ 上任一線性空間 $V'$ 的線性映射一定存在，而且有很多。理由如下：設 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 是 $V$ 的一個基，在 $V'$ 中任意取 $n$ 個向量 $\gamma_1,\gamma_2,\cdots,\gamma_n$（它們中可以有相同的），令</p>
+      <div class="eqno">$$\mathcal{A}:V\to V',\qquad \alpha=\sum_{i=1}^{n}a_i\alpha_i\mapsto\sum_{i=1}^{n}a_i\gamma_i,\tag{4}$$<span class="no">(4)</span></div>
+      <p>則 $\mathcal{A}$ 是 $V$ 到 $V'$ 的一個映射，並且容易驗證 $\mathcal{A}$ 保持加法和數量乘法運算，因此 $\mathcal{A}$ 是 $V$ 到 $V'$ 的一個線性映射，並且有</p>
+      <div class="eqno">$$\mathcal{A}\alpha_j=\gamma_j,\qquad j=1,2,\cdots,n.\tag{5}$$<span class="no">(5)</span></div>
+
+      <h2 class="sec"><span class="tag tag-sikao">思考</span> 線性映射有哪些運算？ <span class="en">Operations on linear mappings</span></h2>
+      <div class="box theorem">
+        <h3>命題 1 <span class="en">Proposition 1</span></h3>
+        <p><strong>設 $V,U,W$ 都是數域 $K$ 上的線性空間，$\mathcal{A}$ 是 $V$ 到 $U$ 的一個線性映射，$\mathcal{B}$ 是 $U$ 到 $W$ 的一個線性映射，則 $\mathcal{BA}$ 是 $V$ 到 $W$ 的一個線性映射。</strong></p>
+      </div>
+      <p><strong>證明：</strong>顯然 $\mathcal{BA}$ 是 $V$ 到 $W$ 的一個映射。任取 $\alpha,\beta\in V$，$k\in K$，有</p>
+      <div class="eqno">\begin{align*}(\mathcal{BA})(\alpha+\beta)&=\mathcal{B}(\mathcal{A}(\alpha+\beta))=\mathcal{B}(\mathcal{A}\alpha+\mathcal{A}\beta)\\ &=\mathcal{B}(\mathcal{A}\alpha)+\mathcal{B}(\mathcal{A}\beta)=(\mathcal{BA})\alpha+(\mathcal{BA})\beta,\\ (\mathcal{BA})(k\alpha)&=\mathcal{B}(\mathcal{A}(k\alpha))=\mathcal{B}(k\mathcal{A}\alpha)=k(\mathcal{B}(\mathcal{A}\alpha))=k((\mathcal{BA})\alpha),\end{align*}</div>
+      <p>因此 $\mathcal{BA}$ 是 $V$ 到 $W$ 的一個線性映射。$\blacksquare$</p>
+      <p>由於映射的乘法適合結合律，不適合交換律，因此線性映射的乘法也適合結合律，不適合交換律。</p>
+      <div class="box theorem">
+        <h3>命題 2 <span class="en">Proposition 2</span></h3>
+        <p><strong>設 $\mathcal{A}$ 是線性空間 $V$ 到 $V'$ 的一個線性映射，如果 $\mathcal{A}$ 可逆，則 $\mathcal{A}^{-1}$ 是 $V'$ 到 $V$ 的一個線性映射。</strong></p>
+      </div>
+      <p><strong>證明：</strong>$\mathcal{A}$ 是 $V$ 到 $V'$ 的可逆線性映射 $\iff$ $\mathcal{A}$ 是 $V$ 到 $V'$ 的同構映射 $\Rightarrow$ $\mathcal{A}^{-1}$ 是 $V'$ 到 $V$ 的同構映射（據同構關係的對稱性）$\Rightarrow$ $\mathcal{A}^{-1}$ 是 $V'$ 到 $V$ 的可逆線性映射。$\blacksquare$</p>
+      <p>由於數域 $K$ 上兩個有限維線性空間 $V$ 與 $V'$ 同構的充分必要條件是它們的維數相同，因此 $V$ 到 $V'$ 的可逆線性映射存在的充分必要條件是 $\dim V=\dim V'$。</p>
+      <div class="box theorem">
+        <h3>命題 3 <span class="en">Proposition 3</span></h3>
+        <p><strong>設 $\mathcal{A},\mathcal{B}$ 都是數域 $K$ 上線性空間 $V$ 到 $V'$ 的線性映射，$k\in K$，令</strong></p>
+        <div class="eqno">$$(\mathcal{A}+\mathcal{B})\alpha\overset{\mathrm{def}}{=}\mathcal{A}\alpha+\mathcal{B}\alpha,\qquad\forall\,\alpha\in V;\tag{6}$$<span class="no">(6)</span></div>
+        <div class="eqno">$$(k\mathcal{A})\alpha\overset{\mathrm{def}}{=}k(\mathcal{A}\alpha),\qquad\forall\,\alpha\in V,\tag{7}$$<span class="no">(7)</span></div>
+        <p><strong>則 $\mathcal{A}+\mathcal{B}$，$k\mathcal{A}$ 都是 $V$ 到 $V'$ 的線性映射，稱 $\mathcal{A}+\mathcal{B}$ 是 $\mathcal{A}$ 與 $\mathcal{B}$ 的和，稱 $k\mathcal{A}$ 是 $k$ 與 $\mathcal{A}$ 的數量乘積。</strong></p>
+      </div>
+      <p><strong>證明：</strong>顯然由 (6) 式定義的 $\mathcal{A}+\mathcal{B}$ 是 $V$ 到 $V'$ 的一個映射。對於任意 $\alpha,\beta\in V$，$l\in K$，有</p>
+      <div class="eqno">\begin{align*}(\mathcal{A}+\mathcal{B})(\alpha+\beta)&=\mathcal{A}(\alpha+\beta)+\mathcal{B}(\alpha+\beta)\\ &=\mathcal{A}\alpha+\mathcal{A}\beta+\mathcal{B}\alpha+\mathcal{B}\beta\\ &=(\mathcal{A}+\mathcal{B})\alpha+(\mathcal{A}+\mathcal{B})\beta,\\ (\mathcal{A}+\mathcal{B})(l\alpha)&=\mathcal{A}(l\alpha)+\mathcal{B}(l\alpha)=l\mathcal{A}\alpha+l\mathcal{B}\alpha=l(\mathcal{A}+\mathcal{B})\alpha,\end{align*}</div>
+      <p>因此 $\mathcal{A}+\mathcal{B}$ 是 $V$ 到 $V'$ 的線性映射。同理可證由 (7) 式定義的 $k\mathcal{A}$ 是 $V$ 到 $V'$ 的線性映射。$\blacksquare$</p>
+      <p>容易驗證，線性映射的加法與數量乘法滿足線性空間定義中的 8 條運算法則，因此數域 $K$ 上 $V$ 到 $V'$ 的所有線性映射組成的集合成為 $K$ 上的一個線性空間，記作 $\mathrm{Hom}(V,V')$。</p>
+      <p>特別地，數域 $K$ 上的線性空間 $V$ 上的所有線性變換組成的集合成為 $K$ 上的一個線性空間，記作 $\mathrm{Hom}(V,V)$。此外，$\mathrm{Hom}(V,V)$ 還有乘法運算，並且容易驗證乘法與數量乘法滿足下述關係式：$\forall\,\mathcal{A},\mathcal{B}\in\mathrm{Hom}(V,V)$，$k\in K$，有</p>
+      <div class="eqno">$$k(\mathcal{AB})=(k\mathcal{A})\mathcal{B}=\mathcal{A}(k\mathcal{B}).\tag{8}$$<span class="no">(8)</span></div>
+      <p>在 $\mathrm{Hom}(V,V')$ 中可定義減法運算如下：$\mathcal{A}-\mathcal{B}\overset{\mathrm{def}}{=}\mathcal{A}+(-\mathcal{B})$。在 $\mathrm{Hom}(V,V)$ 中，可以定義線性變換 $\mathcal{A}$ 的正整數冪：</p>
+      <div class="eqno">$$\mathcal{A}^m\overset{\mathrm{def}}{=}\underbrace{\mathcal{A}\cdot\mathcal{A}\cdot\cdots\cdot\mathcal{A}}_{m\uparrow}.\tag{9}$$<span class="no">(9)</span></div>
+      <p>還可以定義 $\mathcal{A}$ 的零次冪：</p>
+      <div class="eqno">$$\mathcal{A}^0\overset{\mathrm{def}}{=}I.\tag{10}$$<span class="no">(10)</span></div>
+      <p>容易驗證：</p>
+      <div class="eqno">$$\mathcal{A}^m\cdot\mathcal{A}^n=\mathcal{A}^{m+n},\qquad (\mathcal{A}^m)^n=\mathcal{A}^{mn},\qquad m,n\in\boldsymbol{N}.\tag{11}$$<span class="no">(11)</span></div>
+      <p>當 $\mathcal{A}$ 可逆時，可以定義</p>
+      <div class="eqno">$$\mathcal{A}^{-m}\overset{\mathrm{def}}{=}(\mathcal{A}^{-1})^m,\qquad m\in\boldsymbol{N}.\tag{12}$$<span class="no">(12)</span></div>
+      <p>設 $f(x)=a_0+a_1x+\cdots+a_mx^m$ 是數域 $K$ 上的一元多项式，$x$ 用 $V$ 上的線性變換 $\mathcal{A}$ 代入，得</p>
+      <div class="eqno">$$f(\mathcal{A})=a_0I+a_1\mathcal{A}+\cdots+a_m\mathcal{A}^m.\tag{13}$$<span class="no">(13)</span></div>
+      <p>$f(\mathcal{A})$ 仍是 $V$ 上的一個線性變換，稱 $f(\mathcal{A})$ 是 $\mathcal{A}$ 的一個<strong>多项式</strong> <span class="en">(polynomial of a linear transformation)</span>。容易驗證，$\mathcal{A}$ 的任意兩個多项式 $f(\mathcal{A})$ 與 $g(\mathcal{A})$ 是<strong>可交換</strong>的，即</p>
+      <div class="eqno">$$f(\mathcal{A})g(\mathcal{A})=g(\mathcal{A})f(\mathcal{A}).\tag{14}$$<span class="no">(14)</span></div>
+
+      <h2 class="sec" id="ex81">習題 8.1</h2>
+      <div class="exercise">
+        <ol>
+          <li>判斷下面所定義的 $K^3$ 上的變換，哪些是線性變換？<br><span class="en-inline">Which of the following transformations on $K^3$ are linear?</span><br>
+            (1) $\mathcal{A}\begin{bmatrix}x_1\\ x_2\\ x_3\end{bmatrix}=\begin{bmatrix}x_1-x_2\\ x_2+x_3\\ x_3^2\end{bmatrix}$；(2) $\mathcal{A}\begin{bmatrix}x_1\\ x_2\\ x_3\end{bmatrix}=\begin{bmatrix}2x_1-x_2\\ x_2+x_3\\ 3x_1-x_2+x_3\end{bmatrix}$。</li>
+          <li>判斷下面所定義的 $M_n(K)$ 上的變換，哪些是線性變換？<br><span class="en-inline">Which of the following transformations on $M_n(K)$ are linear?</span><br>
+            (1) 設 $A\in M_n(K)$，令 $\mathcal{A}(X)=XA$，$\forall\,X\in M_n(K)$；(2) 設 $B,C\in M_n(K)$，令 $\mathcal{A}(X)=BXC$，$\forall\,X\in M_n(K)$。</li>
+          <li>*判斷下面定義的 $K[x]$ 上的變換是不是線性變換？給定 $a\in K$，令 $\mathcal{A}f(x)=f(x+a)$，$\forall\,f(x)\in K[x]$。<br><span class="en-inline">Is the shift transformation $\mathcal{A}f(x)=f(x+a)$ linear on $K[x]$?</span></li>
+          <li>設 $\boldsymbol{R}^+$ 是習題 7.1 第 1 題 (2) 小題的實線性空間，判別 $\boldsymbol{R}^+$ 到 $\boldsymbol{R}$ 的下述映射是不是線性映射？設 $a>0$ 且 $a\neq 1$，令 $\log_a:\boldsymbol{R}^+\to\boldsymbol{R}$，$x\mapsto\log_ax$。<br><span class="en-inline">Is the logarithm map $\log_a:\boldsymbol{R}^+\to\boldsymbol{R}$ linear (between the stated spaces)?</span></li>
+          <li>*在 $K[x]$ 中，令 $\mathcal{A}f(x)=xf(x)$，$\forall\,f(x)\in K[x]$。(1) 證明 $\mathcal{A}$ 是 $K[x]$上的一個線性變換；(2) 用 $D$ 表示求導數，證明：$D\mathcal{A}-\mathcal{A}D=I$。<br><span class="en-inline">(1) Prove $\mathcal{A}$ is a linear transformation; (2) prove $D\mathcal{A}-\mathcal{A}D=I$.</span></li>
+          <li>設 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 是線性空間 $V$ 的一個基，$\mathcal{A}$ 是 $V$ 上的一個線性變換，證明：$\mathcal{A}$ 可逆當且僅當 $\mathcal{A}\alpha_1,\mathcal{A}\alpha_2,\cdots,\mathcal{A}\alpha_n$ 是 $V$ 的一個基。<br><span class="en-inline">Prove: $\mathcal{A}$ is invertible iff the images of a basis form a basis.</span></li>
+          <li>設 $\mathcal{A}$ 是線性空間 $V$ 上的一個線性變換，證明：如果 $\mathcal{A}^{m-1}\alpha\neq 0$，$\mathcal{A}^m\alpha=0\ (m>0)$，則 $\alpha,\mathcal{A}\alpha,\mathcal{A}^2\alpha,\cdots,\mathcal{A}^{m-1}\alpha$ 線性無關。<br><span class="en-inline">Prove: if $\mathcal{A}^{m-1}\alpha\neq0$ but $\mathcal{A}^m\alpha=0$, then $\alpha,\mathcal{A}\alpha,\dots,\mathcal{A}^{m-1}\alpha$ are linearly independent.</span></li>
+          <li>設 $V$ 是數域 $K$ 上的線性空間，並且 $V=U\oplus W$。對於 $\alpha\in V$，$\alpha$ 可惟一表示成 $\alpha=\alpha_1+\alpha_2$，$\alpha_1\in U$，$\alpha_2\in W$。令 $P_U(\alpha)=\alpha_1$，$P_W(\alpha)=\alpha_2$，(1) 證明 $P_U,P_W$ 都是 $V$ 上的一個線性變換，稱 $P_U$ 是<strong>平行於</strong> $W$ 在 $U$ 上的<strong>投影</strong> <span class="en">(projection)</span>，稱 $P_W$ 是平行於 $U$ 在 $W$ 上的投影；(2) 證明：$P_U(\delta)=\begin{cases}\delta,&\text{當 }\delta\in U,\\ 0,&\text{當 }\delta\in W;\end{cases}$ (3) 證明：$P_U^2=P_U$，$P_U+P_W=I$，$P_UP_W=0$。（註：如果線性變換 $\mathcal{A}$ 滿足 $\mathcal{A}^2=\mathcal{A}$，則稱 $\mathcal{A}$ 是<strong>冪等變換</strong> <span class="en">(idempotent transformation)</span>。）</li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch8.html"><span class="dir">上一章 previous</span>章導讀 Chapter opening</a>
+        <a href="ch8-s2.html"><span class="dir">下一頁 next</span>§2 線性映射的矩陣表示</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

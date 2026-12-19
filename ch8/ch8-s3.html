@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§3 約當（Jordan）標準形 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch8.html">第八章</a>
+    <a href="ch8-s1.html">§1</a>
+    <a href="ch8-s2.html">§2</a>
+    <a href="ch8-s3.html">§3</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>*§3 約當（Jordan）標準形</h2>
+    <div class="crumb">Jordan normal form</div>
+    <ul>
+      <li><a href="ch8.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch8-s1.html">§1 線性映射及其運算</a></li>
+      <li><a href="ch8-s2.html">§2 線性映射的矩陣表示</a></li>
+      <li class="current"><a href="ch8-s3.html">§3 約當（Jordan）標準形</a></li>
+      <li><a href="#ex83">習題 8.3 Exercises</a></li>
+      <li><a href="ch8-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">*§3 約當（Jordan）標準形</h1>
+      <p class="page-subtitle">Jordan normal form <span class="en">（書頁 263–266）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 一個不可對角化的例子 <span class="en">Observation</span></h2>
+      <p>用 $R_3[x]$ 表示次數小於 3 的實係數一元多项式組成的集合，它是實數域 $\boldsymbol{R}$ 上的一個線性空間。求導數 $D$ 是 $R_3[x]$ 上的一個線性變換。在 $R_3[x]$ 中取一個基 $1,x,\frac{1}{2}x^2$，由於</p>
+      <div class="eqno">$$D(1)=0,\qquad D(x)=1,\qquad D\Big(\frac{1}{2}x^2\Big)=x,$$<span class="no"></span></div>
+      <p>因此 $D$ 在基 $1,x,\frac{1}{2}x^2$ 下的矩陣是</p>
+      <div class="eqno">$$D=\begin{bmatrix}0&1&0\\ 0&0&1\\ 0&0&0\end{bmatrix}.\tag{1}$$<span class="no">(1)</span></div>
+      <p>$D$ 的特徵多項式是</p>
+      <div class="eqno">$$|\lambda I-D|=\begin{vmatrix}\lambda&-1&0\\ 0&\lambda&-1\\ 0&0&\lambda\end{vmatrix}=\lambda^3,$$<span class="no"></span></div>
+      <p>因此 $D$ 的全部特徵值是 $0$（三重）。由於 $\mathrm{rank}(D)=2$，因此齊次線性方程組 $(0I-D)X=0$ 的解空間 $W$ 的維數為</p>
+      <div class="eqno">$$\dim W=3-2=1,$$<span class="no"></span></div>
+      <p>從而 $D$ 不可以對角化。$D$ 在基 $1,x,\frac{1}{2}x^2$ 下的矩陣 $D$ 已經是比較簡單的矩陣，像 (1) 式這樣的矩陣稱為一個<strong>約當（Jordan）塊</strong> <span class="en">(Jordan block)</span>。</p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 約當塊・約當形 <span class="en">Definition</span></h2>
+      <div class="box definition">
+        <h3>定義 1 <span class="en">Definition 1</span></h3>
+        <p>數域 $K$ 上的一個 $r$ 級矩陣如果形如</p>
+        <div class="eqno">$$\begin{bmatrix}a&1&0&\cdots&0&0\\ 0&a&1&\cdots&0&0\\ \vdots&\vdots&\vdots&&\vdots&\vdots\\ 0&0&0&\cdots&a&1\\ 0&0&0&\cdots&0&a\end{bmatrix},\tag{2}$$<span class="no">(2)</span></div>
+        <p>則稱它為一個 <strong>$r$ 級約當（Jordan）塊</strong>，記作 $J_r(a)$，其中 $a$ 是主對角線上元素，$r$ 是矩陣的級數。1 級約當塊就是 1 級矩陣 $(a)$。由一些約當（Jordan）塊組成的分塊對角矩陣稱為<strong>約當（Jordan）形矩陣</strong> <span class="en">(Jordan-form matrix)</span>。</p>
+      </div>
+      <p>對角矩陣可以看成是由 1 級約當塊組成的約當形矩陣。</p>
+      <p>可以證明下述結論（參看丘維聲編著《高等代數（下冊）》第十章 §4）：</p>
+      <div class="box theorem">
+        <h3>定理 1 <span class="en">Theorem 1</span></h3>
+        <p><strong>設 $\mathcal{A}$ 是復數域上 $n$ 維線性空間 $V$ 上的一個線性變換，則 $V$ 中存在一個基，使得 $\mathcal{A}$ 在這個基下的矩陣為約當形矩陣，其主對角元為 $\mathcal{A}$ 的全部特徵值，主對角元為 $\lambda_j$ 的約當塊的總數 $N(\lambda_j)$ 為</strong></p>
+        <div class="eqno">$$N(\lambda_j)=\dim V-\mathrm{rank}(\mathcal{A}-\lambda_j I),\tag{3}$$<span class="no">(3)</span></div>
+        <div class="eqno"><strong>其中 $t$ 級約當塊 $J_t(\lambda_j)$ 的個數 $N(t;\lambda_j)$ 為</strong></div>
+        <div class="eqno">$$N(t;\lambda_j)=\mathrm{rank}(\mathcal{A}-\lambda_j I)^{t+1}+\mathrm{rank}(\mathcal{A}-\lambda_j I)^{t-1}-2\,\mathrm{rank}(\mathcal{A}-\lambda_j I)^{t}.\tag{4}$$<span class="no">(4)</span></div>
+        <p><strong>這個約當形矩陣除去約當块的排列次序外，是被 $\mathcal{A}$ 惟一決定的，稱它為 $\mathcal{A}$ 的約當標準形。</strong></p>
+      </div>
+      <p>用矩陣的語言来叙述上述結果就是：</p>
+      <div class="box theorem">
+        <h3>定理 2 <span class="en">Theorem 2</span></h3>
+        <p><strong>復數域上的 $n$ 級矩陣 $A$ 一定相似於一個約當形矩陣，其主對角元是 $A$ 的全部特徵值，主對角元為 $\lambda_j$ 的約當塊的總數</strong></p>
+        <div class="eqno">$$N(\lambda_j)=n-\mathrm{rank}(A-\lambda_j I),\tag{5}$$<span class="no">(5)</span></div>
+        <div class="eqno"><strong>其中 $t$ 級約當塊 $J_t(\lambda_j)$ 的個數為</strong></div>
+        <div class="eqno">$$N(t;\lambda_j)=\mathrm{rank}(A-\lambda_j I)^{t+1}+\mathrm{rank}(A-\lambda_j I)^{t-1}-2\,\mathrm{rank}(A-\lambda_j I)^{t}.\tag{6}$$<span class="no">(6)</span></div>
+        <p><strong>這個約當形矩陣除去約當块的排列次序外，是被 $A$ 惟一決定的，稱它為 $A$ 的約當標準形。</strong></p>
+      </div>
+
+      <div class="box example">
+        <h3>例 1 <span class="en">Example 1</span></h3>
+        <p>求復數域上下述矩陣的約當標準形：</p>
+        <div class="eqno">$$A=\begin{bmatrix}2&3&2\\ 1&8&2\\ -2&-14&-3\end{bmatrix}.$$<span class="no"></span></div>
+        <p><strong>解：</strong>$A$ 的特徵多項式 $f(\lambda)$ 是</p>
+        <div class="eqno">$$|\lambda I-A|=\begin{vmatrix}\lambda-2&-3&-2\\ -1&\lambda-8&-2\\ 2&14&\lambda+3\end{vmatrix}=(\lambda-1)(\lambda-3)^2,$$<span class="no"></span></div>
+        <p>於是 $A$ 的全部特徵值是 $1,3$（二重）。</p>
+        <p>對於特徵值 $\lambda_1=1$，它是 $f(\lambda)$ 的 1 重根，因此它在 $A$ 的約當標準形的主對角線上只出現 1 次。</p>
+        <p>對於特徵值 $\lambda_2=3$，先求 $\mathrm{rank}(A-3I)$：</p>
+        <div class="eqno">$$A-3I=\begin{bmatrix}-1&3&2\\ 1&5&2\\ -2&-14&-6\end{bmatrix}\to\begin{bmatrix}-1&3&2\\ 0&8&4\\ 0&0&0\end{bmatrix},$$<span class="no"></span></div>
+        <p>因此 $\mathrm{rank}(A-3I)=2$。從而主對角元為 3 的約當块的總數為</p>
+        <div class="eqno">$$N(\lambda_2)=3-2=1.$$<span class="no"></span></div>
+        <p>綜上述得，$A$ 的約當標準形為</p>
+        <div class="eqno">$$\begin{bmatrix}1&0&0\\ 0&3&1\\ 0&0&3\end{bmatrix}.$$<span class="no"></span></div>
+      </div>
+
+      <h2 class="sec" id="ex83">習題 8.3</h2>
+      <div class="exercise">
+        <ol>
+          <li>求下列復數域上矩陣的約當標準形：<br><span class="en-inline">Find the Jordan normal form of each complex matrix.</span><br>
+            (1) $\begin{bmatrix}4&-5&2\\ 5&-7&3\\ 6&-9&4\end{bmatrix}$；(2) $\begin{bmatrix}1&-3&4\\ 4&-7&8\\ 6&-7&7\end{bmatrix}$；(3) $\begin{bmatrix}0&1&0\\ -4&4&0\\ -2&1&2\end{bmatrix}$；(4) $\begin{bmatrix}1&-3&3\\ -2&-6&13\\ -1&-4&8\end{bmatrix}$。</li>
+          <li>證明：$n$ 級復矩陣 $A$ 的蹟等於 $A$ 的 $n$ 個特徵值的和。<br><span class="en-inline">Prove: the trace of a complex matrix equals the sum of its $n$ eigenvalues.</span></li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch8-s2.html"><span class="dir">上一頁 previous</span>§2 線性映射的矩陣表示</a>
+        <a href="ch8-glossary.html"><span class="dir">下一頁 next</span>術語中英對照 Glossary</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

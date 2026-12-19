@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§1 二次型和它的標準形 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch6.html">第六章</a>
+    <a href="ch6-s1.html">§1</a>
+    <a href="ch6-s2.html">§2</a>
+    <a href="ch6-s3.html">§3</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§1 二次型和它的標準形</h2>
+    <div class="crumb">Quadratic forms and their canonical form</div>
+    <ul>
+      <li><a href="ch6.html">章導讀 Chapter opening</a></li>
+      <li class="current"><a href="ch6-s1.html">§1 二次型和它的標準形</a></li>
+      <li><a href="#ex61">習題 6.1 Exercises</a></li>
+      <li><a href="ch6-s2.html">§2 實二次型的規範形</a></li>
+      <li><a href="ch6-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§1 二次型和它的標準形</h1>
+      <p class="page-subtitle">Quadratic forms and their canonical form <span class="en">（書頁 194–205）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 共同點 <span class="en">Observation</span></h2>
+      <p>下述多項式有什麼共同點？</p>
+      <div class="eqno">$$x^2+4y^2+z^2-4xy-8xz-4yz,\qquad x^2-y^2,$$<span class="no"></span></div>
+      <div class="eqno">$$x_1^2+2x_2^2-x_3^2+4x_1x_2-4x_1x_3-4x_2x_3,\qquad x_1x_2+x_1x_3-3x_2x_3.$$<span class="no"></span></div>
+      <p>上述每一個多項式中，每一項都是 2 次的。</p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 二次型的定義 <span class="en">Definition</span></h2>
+      <div class="box definition">
+        <h3>定義 1 <span class="en">Definition 1</span></h3>
+        <p>係數在數域 $K$ 中的 $n$ 個變量 $x_1,x_2,\cdots,x_n$ 的一個<strong>二次齊次多項式</strong> <span class="en">(quadratic homogeneous polynomial)</span>，稱為數域 $K$ 上的一個 <strong>$n$ 元二次型</strong> <span class="en">(quadratic form in $n$ variables)</span>，它的一般形式是</p>
+        <div class="eqno">$$f(x_1,x_2,\cdots,x_n)=a_{11}x_1^2+2a_{12}x_1x_2+2a_{13}x_1x_3+\cdots+2a_{1n}x_1x_n+a_{22}x_2^2+2a_{23}x_2x_3+\cdots+a_{nn}x_n^2.\tag{1}$$<span class="no">(1)</span></div>
+      </div>
+      <p>(1) 式也可以寫成</p>
+      <div class="eqno">$$f(x_1,x_2,\cdots,x_n)=\sum_{i=1}^{n}\sum_{j=1}^{n}a_{ij}x_ix_j,\tag{2}$$<span class="no">(2)</span></div>
+      <p>其中 $a_{ji}=a_{ij}$，$1\leqslant i,j\leqslant n$。把 (2) 式中的係數排成一個 $n$ 級對稱矩陣 $A$（注意 $a_{ji}=a_{ij}$）：</p>
+      <div class="eqno">$$A=\begin{bmatrix}a_{11}&a_{12}&a_{13}&\cdots&a_{1n}\\ a_{12}&a_{22}&a_{23}&\cdots&a_{2n}\\ \vdots&\vdots&\vdots&&\vdots\\ a_{1n}&a_{2n}&a_{3n}&\cdots&a_{nn}\end{bmatrix}.\tag{3}$$<span class="no">(3)</span></div>
+      <p>把 $A$ 稱為<strong>二次型 $f(x_1,x_2,\cdots,x_n)$ 的矩陣</strong> <span class="en">(matrix of a quadratic form)</span>，它是一個<strong>對稱矩陣</strong> <span class="en">(symmetric matrix)</span>。顯然，二次型的矩陣是唯一的：它的主對角元依次是 $x_1^2,x_2^2,\cdots,x_n^2$ 的係數；它的 $(i,j)$ 元是 $x_ix_j$ 的係數的一半，其中 $i\neq j$。令</p>
+      <div class="eqno">$$X=\begin{bmatrix}x_1\\ x_2\\ \vdots\\ x_n\end{bmatrix},\tag{4}$$<span class="no">(4)</span></div>
+      <p>則二次型可以寫成</p>
+      <div class="eqno">$$f(x_1,x_2,\cdots,x_n)=X'AX,\tag{5}$$<span class="no">(5)</span></div>
+      <p>其中 $A$ 是二次型 $f$ 的矩陣。</p>
+
+      <h2 class="sec"><span class="tag tag-dingyi">定義</span> 非退縮線性替換、等價、合同 <span class="en">Definitions</span></h2>
+      <p>令</p>
+      <div class="eqno">$$Y=\begin{bmatrix}y_1\\ y_2\\ \vdots\\ y_n\end{bmatrix}.\tag{6}$$<span class="no">(6)</span></div>
+      <p>設 $C$ 是數域 $K$ 上的一個 $n$ 級<strong>可逆矩陣</strong> <span class="en">(invertible matrix)</span>，下述關係式</p>
+      <div class="eqno">$$X=CY\tag{7}$$<span class="no">(7)</span></div>
+      <p>稱為變量 $x_1,x_2,\cdots,x_n$ 到變量 $y_1,y_2,\cdots,y_n$ 的一個<strong>非退縮線性替換</strong> <span class="en">(non-degenerate linear substitution)</span>。</p>
+      <p>$n$ 元二次型 $X'AX$ 經過非退縮線性替換 $X=CY$ 變成</p>
+      <div class="eqno">$$(CY)'A(CY)=Y'(C'AC)Y,\tag{8}$$<span class="no">(8)</span></div>
+      <p>記 $B=C'AC$，則 (8) 式可寫成 $Y'BY$，這是變量 $y_1,y_2,\cdots,y_n$ 的一個二次型。由於</p>
+      <div class="eqno">$$B'=(C'AC)'=C'A'(C')'=C'AC,\tag{9}$$<span class="no">(9)</span></div>
+      <p>因此 $B$ 也是對稱矩陣，於是二次型 $Y'BY$ 的矩陣正好是 $B$。由此受到啟發，引出下述兩個概念：</p>
+      <div class="box definition">
+        <h3>定義 2 <span class="en">Definition 2</span></h3>
+        <p>數域 $K$ 上兩個 $n$ 元二次型 $X'AX$ 與 $Y'BY$，如果存在一個非退縮線性替換 $X=CY$，把 $X'AX$ 變成 $Y'BY$，則稱二次型 $X'AX$ 與 $Y'BY$ <strong>等價</strong> <span class="en">(equivalent)</span>，記作 $X'AX\cong Y'BY$。</p>
+      </div>
+      <div class="box definition">
+        <h3>定義 3 <span class="en">Definition 3</span></h3>
+        <p>數域 $K$ 上兩個 $n$ 級矩陣 $A$ 與 $B$，如果存在 $K$ 上的一個可逆矩陣 $C$，使得</p>
+        <div class="eqno">$$C'AC=B,\tag{10}$$<span class="no">(10)</span></div>
+        <p>則稱 $A$ 與 $B$ <strong>合同</strong> <span class="en">(congruent)</span>，記作 $A\simeq B$。</p>
+      </div>
+      <div class="box theorem">
+        <h3>命題 1 <span class="en">Proposition 1</span></h3>
+        <p><strong>數域 $K$ 上兩個 $n$ 元二次型 $X'AX$ 與 $Y'BY$ 等價當且僅當 $n$ 級對稱矩陣 $A$ 與 $B$ 合同。</strong> <span class="en">Two quadratic forms are equivalent iff their matrices are congruent.</span></p>
+      </div>
+      <p>容易驗證，$n$ 元二次型的等價，以及 $n$ 級矩陣的合同都滿足<strong>反身性</strong> <span class="en">(reflexivity)</span>、<strong>對稱性</strong> <span class="en">(symmetry)</span>、<strong>傳遞性</strong> <span class="en">(transitivity)</span>。</p>
+
+      <h2 class="sec"><span class="tag tag-fenxi">分析</span> 本章的基本問題 <span class="en">The basic problem</span></h2>
+      <p>本章研究的基本問題是：數域 $K$ 上 $n$ 元二次型能不能等價於一個只含平方項的二次型？容易看出，二次型只含平方項當且僅當它的矩陣是<strong>對角矩陣</strong> <span class="en">(diagonal matrix)</span>。因此，用矩陣的術語，研究的基本問題就是：數域 $K$ 上的 $n$ 級對稱矩陣能不能合同於一個對角矩陣？</p>
+      <p>如果二次型 $X'AX$ 等價於一個只含平方項的二次型，則這個只含平方項的二次型稱為 $X'AX$ 的一個<strong>標準形</strong> <span class="en">(canonical form)</span>。如果對稱矩陣 $A$ 合同於一個對角矩陣，則稱這個對角矩陣是 $A$ 的<strong>合同標準形</strong> <span class="en">(canonical form under congruence)</span>。</p>
+      <p>對於實數域上的 $n$ 級對稱矩陣 $A$，在第五章 §5 的定理 3 已經證明：存在一個 $n$ 級<strong>正交矩陣</strong> <span class="en">(orthogonal matrix)</span> $T$，使得 $T^{-1}AT$ 為對角矩陣，並且其主對角元是 $A$ 的全部特徵值。由於 $T^{-1}=T'$，因此 $T'AT$ 為對角矩陣，即 $A$ 合同於對角矩陣。從而<strong>實數域上的 $n$ 元二次型一定等價於只含平方項的二次型</strong>，並且能找到正交矩陣 $T$，使得經過變量的替換 $X=TY$，把二次型 $X'AX$ 化成一個標準形：</p>
+      <div class="eqno">$$\lambda_1y_1^2+\lambda_2y_2^2+\cdots+\lambda_ny_n^2,\tag{11}$$<span class="no">(11)</span></div>
+      <p>其中 $\lambda_1,\lambda_2,\cdots,\lambda_n$ 是 $A$ 的全部特徵值。</p>
+      <p>如果 $T$ 是正交矩陣，則變量的替換 $X=TY$ 稱為<strong>正交替換</strong> <span class="en">(orthogonal substitution)</span>。</p>
+
+      <div class="box example">
+        <h3>例 1 <span class="en">Example 1</span></h3>
+        <p>二次曲面 $S$ 在直角坐標系 Ⅰ 中的方程為</p>
+        <div class="eqno">$$x^2+4y^2+z^2-4xy-8xz-4yz-1=0.\tag{12}$$<span class="no">(12)</span></div>
+        <p>作直角坐標變換，把它化成標準方程，並且指出 $S$ 是什麼二次曲面。</p>
+        <p><strong>解：</strong>首先把方程 (12) 左端的二次項部分</p>
+        <div class="eqno">$$f(x,y,z)=x^2+4y^2+z^2-4xy-8xz-4yz\tag{13}$$<span class="no">(13)</span></div>
+        <p>經過<strong>正交替換</strong>化成標準形。二次型 (13) 的矩陣是</p>
+        <div class="eqno">$$A=\begin{bmatrix}1&-2&-4\\ -2&4&-2\\ -4&-2&1\end{bmatrix}.\tag{14}$$<span class="no">(14)</span></div>
+        <p>根據第五章 §5 的例 1，找到了正交矩陣</p>
+        <div class="eqno">$$T=\begin{bmatrix}\frac{1}{5}\sqrt{5}&\frac{4}{15}\sqrt{5}&\frac{2}{3}\\[2pt] -\frac{2}{5}\sqrt{5}&\frac{2}{15}\sqrt{5}&\frac{1}{3}\\[2pt] 0&-\frac{1}{3}\sqrt{5}&\frac{2}{3}\end{bmatrix},$$<span class="no"></span></div>
+        <p>使得 $T^{-1}AT=\mathrm{diag}\{5,5,-4\}$。於是作正交替換</p>
+        <div class="eqno">$$\begin{bmatrix}x\\ y\\ z\end{bmatrix}=T\begin{bmatrix}x^*\\ y^*\\ z^*\end{bmatrix}\tag{15}$$<span class="no">(15)</span></div>
+        <p>可以把二次型 (12) 化成下述標準形：</p>
+        <div class="eqno">$$f(x,y,z)=5x^{*2}+5y^{*2}-4z^{*2},\tag{16}$$<span class="no">(16)</span></div>
+        <p>因此，作直角坐標變換 (15)，二次曲面 $S$ 在新的直角坐標系中的方程為</p>
+        <div class="eqno">$$5x^{*2}+5y^{*2}-4z^{*2}=1.\tag{17}$$<span class="no">(17)</span></div>
+        <p>由此看出，$S$ 是<strong>單葉雙曲面</strong> <span class="en">(hyperboloid of one sheet)</span>。</p>
+      </div>
+
+      <div class="box example">
+        <h3>例 2 <span class="en">Example 2</span></h3>
+        <p>作非退縮線性替換把數域 $K$ 上的下述二次型化成標準形，並且寫出所作的非退縮線性替換：</p>
+        <div class="eqno">$$(1)\ f(x_1,x_2,x_3)=x_1^2+2x_2^2-x_3^2+4x_1x_2-4x_1x_3-4x_2x_3;\qquad (2)\ g(x_1,x_2,x_3)=x_1x_2+x_1x_3-3x_2x_3.$$<span class="no"></span></div>
+        <p><strong>解：</strong>(1) 用<strong>配方法</strong> <span class="en">(method of completing the square)</span>把變量 $x_1,x_2,x_3$ 逐個地配成完全平方的形式：</p>
+        <div class="eqno">\begin{align*}f(x_1,x_2,x_3)&=x_1^2+2x_2^2-x_3^2+4x_1x_2-4x_1x_3-4x_2x_3\\ &=x_1^2+4x_1(x_2-x_3)+[2(x_2-x_3)]^2-[2(x_2-x_3)]^2+2x_2^2-x_3^2-4x_2x_3\\ &=[x_1+2(x_2-x_3)]^2-4(x_2^2-2x_2x_3+x_3^2)+2x_2^2-x_3^2-4x_2x_3\\ &=(x_1+2x_2-2x_3)^2-2x_2^2+4x_2x_3-5x_3^2\\ &=(x_1+2x_2-2x_3)^2-2(x_2-x_3)^2-3x_3^2.\end{align*}</div>
+        <p>令</p>
+        <div class="eqno">$$\begin{cases}y_1=x_1+2x_2-2x_3,\\ y_2=x_2-x_3,\\ y_3=x_3,\end{cases}$$<span class="no"></span></div>
+        <p>則</p>
+        <div class="eqno">$$f(x_1,x_2,x_3)=y_1^2-2y_2^2-3y_3^2.$$<span class="no"></span></div>
+        <p>所作的線性替換是</p>
+        <div class="eqno">$$\begin{cases}x_1=y_1-2y_2,\\ x_2=y_2+y_3,\\ x_3=y_3,\end{cases}$$<span class="no"></span></div>
+        <p>其係數矩陣的行列式</p>
+        <div class="eqno">$$\begin{vmatrix}1&-2&0\\ 0&1&1\\ 0&0&1\end{vmatrix}\neq 0,$$<span class="no"></span></div>
+        <p>因此這個線性替換是非退縮的。</p>
+        <p>(2) 為了能夠配方，首先要變成有平方項。為此令</p>
+        <div class="eqno">$$\begin{cases}x_1=y_1-y_2,\\ x_2=y_1+y_2,\\ x_3=y_3,\end{cases}\tag{18}$$<span class="no">(18)</span></div>
+        <p>則</p>
+        <div class="eqno">\begin{align*}g(x_1,x_2,x_3)&=(y_1-y_2)(y_1+y_2)+(y_1-y_2)y_3-3(y_1+y_2)y_3\\ &=y_1^2-y_2^2-2y_1y_3-4y_2y_3\\ &=y_1^2-2y_1y_3+y_3^2-y_3^2-y_2^2-4y_2y_3-[y_2^2+4y_2y_3+(2y_3)^2-(2y_3)^2]\\ &=(y_1-y_3)^2-y_3^2-(y_2+2y_3)^2+4y_3^2\\ &=(y_1-y_3)^2-(y_2+2y_3)^2+3y_3^2.\end{align*}</div>
+        <p>令</p>
+        <div class="eqno">$$\begin{cases}z_1=y_1-y_3,\\ z_2=y_2+2y_3,\\ z_3=y_3,\end{cases}\tag{19}$$<span class="no">(19)</span></div>
+        <p>則</p>
+        <div class="eqno">$$g(x_1,x_2,x_3)=z_1^2-z_2^2+3z_3^2.$$<span class="no"></span></div>
+        <p>為了寫出所作的線性替換，先從 (19) 解出 $y_1,y_2,y_3$，得</p>
+        <div class="eqno">$$\begin{cases}y_1=z_1+z_3,\\ y_2=z_2-2z_3,\\ y_3=z_3,\end{cases}\tag{20}$$<span class="no">(20)</span></div>
+        <p>把 (20) 代入 (18) 式，得</p>
+        <div class="eqno">$$\begin{cases}x_1=z_1-z_2+3z_3,\\ x_2=z_1+z_2-z_3,\\ x_3=z_3,\end{cases}\tag{21}$$<span class="no">(21)</span></div>
+        <p>容易看出，線性替換 (21) 的係數矩陣的行列式不等於 0，因此它是非退縮的。</p>
+      </div>
+
+      <div class="box pingzhu">
+        <p>例 1 和例 2 中所用的配方法能夠把任一數域 $K$ 上的每一個二次型經過非退縮線性替換變成只含平方項的二次型。這可以對二次型的變量個數 $n$ 作數學歸納法予以證明。</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-dingli">論證</span> 對稱矩陣都合同於對角矩陣 <span class="en">Main theorem</span></h2>
+      <p>下面我們採用另一種證法，證明數域 $K$ 上的任一 $n$ 級對稱矩陣一定合同於對角矩陣，從而數域 $K$ 上的任一 $n$ 元二次型一定等價於只含平方項的二次型。</p>
+      <p>設 $A,B$ 都是數域 $K$ 上的 $n$ 級矩陣，則</p>
+      <div class="eqno">$$A\simeq B\iff\text{存在 }K\text{ 上可逆矩陣 }C\text{，使得 } C'AC=B\iff\text{存在 }K\text{ 上初等矩陣 }P_1,P_2,\cdots,P_t\text{，使得}$$<span class="no"></span></div>
+      <div class="eqno">$$C=P_1P_2\cdots P_t,\qquad P_t'\cdots P_2'P_1'AP_1P_2\cdots P_t=B.\tag{22,23}$$<span class="no">(22)(23)</span></div>
+      <p>初等矩陣有三種類型：$P(j,i(k))$，$P(i,j)$，$P(i(c))$，其中 $c\neq 0$。它們的轉置矩陣分別為</p>
+      <div class="eqno">$$P(j,i(k))'=P(i,j(k)),\qquad P(i,j)'=P(i,j),\qquad P(i(c))'=P(i(c).\tag{24–26}$$<span class="no">(24–26)</span></div>
+      <p>因此</p>
+      <div class="eqno">$$P(j,i(k))'AP(j,i(k))=P(i,j(k))AP(i,j(k)),$$<span class="no"></span></div>
+      <p>即對 $A$ 進行了下述<strong>成對初等行、列變換</strong> <span class="en">(paired elementary row and column operations)</span>：</p>
+      <div class="eqno">$$A\xrightarrow{\ ①+②\cdot k\ }P(i,j(k))A\xrightarrow{\ ①+②\cdot k\ }P(i,j(k))AP(i,j(k)).$$<span class="no"></span></div>
+      <p>也就是說：對 $A$ 作一次初等行變換（同型），隨即對所得矩陣作同樣位置的初等列變換。</p>
+      <div class="box theorem">
+        <h3>引理 1 <span class="en">Lemma 1</span></h3>
+        <p><strong>設 $A,B$ 都是數域 $K$ 上的矩陣，則 $A$ 合同於 $B$ 當且僅當 $A$ 經過 $K$ 上的一系列成對初等行、列變換可以變成 $B$，並且對 $I$ 只作其中的初等列變換得到的可逆矩陣 $C$，就使得 $C'AC=B$。</strong></p>
+      </div>
+      <div class="box theorem">
+        <h3>定理 2 <span class="en">Theorem 2</span></h3>
+        <p><strong>數域 $K$ 上任一對稱矩陣都合同於一個對角矩陣。</strong> <span class="en">Any symmetric matrix over $K$ is congruent to a diagonal matrix.</span></p>
+      </div>
+      <p><strong>證明：</strong>對數域 $K$ 上對稱矩陣的級數 $n$ 作數學歸納法：</p>
+      <p>當 $n=1$ 時，$(a)\simeq(a)$。</p>
+      <p>假設 $n-1$ 級對稱矩陣都合同於對角矩陣，現在来看 $n$ 級對稱矩陣 $A=(a_{ij})$。</p>
+      <p><strong>情形 1</strong> $a_{11}\neq 0$。把 $A$ 寫成分塊矩陣的形式，並且作分塊矩陣的成對初等行（列）變換：先用 ②$+(-a_{11}^{-1}\alpha')\cdot$① 消去第一行（列）的其餘元素，得</p>
+      <div class="eqno">$$\begin{bmatrix}1&0\\ -a_{11}^{-1}\alpha'&I_{n-1}\end{bmatrix}\begin{bmatrix}a_{11}&\alpha\\ \alpha'&A_1\end{bmatrix}\begin{bmatrix}1&-a_{11}^{-1}\alpha\\ 0&I_{n-1}\end{bmatrix}=\begin{bmatrix}a_{11}&0\\ 0&A_2\end{bmatrix}.\tag{30}$$<span class="no">(30)</span></div>
+      <p>其中記 $A_2=A_1-a_{11}^{-1}\alpha'\alpha$，並且</p>
+      <div class="eqno">$$\begin{bmatrix}1&0\\ -a_{11}^{-1}\alpha'&I_{n-1}\end{bmatrix}=\begin{bmatrix}1&-a_{11}^{-1}\alpha\\ 0&I_{n-1}\end{bmatrix},$$<span class="no"></span></div>
+      <p>因此從 (30) 式得出</p>
+      <div class="eqno">$$A\simeq\begin{bmatrix}a_{11}&0\\ 0&A_2\end{bmatrix}.$$<span class="no"></span></div>
+      <p>由於</p>
+      <div class="eqno">$$A_2'=(A_1-a_{11}^{-1}\alpha'\alpha)'=A_1'-a_{11}^{-1}\alpha'(\alpha')'=A_1-a_{11}^{-1}\alpha'\alpha=A_2,$$<span class="no"></span></div>
+      <p>因此 $A_2$ 是 $n-1$ 級對稱矩陣。據歸納假設，存在數域 $K$ 上 $n-1$ 級可逆矩陣 $C_2$，使得 $C_2'A_2C_2=D_2$，其中 $D_2$ 是對角矩陣，從而</p>
+      <div class="eqno">$$\begin{bmatrix}1&0\\ 0&C_2\end{bmatrix}\begin{bmatrix}a_{11}&0\\ 0&A_2\end{bmatrix}\begin{bmatrix}1&0\\ 0&C_2\end{bmatrix}=\begin{bmatrix}a_{11}&0\\ 0&D_2\end{bmatrix},$$<span class="no"></span></div>
+      <p>因此</p>
+      <div class="eqno">$$A\simeq\begin{bmatrix}a_{11}&0\\ 0&D_2\end{bmatrix}.$$<span class="no"></span></div>
+      <p><strong>情形 2</strong> $a_{11}=0$，存在 $a_{ii}\neq 0$。把 $A$ 的第 $1,i$ 行互換，接著把所得矩陣的第 $1,i$ 列互換，得到的矩陣 $B$ 其 $(1,1)$ 元為 $a_{ii}$。據情形 1 的結論，$B\simeq D$，其中 $D$ 是對角矩陣。據引理 1 得，$A\simeq B$，因此 $A\simeq D$。</p>
+      <p><strong>情形 3</strong> $a_{11}=a_{22}=\cdots=a_{nn}=0$，存在 $a_{ij}\neq 0$，$i\neq j$。把 $A$ 的第 $j$ 行加到第 $i$ 行上，接著把所得矩陣的第 $j$ 列加到第 $i$ 列上，得到的矩陣 $H$ 其 $(i,i)$ 元為 $2a_{ij}$。據情形 2 的結論，$H\simeq D$，其中 $D$ 為對角矩陣。據引理 1 得，$A\simeq H$，因此 $A\simeq D$。</p>
+      <p><strong>情形 4</strong> $A=0$，結論顯然成立。</p>
+      <p>根據數學歸納法原理，對一切正整數 $n$，都有數域 $K$ 上的任一 $n$ 級對稱矩陣合同於一個對角矩陣。$\blacksquare$</p>
+      <div class="box theorem">
+        <h3>定理 3 <span class="en">Theorem 3</span></h3>
+        <p><strong>數域 $K$ 上任意一個二次型都等價於一個只含平方項的二次型。</strong> <span class="en">Any quadratic form over $K$ is equivalent to a form containing only square terms.</span></p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> 成對初等行、列變換法 <span class="en">The paired-operation method</span></h2>
+      <p>利用引理 1 和定理 2、定理 3，可以得到求二次型的標準形的又一種方法：對於數域 $K$ 上 $n$ 元二次型 $X'AX$，</p>
+      <div class="eqno">$$\begin{bmatrix}A\\ I\end{bmatrix}\xrightarrow[\text{對 }I\text{ 只作其中的初等列變換}]{\text{對 }A\text{ 作成對初等行、列變換}}\begin{bmatrix}D\\ C\end{bmatrix},\tag{31}$$<span class="no">(31)</span></div>
+      <p>其中 $D$ 是對角矩陣 $\mathrm{diag}\{d_1,d_2,\cdots,d_n\}$，則</p>
+      <div class="eqno">$$C'AC=D.$$<span class="no"></span></div>
+      <p>令 $X=CY$，則得到 $X'AX$ 的一個標準形</p>
+      <div class="eqno">$$d_1y_1^2+d_2y_2^2+\cdots+d_ny_n^2.\tag{32}$$<span class="no">(32)</span></div>
+      <p>這種求標準形的方法稱為<strong>矩陣的成對初等行、列變換法</strong> <span class="en">(method of paired elementary row and column operations)</span>。</p>
+
+      <div class="box example">
+        <h3>例 3 <span class="en">Example 3</span></h3>
+        <p>用矩陣的成對初等行、列變換法把數域 $K$ 上下述二次型化成標準形，並且寫出所作的非退縮線性替換：</p>
+        <div class="eqno">$$g(x_1,x_2,x_3)=x_1x_2+x_1x_3-3x_2x_3.$$<span class="no"></span></div>
+        <p><strong>解：</strong>$g(x_1,x_2,x_3)$ 的矩陣是</p>
+        <div class="eqno">$$A=\begin{bmatrix}0&\frac{1}{2}&\frac{1}{2}\\[2pt] \frac{1}{2}&0&-\frac{3}{2}\\[2pt] \frac{1}{2}&-\frac{3}{2}&0\end{bmatrix}.$$<span class="no"></span></div>
+        <p>把 $\begin{bmatrix}A\\ I\end{bmatrix}$（一個 $6\times 3$ 的長方形矩陣）對 $A$ 作成對初等行、列變換，對 $I$ 只作初等列變換。例如先作 ①$+$②$\cdot 1$，再作 ②$+$①$\cdot(-\frac{1}{2})$、③$+$①$\cdot 1$、③$+$②$\cdot(-4)$ 等，最後得到</p>
+        <div class="eqno">$$D=\begin{bmatrix}1&0&0\\ 0&-\frac{1}{4}&0\\ 0&0&3\end{bmatrix},\qquad C=\begin{bmatrix}1&-\frac{1}{2}&3\\[2pt] 1&\frac{1}{2}&-1\\[2pt] 0&0&1\end{bmatrix}.$$<span class="no"></span></div>
+        <p>令 $X=CY$，得</p>
+        <div class="eqno">$$g(x_1,x_2,x_3)=y_1^2-\frac{1}{4}y_2^2+3y_3^2.$$<span class="no"></span></div>
+        <p>所作的非退縮線性替換 $X=CY$ 詳細寫出來就是</p>
+        <div class="eqno">$$\begin{cases}x_1=y_1-\frac{1}{2}y_2+3y_3,\\ x_2=y_1+\frac{1}{2}y_2-y_3,\\ x_3=y_3.\end{cases}$$<span class="no"></span></div>
+      </div>
+
+      <div class="box pingzhu">
+        <p>比較例 3 和例 2 的結果可看出，同一個二次型，其標準形不惟一。但是標準形中係數不為 0 的平方項的個數相同。其理由如下：設 $X'AX$ 經過非退縮線性替換 $X=CY$ 化成標準形 $d_1y_1^2+d_2y_2^2+\cdots+d_ry_r^2$，$d_i\neq 0$，$i=1,2,\cdots,r$，則</p>
+        <div class="eqno">$$C'AC=\mathrm{diag}\{d_1,d_2,\cdots,d_r,0,\cdots,0\}$$<span class="no"></span></div>
+        <p>因此 $\mathrm{rank}(A)=r$。這表明：二次型 $X'AX$ 的標準形中係數不為 0 的平方項的個數 $r$ 等於它的矩陣 $A$ 的秩，因而是惟一的。今後我們把 $X'AX$ 的矩陣 $A$ 的秩就稱為<strong>二次型 $X'AX$ 的秩</strong> <span class="en">(rank of a quadratic form)</span>。</p>
+      </div>
+
+      <h2 class="sec" id="ex61">習題 6.1</h2>
+      <div class="exercise">
+        <ol>
+          <li>用正交替換把下列實二次型化成標準形：<br><span class="en-inline">Reduce the following real quadratic forms to canonical form by an orthogonal substitution.</span><br>
+            (1) $f(x_1,x_2,x_3)=2x_1^2+5x_2^2+5x_3^2+4x_1x_2-4x_1x_3-8x_2x_3$；(2) $f(x_1,x_2,x_3,x_4)=2x_1x_2-2x_3x_4$。</li>
+          <li>*作直角坐標變換，把下述二次曲面的方程化成標準方程，並且指出它是什麼二次曲面：<br><span class="en-inline">Find an orthogonal change of coordinates reducing the quadric to standard form, and identify it.</span><br>
+            $$2x^2+6y^2+2z^2+8xz-1=0.$$</li>
+          <li>作非退縮線性替換把數域 $K$ 上下列二次型化成標準形，並且寫出所作的非退縮線性替換：<br><span class="en-inline">Use a non-degenerate linear substitution to reduce each quadratic form to canonical form, and write out the substitution.</span><br>
+            (1) $f(x_1,x_2,x_3)=x_1^2+2x_2^2+2x_1x_2-2x_1x_3$；(2) $f(x_1,x_2,x_3)=x_1^2-x_3^2+2x_1x_2+2x_2x_3$；(3) $f(x_1,x_2,x_3)=x_1x_2+x_1x_3+x_2x_3$；(4) $f(x_1,x_2,x_3)=2x_1x_2-2x_3x_4$。</li>
+          <li>證明：$\begin{bmatrix}a_1&0&0\\ 0&a_2&0\\ 0&0&a_3\end{bmatrix}\cong\begin{bmatrix}a_2&0&0\\ 0&a_3&0\\ 0&0&a_1\end{bmatrix}$。<br><span class="en-inline">Prove: the two diagonal matrices are congruent.</span></li>
+          <li>設 $A$ 是數域 $K$ 上的 $n$ 級矩陣，證明：$A$ 是<strong>斜對稱矩陣</strong> <span class="en">(skew-symmetric matrix)</span>當且僅當對於 $\boldsymbol{R}^n$ 中任一列向量 $\alpha$，都有 $\alpha'A\alpha=0$。<br><span class="en-inline">Prove: $A$ is skew-symmetric iff $\alpha'A\alpha=0$ for every column vector $\alpha$.</span></li>
+          <li>設 $A$ 是數域 $K$ 上的 $n$ 級對稱矩陣，證明：如果對於 $\boldsymbol{R}^n$ 中任一列向量 $\alpha$，都有 $\alpha'A\alpha=0$，則 $A=0$。<br><span class="en-inline">Prove: if $\alpha'A\alpha=0$ for all $\alpha$, then a symmetric $A$ is zero.</span></li>
+          <li>證明：秩為 $r$ 的對稱矩陣可以表示成 $r$ 個秩為 1 的對稱矩陣之和。<br><span class="en-inline">Prove: a symmetric matrix of rank $r$ is a sum of $r$ symmetric rank-1 matrices.</span></li>
+          <li>用矩陣的成對初等行、列變換法把數域 $K$ 上下述二次型化成標準形，並且寫出所作的非退縮線性替換：<br><span class="en-inline">Use paired elementary row/column operations to reduce each form, and write out the substitution.</span><br>
+            (1) $f(x_1,x_2,x_3)=x_1^2-2x_2^2+x_3^2-2x_1x_2+4x_2x_3$；(2) $f(x_1,x_2,x_3)=x_1x_2+x_1x_3+x_2x_3$。</li>
+          <li>*證明：數域 $K$ 上的斜對稱矩陣一定合同於下述形式的分塊對角矩陣：<br><span class="en-inline">Prove: a skew-symmetric matrix is congruent to the block diagonal form</span>
+            $$\mathrm{diag}\left\{\begin{bmatrix}0&1\\ -1&0\end{bmatrix},\cdots,\begin{bmatrix}0&1\\ -1&0\end{bmatrix},(0),\cdots,(0)\right\}.$$</li>
+          <li>*證明：斜對稱矩陣的秩一定是偶數。<br><span class="en-inline">Prove: the rank of a skew-symmetric matrix is even.</span></li>
+          <li>*設 $n$ 元實二次型 $X'AX$ 的一個特徵值是 $\lambda$，證明：存在 $\boldsymbol{R}^n$ 中非零向量 $\alpha=(a_1,a_2,\cdots,a_n)'$，使得<br><span class="en-inline">Prove: there is a nonzero $\alpha$ with</span>
+            $$\alpha'A\alpha=\lambda(a_1^2+a_2^2+\cdots+a_n^2).$$</li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch6.html"><span class="dir">上一章 previous</span>章導讀 Chapter opening</a>
+        <a href="ch6-s2.html"><span class="dir">下一頁 next</span>§2 實二次型的規範形</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

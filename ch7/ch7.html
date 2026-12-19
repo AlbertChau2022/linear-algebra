@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第七章 線性空間 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch7.html">第七章</a>
+    <a href="ch7-s1.html">§1</a>
+    <a href="ch7-s2.html">§2</a>
+    <a href="ch7-s3.html">§3</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>第七章 線性空間</h2>
+    <div class="crumb">Linear spaces</div>
+    <ul>
+      <li class="current"><a href="ch7.html">章導讀 Chapter opening</a></li>
+      <li class="section-label">§1</li>
+      <li><a href="ch7-s1.html">線性空間的結構 Structure of linear spaces</a></li>
+      <li><a href="ch7-s1.html#ex71">習題 7.1 Exercises</a></li>
+      <li class="section-label">§2</li>
+      <li><a href="ch7-s2.html">子空間的交與和·直和 Intersection, sum &amp; direct sum</a></li>
+      <li><a href="ch7-s2.html#ex72">習題 7.2 Exercises</a></li>
+      <li class="section-label">§3</li>
+      <li><a href="ch7-s3.html">線性空間的同構 Isomorphism</a></li>
+      <li><a href="ch7-s3.html#ex73">習題 7.3 Exercises</a></li>
+      <li class="section-label">附錄</li>
+      <li><a href="ch7-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">第七章 線性空間</h1>
+      <p class="page-subtitle">Chapter 7 Linear spaces <span class="en">（書頁 217–243）</span></p>
+
+      <p>現實世界的空間形式中表現為「線性」的有直線、平面，研究它們的工具是向量。空間中所有組成的集合有加法和數量乘法運算，滿足 8 條運算法則。線性方程組的研究對象是 $n$ 維向量（數組）；矩陣組成的集合也有同樣的結構。從上述受到啟發，本章建立一個數學模型：<strong>線性空間</strong> <span class="en">(linear space / vector space)</span>。它是研究客觀世界中線性問題的重要理論；即使是非線性問題，經過局部化後，也可以運用線性空間的理論。</p>
+
+      <h2 class="sec"><span class="tag tag-xiaojie">本章總結</span> Chapter summary <span class="en">總結</span></h2>
+      <ul>
+        <li><strong>§1 結構：</strong>線性空間 = 非空集合 $V$ + 數域 $K$ 上的加法與數量乘法，滿足 8 條運算法則。基本結論：零元素、負元素唯一；$0\alpha=0$，$k0=0$，$(-1)\alpha=-\alpha$。基（極大線性無關的可生成組）、維數；同一空間任意兩個基所含向量個數相同；坐標與過渡矩陣 $B=S^{-1}AS$ 的雛形、坐標變換 $X=AY$。</li>
+        <li><strong>§2 子空間：</strong>子空間 $U$：對加法與數乘封閉。$V_1\cap V_2$、$V_1+V_2$ 都是子空間；維數公式 $\dim V_1+\dim V_2=\dim(V_1+V_2)+\dim(V_1\cap V_2)$；直和 $V_1\oplus V_2$：每個向量惟一分解 $\alpha=\alpha_1+\alpha_2$；$V=U\oplus U^{\perp}$ 的思想、補空間 $M_n(K)=$ 對稱矩陣空間 $\oplus$ 斜對稱矩陣空間。</li>
+        <li><strong>§3 同構：</strong>同構映射保持加法與數量乘法；性質：零元素對零元素、負元素、線性組合、線性相關性、基映成基。<strong>兩個有限維線性空間同構 $\iff$ 維數相同</strong>；任一 $n$ 維線性空間都與 $K^n$ 同構——這就是「線性空間的結構被它的一個基決定」的確切含義。</li>
+      </ul>
+
+      <div class="pager">
+        <a href="../ch6/ch6-glossary.html"><span class="dir">上一章 previous</span>第六章 術語表</a>
+        <a href="ch7-s1.html"><span class="dir">下一頁 next</span>§1 線性空間的結構</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

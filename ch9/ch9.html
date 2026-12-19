@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第九章 歐幾里得空間和酉空間 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch9.html">第九章</a>
+    <a href="ch9-s1.html">§1</a>
+    <a href="ch9-s2.html">§2</a>
+    <a href="ch9-s3.html">§3</a>
+    <a href="ch9-s4.html">§4</a>
+    <a href="ch9-s5.html">§5</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>第九章 歐幾里得空間和酉空間</h2>
+    <div class="crumb">Euclidean and unitary spaces</div>
+    <ul>
+      <li class="current"><a href="ch9.html">章導讀 Chapter opening</a></li>
+      <li class="section-label">§1</li>
+      <li><a href="ch9-s1.html">歐幾里得空間的結構 Structure of Euclidean spaces</a></li>
+      <li><a href="ch9-s1.html#ex91">習題 9.1 Exercises</a></li>
+      <li class="section-label">§2</li>
+      <li><a href="ch9-s2.html">正交補·正交投影 Orthogonal complement &amp; projection</a></li>
+      <li><a href="ch9-s2.html#ex92">習題 9.2 Exercises</a></li>
+      <li class="section-label">§3</li>
+      <li><a href="ch9-s3.html">正交變換 Orthogonal transformations</a></li>
+      <li><a href="ch9-s3.html#ex93">習題 9.3 Exercises</a></li>
+      <li class="section-label">§4</li>
+      <li><a href="ch9-s4.html">酉空間 Unitary spaces</a></li>
+      <li><a href="ch9-s4.html#ex94">習題 9.4 Exercises</a></li>
+      <li class="section-label">§5</li>
+      <li><a href="ch9-s5.html">雙線性函數 Bilinear functions</a></li>
+      <li><a href="ch9-s5.html#ex95">習題 9.5 Exercises</a></li>
+      <li class="section-label">附錄</li>
+      <li><a href="ch9-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">第九章 歐幾里得空間和酉空間</h1>
+      <p class="page-subtitle">Chapter 9 Euclidean and unitary spaces <span class="en">（書頁 267–293）</span></p>
+
+      <p>在第四章 §6 我們指出，在實數域上的 $n$ 維向量空間 $\boldsymbol{R}^n$ 中，規定了一個<strong>內積</strong> <span class="en">(inner product)</span>，就有了長度、正交等度量概念。在實數域上的任意線性空間 $V$ 中，也可以通過規定一個內積，來引進度量概念；復數域上的線性空間照搬對稱性會產生矛盾，需要用<strong>埃爾米特（Hermit）性</strong>代替，由此得到<strong>酉空間</strong> <span class="en">(unitary space)</span>。本章討論這些問題。</p>
+
+      <h2 class="sec"><span class="tag tag-xiaojie">本章總結</span> Chapter summary <span class="en">總結</span></h2>
+      <ul>
+        <li><strong>§1 歐幾里得空間：</strong>實內積满足 4 條性質（對稱性、雙線性、正定性）。長度 $|\alpha|=\sqrt{(\alpha,\alpha)}$、<strong>Cauchy–Buniakowski（施瓦茨）不等式</strong> $|(\alpha,\beta)|\leqslant|\alpha||\beta|$、夾角、正交、距離、三角形不等式、勾股定理。正交向量組線性無關；<strong>施密特正交化</strong>給出標準正交基；坐標 $(\alpha,\beta)=X'Y$；<strong>傅立葉展開</strong> $\alpha=\sum(\alpha,\eta_i)\eta_i$；標準正交基之間的過渡矩陣是正交矩陣。兩個歐幾里得空間同構 $\iff$ 維數相同；任一 $n$ 維歐幾里得空間都與標準的 $\boldsymbol{R}^n$ 同構。</li>
+        <li><strong>§2 正交補・正交投影：</strong>$S^{\perp}$；$V=U\oplus U^{\perp}$；正交投影 $P_U:\alpha\mapsto\alpha_1$ 是<strong>距離最小</strong>的逼近：$d(\alpha,\alpha_1)\leqslant d(\alpha,\gamma)$；<strong>最小二乘解</strong> <span class="en">(least squares solution)</span>：$AX=\beta$ 的最小二乘解是正規方程組 $(A'A)X=A'\beta$ 的解。</li>
+        <li><strong>§3 正交變換：</strong>保持內積的滿射；一定是線性變換、單射、可逆；等價於「把標準正交基映成標準正交基」、「在標準正交基下的矩陣是正交矩陣」。行列式 $=\pm 1$（第一類／旋轉、第二類）。特徵值必為 $\pm 1$；鏡面反射 <span class="en">(reflection)</span>。</li>
+        <li><strong>§4 酉空間：</strong>復數域上用 $(\alpha,\beta)=\overline{(\beta,\alpha)}$（埃爾米特性）代替對稱性；長度和模、Cauchy–Buniakowski 不等式、<strong>酉矩陣</strong> <span class="en">(unitary matrix)</span> $P^*P=I$、<strong>酉變換</strong> <span class="en">(unitary transformation)</span>、<strong>埃爾米特（自伴）矩陣</strong> <span class="en">(Hermitian matrix)</span>：特徵值皆實數。</li>
+        <li><strong>§5 雙線性函數：</strong>對兩個變量都線性的二元函數；度量矩陣在基變換下是合同的：$B=P'AP$；左根・右根；非退縮 $\iff$ 度量矩陣滿秩；對稱・斜對稱；對稱雙線性函數有對角形基表達；正交空間・辛空間（閃電時空、馬克士威方程組的結構）。</li>
+      </ul>
+
+      <div class="pager">
+        <a href="../ch8/ch8-glossary.html"><span class="dir">上一章 previous</span>第八章 術語表</a>
+        <a href="ch9-s1.html"><span class="dir">下一頁 next</span>§1 歐幾里得空間的結構</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

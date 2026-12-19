@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§5 雙線性函數 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch9.html">第九章</a>
+    <a href="ch9-s1.html">§1</a>
+    <a href="ch9-s2.html">§2</a>
+    <a href="ch9-s3.html">§3</a>
+    <a href="ch9-s4.html">§4</a>
+    <a href="ch9-s5.html">§5</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§5 雙線性函數</h2>
+    <div class="crumb">Bilinear functions</div>
+    <ul>
+      <li><a href="ch9.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch9-s4.html">§4 酉空間</a></li>
+      <li class="current"><a href="ch9-s5.html">§5 雙線性函數</a></li>
+      <li><a href="#ex95">習題 9.5 Exercises</a></li>
+      <li><a href="ch9-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§5 雙線性函數</h1>
+      <p class="page-subtitle">Bilinear functions <span class="en">（書頁 287–293，選講）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 從內積到雙線性函數 <span class="en">From inner products to bilinear functions</span></h2>
+      <p>實數域上線性空間 $V$ 上做的一個內積是 $V$ 上做的一個二元函數，它的兩條線性性質表明這個二元函數關於第一個變量是線性的；又從它的對稱性可得出，它對於第二個變量也是線性的。這樣的二元函數稱為<strong>雙線性函數</strong> <span class="en">(bilinear function)</span>。</p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 定義・度量矩陣・根 <span class="en">Definitions, metric matrix, radicals</span></h2>
+      <div class="box definition">
+        <h3>定義 1 <span class="en">Definition 1</span></h3>
+        <p>設 $V$ 是數域 $K$ 上作一個線性空間，$V$ 上做的一個二元函數 $f$（即 $f$ 是 $V\times V$ 到 $K$ 做的一個映射）如果滿足：$\forall\,\alpha_1,\alpha_2,\alpha,\beta,\beta_1,\beta_2\in V$，$k_1,k_2\in K$，有</p>
+        <div class="eqno">$$(\mathrm{i})\ f(k_1\alpha_1+k_2\alpha_2,\beta)=k_1f(\alpha_1,\beta)+k_2f(\alpha_2,\beta);$$<span class="no"></span></div>
+        <div class="eqno">$$(\mathrm{ii})\ f(\alpha,k_1\beta_1+k_2\beta_2)=k_1f(\alpha,\beta_1)+k_2f(\alpha,\beta_2),$$<span class="no"></span></div>
+        <p>則稱 $f$ 是 $V$ 上做的一個<strong>雙線性函數</strong>，$f$ 也可寫成 $f(\alpha,\beta)$。</p>
+        <p>實數域上做線性空間 $V$ 上的每個內積都是 $V$ 上做的一個雙線性函數，但是復數域上做線性空間 $V$ 上的內積不是 $V$ 上做的一個雙線性函數。</p>
+      </div>
+      <p>設 $V$ 是數域 $K$ 上 $n$ 維線性空間，$f$ 是 $V$ 上做的一個雙線性函數。$V$ 中取作一個基 $\alpha_1,\alpha_2,\cdots,\alpha_n$。設 $\alpha,\beta$ 在此基下的坐標分別為 $X=(x_1,x_2,\cdots,x_n)'$，$Y=(y_1,y_2,\cdots,y_n)'$，則</p>
+      <div class="eqno">$$f(\alpha,\beta)=f\Big(\sum_{i=1}^n x_i\alpha_i,\ \sum_{j=1}^n y_j\alpha_j\Big)=\sum_{i=1}^n\sum_{j=1}^n x_iy_jf(\alpha_i,\alpha_j).\tag{1}$$<span class="no">(1)</span></div>
+      <p>令</p>
+      <div class="eqno">$$A=\begin{bmatrix}f(\alpha_1,\alpha_1)&f(\alpha_1,\alpha_2)&\cdots&f(\alpha_1,\alpha_n)\\ f(\alpha_2,\alpha_1)&f(\alpha_2,\alpha_2)&\cdots&f(\alpha_2,\alpha_n)\\ \vdots&\vdots&&\vdots\\ f(\alpha_n,\alpha_1)&f(\alpha_n,\alpha_2)&\cdots&f(\alpha_n,\alpha_n)\end{bmatrix},\tag{2}$$<span class="no">(2)</span></div>
+      <p>稱 $A$ 是雙線性函數 $f$ 在基 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 下的<strong>度量矩陣</strong> <span class="en">(metric matrix)</span>，它是由 $f$ 及基 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 惟一決定的。從 (1) 式得</p>
+      <div class="eqno">$$f(\alpha,\beta)=X'AY.\tag{3}$$<span class="no">(3)</span></div>
+      <p>(3) 式和 (1) 式都是雙線性函數 $f$ 在基 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 下的表達式。容易看出，如果對任意 $X,Y\in K^n$，都有 $X'AY=X'BY$，則 $A=B$（利用 $\varepsilon_i'A\varepsilon_j=a_{ij}$ 即可證得）。</p>
+      <div class="box theorem">
+        <h3>定理 1 <span class="en">Theorem 1</span></h3>
+        <p><strong>設 $f$ 是數域 $K$ 上 $n$ 維線性空間 $V$ 上做的一個雙線性函數，$V$ 中取做兩個基：$\alpha_1,\alpha_2,\cdots,\alpha_n$ 與 $\beta_1,\beta_2,\cdots,\beta_n$。設</strong></p>
+        <div class="eqno">$$(\beta_1,\beta_2,\cdots,\beta_n)=(\alpha_1,\alpha_2,\cdots,\alpha_n)P,\tag{4}$$<span class="no">(4)</span></div>
+        <p><strong>$f$ 在這兩個基下的度量矩陣分別為 $A,B$，則</strong></p>
+        <div class="eqno">$$B=P'AP.\tag{5}$$<span class="no">(5)</span></div>
+      </div>
+      <p><strong>證明：</strong>設 $\alpha=(\alpha_1,\alpha_2,\cdots,\alpha_n)X=(\beta_1,\beta_2,\cdots,\beta_n)X_0$，$\beta=(\alpha_1,\alpha_2,\cdots,\alpha_n)Y=(\beta_1,\beta_2,\cdots,\beta_n)Y_0$，則</p>
+      <div class="eqno">$$X=PX_0,\qquad Y=PY_0,$$<span class="no"></span></div>
+      <p>從而</p>
+      <div class="eqno">$$f(\alpha,\beta)=X'AY=(PX_0)'A(PY_0)=X_0'(P'AP)Y_0,$$<span class="no"></span></div>
+      <p>又有 $f(\alpha,\beta)=X_0'BY_0$，由此得出 $X_0'BY_0=X_0'(P'AP)Y_0$，其中 $X_0,Y_0$ 是 $K^n$ 中任意向量，因此 $B=P'AP$。$\blacksquare$</p>
+      <div class="box pingzhu">
+        <p>定理 1 表明，$V$ 上的雙線性函數 $f$ 在不同基下的度量矩陣是<strong>合同</strong> <span class="en">(congruent)</span>的。</p>
+      </div>
+      <div class="box definition">
+        <h3>定義 2・3 <span class="en">Definitions 2–3</span></h3>
+        <p><strong>定義 2：</strong>設 $f$ 是數域 $K$ 上線性空間 $V$ 上做的一個雙線性函數，$V$ 的下述子集</p>
+        <div class="eqno">$$\{\alpha\in V\mid f(\alpha,\beta)=0,\ \forall\,\beta\in V\}\tag{6}$$<span class="no">(6)</span></div>
+        <p>稱為 $f$ 在 $V$ 中的<strong>左根</strong> <span class="en">(left radical)</span>，記作 $\mathrm{rad}_LV$；$V$ 的另一個子集</p>
+        <div class="eqno">$$\{\beta\in V\mid f(\alpha,\beta)=0,\ \forall\,\alpha\in V\}\tag{7}$$<span class="no">(7)</span></div>
+        <p>稱為 $f$ 在 $V$ 中的<strong>右根</strong> <span class="en">(right radical)</span>，記作 $\mathrm{rad}_RV$。容易看出，$f$ 的左根、右根都是 $V$ 的子空間。</p>
+        <p><strong>例 1：</strong>在 $\boldsymbol{R}^3$ 中，設 $\alpha=(x_1,x_2,x_3)'$，$\beta=(y_1,y_2,y_3)'$。令</p>
+        <div class="eqno">$$f(\alpha,\beta)=x_1y_1-x_3y_3=(x_1,x_2,x_3)\begin{bmatrix}1&0&0\\ 0&0&0\\ 0&0&-1\end{bmatrix}\begin{bmatrix}y_1\\ y_2\\ y_3\end{bmatrix}.$$\tag{*}</div>
+        <p>容易驗證，$f$ 是 $\boldsymbol{R}^3$ 上做的一個雙線性函數。令 $\alpha_1=(0,1,0)$，則對於 $\boldsymbol{R}^3$ 中任意 $\beta=(y_1,y_2,y_3)'$，都有 $f(\alpha_1,\beta)=0\cdot y_1-0\cdot y_3=0$。因此 $\alpha_1$ 屬於 $f$ 的左根。</p>
+        <p><strong>定義 3：</strong>如果 $V$ 上的雙線性函數 $f$ 的左根和右根都是零子空間，則稱 $f$ 是<strong>非退縮的</strong> <span class="en">(non-degenerate)</span>。</p>
+      </div>
+      <div class="box theorem">
+        <h3>定理 2 <span class="en">Theorem 2</span></h3>
+        <p><strong>設 $f$ 是數域 $K$ 上 $n$ 維線性空間 $V$ 上做的一個雙線性函數，$f$ 在基 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 下的度量矩陣為 $A$，則 $f$ 是非退縮的當且僅當 $A$ 是滿秩矩陣。</strong></p>
+      </div>
+      <p><strong>證明：</strong>先證 $f$ 的左根為 $0$ 當且僅當 $A$ 滿秩。設</p>
+      <div class="eqno">$$\alpha=(\alpha_1,\alpha_2,\cdots,\alpha_n)X,\qquad \beta=(\alpha_1,\alpha_2,\cdots,\alpha_n)Y,$$<span class="no"></span></div>
+      <p>則 $f(\alpha,\beta)=X'AY$，於是</p>
+      <div class="eqno">$$\begin{aligned}f\ \text{的左根}\ \mathrm{rad}_L(V)=0&\iff\ \text{從}\ f(\alpha,\beta)=0,\ \forall\,\beta\in V\ \text{可以推出}\ \alpha=0\\ &\iff\ \text{從}\ X'AY=0,\ \forall\,Y\in K^n\ \text{可以推出}\ X=0\\ &\iff\ \text{從}\ X'A\varepsilon_i=0,\ i=1,2,\cdots,n\ \text{可以推出}\ X=0\\ &\iff\ \text{從}\ X'AI=0\ \text{可以推出}\ X=0\\ &\iff\ \text{從}\ A'X=0\ \text{可以推出}\ X=0\\ &\iff\ \text{齊次線性方程組}\ A'X=0\ \text{只有零解}\\ &\iff\ \mathrm{rank}(A')=n\\ &\iff\ \mathrm{rank}(A)=n.\end{aligned}$$<span class="no"></span></div>
+      <p>同理可證，$f$ 的右根為 $0$ 當且僅當 $A$ 滿秩。因此 $f$ 非退縮當且僅當它的度量矩陣 $A$ 滿秩。$\blacksquare$</p>
+      <p>從定理 2 的證明中還可得出，$f$ 的左根等於 $0$ 當且僅當 $f$ 的右根等於 $0$。</p>
+      <div class="box definition">
+        <h3>定義 4 <span class="en">Definition 4</span></h3>
+        <p>設 $f$ 是數域 $K$ 上線性空間 $V$ 上做的一個雙線性函數，如果</p>
+        <div class="eqno">$$f(\alpha,\beta)=f(\beta,\alpha),\qquad\forall\,\alpha,\beta\in V,\tag{8}$$<span class="no">(8)</span></div>
+        <p>則稱 $f$ 是<strong>對稱的</strong> <span class="en">(symmetric)</span>；如果</p>
+        <div class="eqno">$$f(\alpha,\beta)=-f(\beta,\alpha),\qquad\forall\,\alpha,\beta\in V,\tag{9}$$<span class="no">(9)</span></div>
+        <p>則稱 $f$ 是<strong>斜對稱的（或反對稱的）</strong> <span class="en">(skew-symmetric / antisymmetric)</span>。</p>
+      </div>
+      <p>實數域上做線性空間 $V$ 上的每個內積都是對稱雙線性函數。設雙線性函數 $f$ 在 $V$ 的基 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 下的度量矩陣為 $A$，如果 $f$ 是對稱的，則</p>
+      <div class="eqno">$$f(\alpha_i,\alpha_j)=f(\alpha_j,\alpha_i),\qquad i,j=1,2,\cdots,n,$$<span class="no"></span></div>
+      <p>因此 $A$ 是對稱矩陣。反之，如果 $A$ 是對稱矩陣，則對任意 $\alpha=(\alpha_1,\cdots,\alpha_n)X$，$\beta=(\alpha_1,\cdots,\alpha_n)Y$，有</p>
+      <div class="eqno">$$f(\alpha,\beta)=X'AY=(X'AY)'=Y'A'(X')'=Y'AX=f(\beta,\alpha),$$<span class="no"></span></div>
+      <p>因此 $f$ 是對稱的。這样我們證明了：雙線性函數 $f$ 是對稱的 $\iff$ $f$ 的度量矩陣是對稱矩陣。同理可證：雙線性函數 $f$ 是斜對稱的 $\iff$ $f$ 的度量矩陣是斜對稱矩陣。</p>
+      <div class="box theorem">
+        <h3>定理 3 <span class="en">Theorem 3</span></h3>
+        <p><strong>設 $f$ 是數域 $K$ 上 $n$ 維線性空間 $V$ 上做的一個對稱雙線性函數，則 $V$ 中存在作一個基，使得 $f$ 在此基下的度量矩陣是對角矩陣。</strong></p>
+      </div>
+      <p><strong>證明：</strong>任取 $V$ 作一個基 $\alpha_1,\alpha_2,\cdots,\alpha_n$，設 $f$ 在這個基下的度量矩陣為 $A$，則 $A$ 是對稱矩陣。由於任一數域 $K$ 上的對稱矩陣一定合同於一個對角矩陣，因此存在 $K$ 上可逆矩陣 $C$，使得 $C'AC=D$，其中 $D$ 為對角矩陣。令</p>
+      <div class="eqno">$$(\eta_1,\eta_2,\cdots,\eta_n)=(\alpha_1,\alpha_2,\cdots,\alpha_n)C,$$<span class="no"></span></div>
+      <p>由於 $C$ 是可逆的，因此 $\eta_1,\eta_2,\cdots,\eta_n$ 也是 $V$ 做的一個基。$f$ 在基 $\eta_1,\eta_2,\cdots,\eta_n$ 下的度量矩陣為</p>
+      <div class="eqno">$$C'AC=D.\qquad\blacksquare$$<span class="no"></span></div>
+
+      <h2 class="sec"><span class="tag tag-fenxi">分析</span> 正交空間・迷向向量・辛空間 <span class="en">Orthogonal spaces, isotropic vectors, symplectic spaces</span></h2>
+      <p>實數域上的線性空間 $V$ 上的內積除了是對稱雙線性函數外，還要求它滿足正定性，即 $\forall\,\alpha\in V$，有</p>
+      <div class="eqno">$$(\alpha,\alpha)\geqslant 0,\qquad \text{等號成立當且僅當}\ \alpha=0.$$<span class="no"></span></div>
+      <p>因此，實線性空間 $V$ 上的內積是 $V$ 上做的一個<strong>正定對稱雙線性函數</strong> <span class="en">(positive definite symmetric bilinear function)</span>。</p>
+      <p>我們已經分別在實數域上和復數域上的線性空間中，通過引進內積的概念，使得這些空間中有長度、角度、正交、距離等度量概念。對於任意數域 $K$ 上的線性空間 $V$ 中，能不能也引進度量概念？即便是對於實數域上線性空間 $V$，在有的實際問題裡，也不用正定對稱雙線性函數引進度量概念。例如，作為愛因斯坦（Einstein）相對論基礎的「時-空」空間，即<strong>閃剛時空</strong>（又譯明可夫斯基時空）<span class="en">(Minkowski space)</span>，它是實數域上的 4 維線性空間，並且指定作一個非退縮的對稱雙線性函數 $f$ 作為度量，也稱為內積。這样做的目的是使得<strong>洛倫茲變換</strong> <span class="en">(Lorentz transformation)</span>保持 $V$ 上的內積不變，從而保持時-空隔的平方（即 $f(\alpha-\beta,\alpha-\beta)$，其中 $\alpha,\beta\in V$）不變。</p>
+      <div class="box definition">
+        <h3>定義 5 <span class="en">Definition 5</span></h3>
+        <p>數域 $K$ 上線性空間 $V$ 如果指定作一個對稱雙線性函數 $f$，則稱 $V$ 是作一個<strong>正交空間</strong> <span class="en">(orthogonal space)</span>，稱 $f$ 是 $V$ 上做的一個<strong>內積（或度量）</strong>。用 $(V,f)$ 表示指定的內積為 $f$ 的正交空間，如果 $f$ 是非退縮的，則 $(V,f)$ 稱為<strong>正則的</strong> <span class="en">(nonsingular / regular)</span>；否則稱為<strong>非正則的</strong>。</p>
+        <p>例如，在閃剛時空中，內積 $f$ 是</p>
+        <div class="eqno">$$f(\alpha,\beta)=x_1y_1+x_2y_2+x_3y_3-c^2t_1t_2,\tag{10}$$<span class="no">(10)</span></div>
+        <p>其中 $c$ 是光速，$\alpha=(t_1,x_1,x_2,x_3)$，$\beta=(t_2,y_1,y_2,y_3)$。</p>
+        <p>在正交空間中，由於內積 $f$ 不要求有正定性，因此就無法引進長度、角度、距離等度量概念，但是仍有正交這一概念。</p>
+      </div>
+      <div class="box definition">
+        <h3>定義 6 <span class="en">Definition 6</span></h3>
+        <p>在正交空間 $(V,f)$ 中，如果 $f(\alpha,\beta)=0$，則稱 $\alpha$ 與 $\beta$ <strong>正交</strong>，記作 $\alpha\perp\beta$。由於 $f$ 是對稱的，於是從 $f(\alpha,\beta)=0$ 可推出 $f(\beta,\alpha)=0$，從而如果 $\alpha$ 與 $\beta$ 正交，則 $\beta$ 與 $\alpha$ 也正交。</p>
+        <p>在正交空間中，一個非零向量有可能会與自身正交。例如，在 $\boldsymbol{R}^4$ 中，對於 $\alpha=(x_1,x_2,x_3,x_4)$，$\beta=(y_1,y_2,y_3,y_4)$，令</p>
+        <div class="eqno">$$f(\alpha,\beta)\overset{\mathrm{def}}{=}x_1y_1-x_2y_2-x_3y_3-x_4y_4,\tag{11}$$<span class="no">(11)</span></div>
+        <p>容易驗證，$f$ 是 $\boldsymbol{R}^4$ 上作一個非退縮的對稱雙線性函數。在正交空間 $(\boldsymbol{R}^4,f)$ 中，設 $\alpha_1=(1,1,0,0)$，則</p>
+        <div class="eqno">$$f(\alpha_1,\alpha_1)=1^2-1^2=0,$$<span class="no"></span></div>
+        <p>從而 $\alpha_1$ 與自身正交。這樣的非零向量稱為<strong>迷向向量</strong> <span class="en">(isotropic vector)</span>。</p>
+      </div>
+      <div class="box definition">
+        <h3>定義 7 <span class="en">Definition 7</span></h3>
+        <p>數域 $K$ 上線性空間 $V$ 如果指定作一個<strong>斜對稱雙線性函數</strong> <span class="en">(skew-symmetric bilinear function)</span> $f$，則稱 $V$ 是作一個<strong>辛空間</strong> <span class="en">(symplectic space)</span>，用 $(V,f)$ 表示，稱 $f$ 是 $V$ 上做的一個<strong>內積（或辛內積）</strong> <span class="en">(symplectic inner product)</span>；如果 $f$ 是非退縮的，則稱 $(V,f)$ 是正則的；否則稱為非正則的。</p>
+        <p>例如，$\boldsymbol{R}^2$ 中，對於 $\alpha=(x_1,x_2)$，$\beta=(y_1,y_2)$，令</p>
+        <div class="eqno">$$f(\alpha,\beta)\overset{\mathrm{def}}{=}x_1y_2-x_2y_1,\tag{12}$$<span class="no">(12)</span></div>
+        <p>容易驗證，$f$ 是 $\boldsymbol{R}^2$ 上作一個非退縮的斜對稱雙線性函數。於是 $(\boldsymbol{R}^2,f)$ 成為一個辛空間。</p>
+        <p>與正交空間一樣，辛空間中有正交的概念，但沒有長度、角度、距離等概念，辛空間中也有迷向向量。</p>
+      </div>
+      <div class="box pingzhu">
+        <p><strong>對稱雙線性函數的對角形基：</strong>定理 3 指出，若 $f$ 是對稱雙線性函數，則存在基 $\eta_1,\eta_2,\cdots,\eta_n$，使得</p>
+        <div class="eqno">$$f(\alpha,\beta)=x_1y_1+x_2y_2+\cdots+x_py_p-x_{p+1}y_{p+1}-\cdots-x_ry_r,$$<span class="no"></span></div>
+        <p>其中 $0\leqslant p\leqslant r\leqslant n$，$(x_1,x_2,\cdots,x_n)'$，$(y_1,y_2,\cdots,y_n)'$ 分別為 $\alpha,\beta$ 在基 $\eta_1,\eta_2,\cdots,\eta_n$ 下的坐標。</p>
+      </div>
+
+      <h2 class="sec" id="ex95">習題 9.5</h2>
+      <div class="exercise">
+        <ol>
+          <li>在 $K^4$ 中，設 $\alpha=(x_1,x_2,x_3,x_4)'$，$\beta=(y_1,y_2,y_3,y_4)'$，令<br>
+            $$f(\alpha,\beta)=x_1y_1+x_2y_2+x_3y_3-x_4y_4,$$<span class="en-inline">On $K^4$ define $f(\alpha,\beta)=x_1y_1+x_2y_2+x_3y_3-x_4y_4$.</span><br>
+            (1) 證明 $f$ 是 $K^4$ 上做的一個雙線性函數；(2) 求 $f$ 在標準基 $\varepsilon_1,\varepsilon_2,\varepsilon_3,\varepsilon_4$ 下的度量矩陣；(3) 說明 $f$ 是非退縮的；(4) 說明 $f$ 是對稱的；(5) 求作一個向量 $\alpha\neq 0$，使得 $f(\alpha,\alpha)=0$。<br><span class="en-inline">(1) Prove $f$ is bilinear; (2) find its metric matrix in the standard basis; (3) show it is non-degenerate; (4) show it is symmetric; (5) find $\alpha\neq0$ with $f(\alpha,\alpha)=0$.</span></li>
+          <li>設 $f$ 是數域 $K$ 上線性空間 $V$ 上做的一個雙線性函數，證明：$f$ 是斜對稱的當且僅當 $\forall\,\alpha\in V$，有 $f(\alpha,\alpha)=0$。<br><span class="en-inline">Prove: $f$ is skew-symmetric iff $f(\alpha,\alpha)=0$ for all $\alpha\in V$.</span></li>
+          <li>證明：如果 $f$ 是實數域 $\boldsymbol{R}$ 上 $n$ 維線性空間 $V$ 上的對稱雙線性函數，則 $V$ 中存在作一個基，使得 $f$ 在此基下的表達式為對角形（見本節定理 3 後的評註）。<br><span class="en-inline">Prove the diagonal form theorem for symmetric bilinear functions over $\boldsymbol{R}$.</span></li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch9-s4.html"><span class="dir">上一章 previous</span>§4 酉空間</a>
+        <a href="ch9-glossary.html"><span class="dir">下一頁 next</span>術語中英對照 Glossary</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

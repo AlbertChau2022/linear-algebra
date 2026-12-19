@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§3 矩陣乘積的秩與行列式 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch4.html">第四章</a>
+    <a href="ch4-s1.html">§1</a>
+    <a href="ch4-s2.html">§2</a>
+    <a href="ch4-s3.html">§3</a>
+    <a href="ch4-s4.html">§4</a>
+    <a href="ch4-s5.html">§5</a>
+    <a href="ch4-s6.html">§6</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§3 乘積的秩與行列式</h2>
+    <div class="crumb">Rank and determinant of a matrix product</div>
+    <ul>
+      <li><a href="ch4.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch4-s2.html">§2 特殊矩陣</a></li>
+      <li class="current"><a href="ch4-s3.html">§3 矩陣乘積的秩與行列式</a></li>
+      <li><a href="#ex43">習題 4.3 Exercises</a></li>
+      <li><a href="ch4-s4.html">§4 可逆矩陣</a></li>
+      <li><a href="ch4-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§3 矩陣乘積的秩與行列式</h1>
+      <p class="page-subtitle">Rank and determinant of a matrix product <span class="en">（書頁 138–141）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 乘積的秩不會變大 <span class="en">The rank of a product cannot increase</span></h2>
+      <p>設</p>
+      $$A=\begin{bmatrix}1&0\\0&0\end{bmatrix},\quad B=\begin{bmatrix}0&0\\1&0\end{bmatrix},\quad C=\begin{bmatrix}1&1\\0&1\end{bmatrix},$$
+      <p>則 $AB=\begin{bmatrix}1&0\\0&0\end{bmatrix}\begin{bmatrix}0&0\\1&0\end{bmatrix}=\begin{bmatrix}0&0\\0&0\end{bmatrix}$，於是 $\mathrm{rank}(AB)=0$，而 $\mathrm{rank}(A)=1$，$\mathrm{rank}(B)=1$。又</p>
+      $$AC=\begin{bmatrix}1&0\\0&0\end{bmatrix}\begin{bmatrix}1&1\\0&1\end{bmatrix}=\begin{bmatrix}1&1\\0&0\end{bmatrix},$$
+      <p>於是 $\mathrm{rank}(AC)=1$，而 $\mathrm{rank}(A)=1$，$\mathrm{rank}(C)=2$。從上述例子，我們猜測：</p>
+      $$\mathrm{rank}(AB)\leqslant\mathrm{rank}(A),\quad \text{且}\quad \mathrm{rank}(AB)\leqslant\mathrm{rank}(B).$$
+
+      <h2 class="sec"><span class="tag tag-fenxi">論證</span> 秩的不等式與 $A'A$ <span class="en">Rank inequalities and $A'A$</span></h2>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 1</span> <span class="en">Theorem 1</span></div>
+        <p>設 $A=(a_{ij})_{s\times n}$，$B=(b_{ij})_{n\times m}$，則</p>
+        $$\mathrm{rank}(AB)\leqslant\min\{\mathrm{rank}(A),\mathrm{rank}(B)\}. \tag{1}$$
+        <p><strong>證明：</strong>設 $A$ 的列向量組是 $\alpha_1,\alpha_2,\cdots,\alpha_n$，則</p>
+        $$AB=(\alpha_1,\alpha_2,\cdots,\alpha_n)\begin{bmatrix}b_{11}&b_{12}&\cdots&b_{1m}\\ b_{21}&b_{22}&\cdots&b_{2m}\\ \vdots&\vdots&&\vdots\\ b_{n1}&b_{n2}&\cdots&b_{nm}\end{bmatrix}=(b_{11}\alpha_1+\cdots+b_{n1}\alpha_n,\ \cdots,\ b_{1m}\alpha_1+\cdots+b_{nm}\alpha_n).$$
+        <p>上式表明，$AB$ 的列向量組可以由 $A$ 的列向量組線性表出，因此 $AB$ 的列秩小於或等於 $A$ 的列秩，即 $\mathrm{rank}(AB)\leqslant\mathrm{rank}(A)$。利用這個結論又可以得到</p>
+        $$\mathrm{rank}(AB)=\mathrm{rank}[(AB)']=\mathrm{rank}(B'A')\leqslant\mathrm{rank}(B')=\mathrm{rank}(B).$$
+        <p>因此 $\mathrm{rank}(AB)\leqslant\min\{\mathrm{rank}(A),\mathrm{rank}(B)\}$。$\blacksquare$</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">命題 2</span> <span class="en">Proposition 2</span></div>
+        <p>設 $A$ 是實數域上 $s\times n$ 矩陣，則</p>
+        $$\mathrm{rank}(A'A)=\mathrm{rank}(AA')=\mathrm{rank}(A). \tag{2}$$
+        <p><strong>證明：</strong>如果我們能夠證明 $n$ 元齊次線性方程組 $(A'A)X=0$ 與 $AX=0$ 同解，則它們的解空間一致，從而由維數公式得 $n-\mathrm{rank}(A'A)=n-\mathrm{rank}(A)$，由此得出 $\mathrm{rank}(A'A)=\mathrm{rank}(A)$。現在來證明 $(A'A)X=0$ 與 $AX=0$ 同解。設 $\eta$ 是 $AX=0$ 的解，則 $A\eta=0$，從而 $(A'A)\eta=0$，因此 $\eta$ 也是 $(A'A)X=0$ 的解。反之，設 $\delta$ 是 $(A'A)X=0$ 的解，則</p>
+        $$(A'A)\delta=0.\tag{3}$$
+        <p>(3) 式兩邊左乘 $\delta'$ 得</p>
+        $$\delta'A'A\delta=0,\quad \text{即}\quad (A\delta)'(A\delta)=0.\tag{4}$$
+        <p>設 $A\delta=(c_1,c_2,\cdots,c_s)'$，則由 (4) 式得 $(c_1,c_2,\cdots,c_s)\begin{bmatrix}c_1\\c_2\\ \vdots\\ c_s\end{bmatrix}=c_1^2+c_2^2+\cdots+c_s^2=0$。由於 $c_1,c_2,\cdots,c_s$ 都是實數，因此 $c_1=c_2=\cdots=c_s=0$，從而 $A\delta=0$，即 $\delta$ 是 $AX=0$ 的解。因此 $(A'A)X=0$ 與 $AX=0$ 同解。據前面所述，$\mathrm{rank}(A'A)=\mathrm{rank}(A)$。也有</p>
+        $$\mathrm{rank}(AA')=\mathrm{rank}[(A'A)'(A')]=\mathrm{rank}(A')=\mathrm{rank}(A).\ \blacksquare$$
+      </div>
+
+      <h2 class="sec">乘積的行列式 <span class="en">Determinant of a product</span></h2>
+      <p>設</p>
+      $$A=\begin{bmatrix}1&-1\\2&3\end{bmatrix},\quad B=\begin{bmatrix}4&0\\1&5\end{bmatrix},$$
+      <p>則 $AB=\begin{bmatrix}3&-5\\11&15\end{bmatrix}$，從而 $|AB|=\begin{vmatrix}3&-5\\11&15\end{vmatrix}=45+55=100$。又</p>
+      $$|A|=\begin{vmatrix}1&-1\\2&3\end{vmatrix}=5,\qquad |B|=\begin{vmatrix}4&0\\1&5\end{vmatrix}=20,$$
+      <p>因此 $|A||B|=100=|AB|$。從上例受到啟發，我們猜測：對於 $n$ 階矩陣 $A,B$，有 $|AB|=|A||B|$。</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 3</span> <span class="en">Theorem 3</span></div>
+        <p>設 $A,B$ 都是 $n$ 階矩陣，則</p>
+        $$|AB|=|A||B|. \tag{5}$$
+        <p><strong>證明：</strong>我們對 $n=2$ 的情形寫出證明，至於一般情形，證明方法是類似的。我們有</p>
+        $$\begin{vmatrix} A&0\\ -I&B\end{vmatrix}=|A||B|.$$
+        <p>另一方面，對分塊行列式作初等變換（用 $A$ 的行消去 $-I$ 行對應列，再用 $B$ 處理），最終可得</p>
+        $$\begin{vmatrix} A&0\\ -I&B\end{vmatrix}=\big|a_{11}b_{11}+a_{12}b_{21}\ \cdots\big|=\left|\begin{matrix}AB\end{matrix}\right|=|AB|.$$
+        <p>因此 $|AB|=|A||B|$。$\blacksquare$ 用數學歸納法，定理 3 可以推廣到多個 $n$ 階矩陣相乘的情形。</p>
+        <p><strong>注：</strong>數域上的 $n$ 階矩陣 $A$ 稱為<strong>非退化的</strong> <span class="en">(non-degenerate)</span>，如果 $|A|\neq 0$；否則稱為<strong>退化的</strong> <span class="en">(degenerate)</span>。</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 4（Binet–Cauchy 公式）</span> <span class="en">Theorem 4 (Binet–Cauchy formula)</span></div>
+        <p>設 $A$ 是 $s\times n$ 矩陣，$B$ 是 $n\times s$ 矩陣。如果 $s>n$，則 $|AB|=0$；如果 $s\leqslant n$，則 $|AB|$ 等於 $A$ 的所有 $s$ 階子式與 $B$ 的相應 $s$ 階子式的乘積之和，即</p>
+        $$|AB|=\sum_{1\leqslant v_1<v_2<\cdots<v_s\leqslant n}A\begin{pmatrix}1,2,\cdots,s\\ v_1,v_2,\cdots,v_s\end{pmatrix}B\begin{pmatrix}v_1,v_2,\cdots,v_s\\ 1,2,\cdots,s\end{pmatrix}. \tag{6}$$
+        <p><strong>證明：</strong>如果 $s>n$，則</p>
+        $$\mathrm{rank}(AB)\leqslant\mathrm{rank}(A)\leqslant n<s,$$
+        <p>因此 $s$ 階矩陣 $AB$ 不是滿秩矩陣，從而 $|AB|=0$。當 $s\leqslant n$ 時，公式 (6) 的證明可參看丘維聲編著的《高等代數（上册）》第 204–205 頁。$\blacksquare$</p>
+      </div>
+
+      <h2 class="sec" id="ex43">習題 4.3</h2>
+      <div class="exercise">
+        <ol>
+          <li>證明：$\mathrm{rank}(A+B)\leqslant\mathrm{rank}(A)+\mathrm{rank}(B)$。</li>
+          <li>一個矩陣稱為<strong>行（列）滿秩矩陣</strong> <span class="en">(row (column) full rank matrix)</span>，如果它的行（列）向量組是線性無關的。證明：如果一個 $s\times n$ 矩陣 $A$ 的秩為 $r$，則有 $s\times r$ 的列滿秩矩陣 $B$ 和 $r\times n$ 行滿秩矩陣 $C$，使得 $A=BC$。</li>
+          <li>證明：設 $A$ 是 $n$ 階矩陣，則 $|AA'|=|A|^2$。</li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch4-s2.html"><span class="dir">上一頁 previous</span>§2 特殊矩陣</a>
+        <a href="ch4-s4.html"><span class="dir">下一頁 next</span>§4 可逆矩陣</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

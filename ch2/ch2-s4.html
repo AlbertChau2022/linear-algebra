@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§4 行列式按一行（列）展開 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch2.html">第二章</a>
+    <a href="ch2-s1.html">§1</a>
+    <a href="ch2-s2.html">§2</a>
+    <a href="ch2-s3.html">§3</a>
+    <a href="ch2-s4.html">§4</a>
+    <a href="ch2-s5.html">§5</a>
+    <a href="ch2-s6.html">§6</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§4 行列式按一行（列）展開</h2>
+    <div class="crumb">Expansion along a row (column)</div>
+    <ul>
+      <li><a href="ch2.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch2-s3.html">§3 行列式的性質</a></li>
+      <li class="current"><a href="ch2-s4.html">§4 按一行（列）展開</a></li>
+      <li><a href="#ex24">習題 2.4 Exercises</a></li>
+      <li><a href="ch2-s5.html">§5 克萊姆法則</a></li>
+      <li><a href="ch2-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§4 行列式按一行（列）展開</h1>
+      <p class="page-subtitle">Expansion of a determinant along a row (column) <span class="en">（書頁 42–50）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 3 階行列式與 2 階行列式的關係 <span class="en">Relating 3-order to 2-order determinants</span></h2>
+      <p>研究 3 階行列式與 2 階行列式的關係：</p>
+      <p class="flow">
+      $$\begin{vmatrix}2&1&3\\ 0&5&6\\ 0&4&7\end{vmatrix}
+      =2\times5\times7+1\times6\times0+3\times0\times4-3\times5\times0-1\times0\times7-2\times6\times4$$
+      </p>
+      <p class="flow">
+      $$=2\times(5\times7-6\times4)+1\times(6\times0-0\times7)+3\times(0\times4-5\times0)$$
+      </p>
+      <div class="eqno">
+        <div>
+        $$=2\times\begin{vmatrix}5&6\\ 4&7\end{vmatrix}-1\times\begin{vmatrix}0&6\\ 0&7\end{vmatrix}+3\times\begin{vmatrix}0&5\\ 0&4\end{vmatrix}.$$
+        </div>
+        <span class="no">(1)</span>
+      </div>
+      <p>(1) 式中，$\begin{vmatrix}5&6\\ 4&7\end{vmatrix}$ 是劃去 3 階行列式的第 1 行和第 1 列，剩下的元素按原來次序組成的 2 階行列式，稱它為 $(1,1)$ 元的<strong>餘子式</strong> <span class="en">(minor)</span>。類似地，(1) 式中第 2 個行列式是 $(1,2)$ 元的餘子式，第 3 個行列式是 $(1,3)$ 元的餘子式。為了使 (1) 式中各項所帶的符號都變成正號，我們把 (1) 式寫成</p>
+      <p class="flow">
+      $$2\times(-1)^{1+1}\begin{vmatrix}5&6\\ 4&7\end{vmatrix}+1\times(-1)^{1+2}\begin{vmatrix}0&6\\ 0&7\end{vmatrix}+3\times(-1)^{1+3}\begin{vmatrix}0&5\\ 0&4\end{vmatrix}.\qquad(2)$$
+      </p>
+      <p>把 (2) 式中的 $(-1)^{1+1}\begin{vmatrix}5&6\\ 4&7\end{vmatrix}$、$(-1)^{1+2}\begin{vmatrix}0&6\\ 0&7\end{vmatrix}$、$(-1)^{1+3}\begin{vmatrix}0&5\\ 0&4\end{vmatrix}$ 分別稱為 $(1,1)$ 元的<strong>代數餘子式</strong> <span class="en">(cofactor)</span>、$(1,2)$ 元的代數餘子式、$(1,3)$ 元的代數餘子式。於是從上面的討論得出：</p>
+      <p><strong>3 階行列式等於它的第 1 行元素與自己的代數餘子式的乘積之和。</strong></p>
+      <p>我們猜想這一結論對於 <i>n</i> 階行列式的任意一行也成立。</p>
+
+      <h2 class="sec">論證 <span class="en">Theory</span></h2>
+      <p><i>n</i> 階行列式中，劃去第 <i>i</i> 行和第 <i>j</i> 列，剩下的元素按原來次序組成的 <i>n</i>−1 階行列式稱為 $(i,j)$ 元的<strong>餘子式</strong>，記作 $M_{ij}$。令</p>
+      <p>$$A_{ij}=(-1)^{i+j}M_{ij},$$</p>
+      <p>稱 $A_{ij}$ 是 $(i,j)$ 元的<strong>代數餘子式</strong> <span class="en">(cofactor of the entry $(i,j)$)</span>。</p>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 1</span> <span class="en">Theorem 1</span></div>
+        <p><i>n</i> 階行列式 $|A|$ 等於它的第 <i>i</i> 行元素與自己的代數餘子式的乘積之和。即</p>
+        <div class="eqno">
+          <div>
+          $$|A|=a_{i1}A_{i1}+a_{i2}A_{i2}+\cdots+a_{in}A_{in}\overset{\text{def}}{=}\sum_{j=1}^{n}a_{ij}A_{ij},$$
+          </div>
+          <span class="no">(3)</span>
+        </div>
+        <p>其中 $i\in\{1,2,\cdots,n\}$，$\sum_{j=1}^{n}$ 表示對於 $j=1,2,3,\cdots,n$ 求和。(3) 式稱為 <i>n</i> 階行列式按第 <i>i</i> 行的展開式。</p>
+      </div>
+
+      <p>我們來證明 4 階行列式按第 2 行的展開式，其方法也適用於 <i>n</i> 階行列式的一般情形。</p>
+      <p>把 4 階行列式 $|A|$ 的 4! 項按照第 2 行的 4 個元素分成 4 組：</p>
+      <p class="flow">
+      $$|A|=\sum_{k_1k_3k_4}(-1)^{\tau(k_1jk_3k_4)}a_{1k_1}a_{2j}a_{3k_3}a_{4k_4}
+      =\sum_{j=1}^{4}a_{2j}\Big(\sum_{k_1k_3k_4}(-1)(-1)^{\tau(k_1k_3k_4)}a_{1k_1}a_{3k_3}a_{4k_4}\Big)$$
+      </p>
+      <p class="flow">
+      $$=\sum_{j=1}^{4}a_{2j}(-1)\Big(\sum_{k_1k_3k_4}(-1)^{(j-1)+\tau(k_1k_3k_4)}a_{1k_1}a_{3k_3}a_{4k_4}\Big)
+      =\sum_{j=1}^{4}a_{2j}(-1)(-1)^{j-1}\Big(\sum_{k_1k_3k_4}(-1)^{\tau(k_1k_3k_4)}a_{1k_1}a_{3k_3}a_{4k_4}\Big)$$
+      </p>
+      <p>$$=\sum_{j=1}^{4}a_{2j}(-1)^{2+j}M_{2j}=\sum_{j=1}^{n}a_{2j}A_{2j}.$$</p>
+      <p>這就證明了 4 階行列式 $|A|$ 等於它的第 2 行元素與自己的代數餘子式的乘積之和。</p>
+      <p>由於行列式中行與列的地位是對稱的，因此從定理 1 和性質 1 可以得出：</p>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 2</span> <span class="en">Theorem 2</span></div>
+        <p><i>n</i> 階行列式 $|A|$ 等於它的第 <i>j</i> 列元素與自己的代數餘子式的乘積之和。即</p>
+        <p>$$|A|=a_{1j}A_{1j}+a_{2j}A_{2j}+\cdots+a_{nj}A_{nj}=\sum_{i=1}^{n}a_{ij}A_{ij},$$</p>
+        <p>其中 $j\in\{1,2,\cdots,n\}$。(4) 式稱為行列式按第 <i>j</i> 列的展開式。</p>
+      </div>
+
+      <p>利用行列式的性質 7 等可以把行列式的某一行（或某一列）的許多元素變成 0，然後按這一行（或這一列）展開就可把 <i>n</i> 階行列式轉化為 <i>n</i>−1 階行列式，減少計算量。這是計算行列式的又一個基本方法。</p>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> <span class="en">Demonstration</span></h2>
+      <div class="box example">
+        <div class="box-title">例 1 <span class="en">Example 1</span> 計算行列式 <span class="en">Compute</span></div>
+        <p>$$\begin{vmatrix}2&-3&7\\ -4&1&-2\\ 9&-2&3\end{vmatrix}.$$</p>
+        <p><strong>解 Solution.</strong> 為了盡量避免分數運算，盡可能存在 1 或 −1 所在的行（或列），把該行（或列）的許多元素變成 0，然後按這一行（或列）展開。現在選擇 1所在的第 2 行。</p>
+        <p>原式$\overset{①＋②\cdot4,\ ③＋②\cdot2}{=}\begin{vmatrix}-10&-3&1\\ 0&1&0\\ 1&-2&-1\end{vmatrix}=1\cdot(-1)^{2+2}\begin{vmatrix}-10&1\\ 1&-1\end{vmatrix}=9.$</p>
+      </div>
+
+      <div class="box example">
+        <div class="box-title">例 2 <span class="en">Example 2</span> 計算行列式 <span class="en">Compute</span></div>
+        <p>$$\begin{vmatrix}\lambda-6&2&-2\\ 2&\lambda-3&-4\\ -2&-4&\lambda-3\end{vmatrix}.$$</p>
+        <p><strong>解 Solution.</strong></p>
+        <p class="flow">
+        $$\text{原式}\overset{③＋②\cdot1}{=}\begin{vmatrix}\lambda-6&2&-2\\ 2&\lambda-3&-4\\ 0&\lambda-7&\lambda-7\end{vmatrix}
+        \overset{②＋③\cdot(-1)}{=}\begin{vmatrix}\lambda-6&4&-2\\ 2&\lambda+1&-4\\ 0&0&\lambda-7\end{vmatrix}$$
+        </p>
+        <p>$$=(\lambda-7)(-1)^{3+3}\begin{vmatrix}\lambda-6&4\\ 2&\lambda+1\end{vmatrix}=(\lambda-7)(\lambda^2-5\lambda-14)=(\lambda-7)^2(\lambda+2).$$</p>
+      </div>
+
+      <div class="box example">
+        <div class="box-title">例 3 <span class="en">Example 3</span> 計算 <i>n</i> 階行列式（<i>n</i>&gt;1） <span class="en">Compute the <i>n</i>-order determinant</span></div>
+        <p>$$\begin{vmatrix}a&b&0&0&\cdots&0&0&0\\ 0&a&b&0&\cdots&0&0&0\\ 0&0&a&b&\cdots&0&0&0\\ \vdots&\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots\\ 0&0&0&0&\cdots&0&a&b\\ b&0&0&0&\cdots&0&0&a\end{vmatrix}.$$</p>
+        <p><strong>解 Solution.</strong> 先按第 1 列展開，得</p>
+        <p class="flow">
+        $$\text{原式}=a\begin{vmatrix}a&b&0&\cdots&0&0&0\\ 0&a&b&\cdots&0&0&0\\ \vdots&\vdots&\vdots&&\vdots&\vdots&\vdots\\ 0&0&0&\cdots&0&a&b\\ 0&0&0&\cdots&0&0&a\end{vmatrix}
+        +b(-1)^{n+1}\begin{vmatrix}b&0&0&\cdots&0&0&0\\ a&b&0&\cdots&0&0&0\\ \vdots&\vdots&\vdots&&\vdots&\vdots&\vdots\\ 0&0&0&\cdots&0&a&b\end{vmatrix}$$
+        </p>
+        <p>$$=aa^{n-1}+(-1)^{n+1}bb^{n-1}=a^n+(-1)^{n+1}b^n.$$</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 與 <span class="tag tag-dingli">定理 3、4</span> 異行（列）展開 <span class="en">Expansion against other rows/columns</span></h2>
+      <p>把下述 3 階行列式 $|A|$ 的第 1 行元素與第 2 行相應元素的代數餘子式相乘，然後相加，結果如何呢？</p>
+      <p>$$|A|=\begin{vmatrix}a_1&a_2&a_3\\ b_1&b_2&b_3\\ c_1&c_2&c_3\end{vmatrix},\qquad
+      a_1A_{21}+a_2A_{22}+a_3A_{23}=0.$$</p>
+      <p>具體計算：$a_1(-1)^{2+1}\begin{vmatrix}a_2&a_3\\ c_2&c_3\end{vmatrix}+a_2(-1)^{2+2}\begin{vmatrix}a_1&a_3\\ c_1&c_3\end{vmatrix}+a_3(-1)^{2+3}\begin{vmatrix}a_1&a_2\\ c_1&c_2\end{vmatrix}=\begin{vmatrix}a_1&a_2&a_3\\ a_1&a_2&a_3\\ c_1&c_2&c_3\end{vmatrix}=0$（兩行相同）。這表明 3 階行列式的第 1 行元素與第 2 行相應元素的代數餘子式的乘積之和等於 0。我們猜想對於 <i>n</i> 階行列式也有類似的結論。</p>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 3</span> <span class="en">Theorem 3</span></div>
+        <p><i>n</i> 階行列式 $|A|$ 的第 <i>i</i> 行元素與第 <i>k</i> 行（$k\neq i$）相應元素的代數餘子式的乘積之和等於零。即當 $k\neq i$ 時，有</p>
+        <p>$$\sum_{j=1}^{n}a_{ij}A_{kj}=0,\quad\text{其中 }i,k\in\{1,2,\cdots,n\}.\qquad(5)$$</p>
+      </div>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 4</span> <span class="en">Theorem 4</span></div>
+        <p><i>n</i> 階行列式 $|A|$ 的第 <i>j</i> 列元素與第 <i>l</i> 列（$l\neq j$）相應元素的代數餘子式的乘積之和等於零。即當 $l\neq j$ 時，有</p>
+        <p>$$\sum_{i=1}^{n}a_{ij}A_{il}=0,\quad\text{其中 }j,l\in\{1,2,\cdots,n\}.\qquad(6)$$</p>
+      </div>
+
+      <p>公式 (3),(5) 與公式 (4),(6) 可以分別寫成</p>
+      <p>$$\sum_{j=1}^{n}a_{ij}A_{kj}=\begin{cases}|A|,&\text{當 }k=i,\\ 0,&\text{當 }k\neq i;\end{cases}\qquad
+      \sum_{i=1}^{n}a_{ij}A_{il}=\begin{cases}|A|,&\text{當 }l=j,\\ 0,&\text{當 }l\neq j.\end{cases}$$</p>
+
+      <h2 class="sec" id="ex24">習題 2.4 <span class="en">Exercises 2.4</span></h2>
+      <div class="exercises">
+        <div class="exercise">
+          <p><span class="ex-no">1.</span> 計算下列行列式：<br>
+          <span class="en">Compute the following determinants:</span></p>
+          <p>$(1)\ \begin{vmatrix}1&-2&0&4\\ 2&-5&1&-3\\ 4&1&-2&6\\ -3&2&7&1\end{vmatrix};\qquad
+          (2)\ \begin{vmatrix}2&-4&-3&5\\ -3&1&4&-2\\ 7&2&5&3\\ 4&-3&-2&6\end{vmatrix};$</p>
+          <p>$(3)\ \begin{vmatrix}\lambda-2&-2&2\\ -2&\lambda-5&4\\ 2&4&\lambda-5\end{vmatrix};\qquad
+          (4)\ \begin{vmatrix}\lambda-2&-3&-2\\ -1&\lambda-8&-2\\ 2&14&\lambda+3\end{vmatrix}.$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">2.</span> 計算 <i>n</i> 階行列式<br>
+          <span class="en">Compute the <i>n</i>-order determinant</span></p>
+          <p>$$\begin{vmatrix}a_1&a_2&a_3&\cdots&a_{n-1}&a_n\\ 1&-1&0&\cdots&0&0\\ 0&2&-2&\cdots&0&0\\ \vdots&\vdots&\vdots&&\vdots&\vdots\\ 0&0&0&\cdots&n-1&1-n\end{vmatrix}.$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">3.</span> 計算 <i>n</i> 階行列式（<i>n</i>≥2）<span class="en">Compute ($n\geq2$):</span></p>
+          <p>$$\begin{vmatrix}1&a_1&a_1^2&\cdots&a_1^{n-1}\\ 1&a_2&a_2^2&\cdots&a_2^{n-1}\\ \vdots&\vdots&\vdots&&\vdots\\ 1&a_n&a_n^2&\cdots&a_n^{n-1}\end{vmatrix}.$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">4.</span> 用數學歸納法證明：對一切 $n\geq2$，有<br>
+          <span class="en">Prove by induction, for all $n\geq2$:</span></p>
+          <p>$$\begin{vmatrix}x&0&0&\cdots&0&0&a_0\\ -1&x&0&\cdots&0&0&a_1\\ 0&-1&x&\cdots&0&0&a_2\\ \vdots&\vdots&\vdots&&\vdots&\vdots&\vdots\\ 0&0&0&\cdots&-1&x&a_{n-2}\\ 0&0&0&\cdots&0&-1&x+a_{n-1}\end{vmatrix}=x^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0.$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">5.</span> 計算 <i>n</i> 階行列式<br>
+          <span class="en">Compute the <i>n</i>-order determinant</span></p>
+          <p>$$D_n=\begin{vmatrix}2&-1&0&0&\cdots&0&0&0\\ -1&2&-1&0&\cdots&0&0&0\\ 0&-1&2&-1&\cdots&0&0&0\\ \vdots&\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots\\ 0&0&0&0&\cdots&-1&2&-1\\ 0&0&0&0&\cdots&0&-1&2\end{vmatrix}.$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">6.</span> 計算 <i>n</i> 階行列式<br>
+          <span class="en">Compute the <i>n</i>-order determinant</span></p>
+          <p>$$\begin{vmatrix}2a&a^2&0&0&\cdots&0&0&0\\ 1&2a&a^2&0&\cdots&0&0&0\\ 0&1&2a&a^2&\cdots&0&0&0\\ \vdots&\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots\\ 0&0&0&0&\cdots&1&2a&a^2\\ 0&0&0&0&\cdots&0&1&2a\end{vmatrix}.$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">*7.</span> 解方程<br>
+          <span class="en">Solve the equation</span></p>
+          <p>$$\begin{vmatrix}1&1&\cdots&1\\ x&a_1&\cdots&a_{n-1}\\ x^2&a_1^2&\cdots&a_{n-1}^2\\ \vdots&\vdots&&\vdots\\ x^{n-1}&a_1^{n-1}&\cdots&a_{n-1}^{n-1}\end{vmatrix}=0,$$</p>
+          <p>其中 $a_1,a_2,\cdots,a_{n-1}$ 是兩兩不同的數。<span class="en">where the $a_i$ are pairwise distinct.</span></p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">*8.</span> 計算 <i>n</i> 階行列式<br>
+          <span class="en">Compute the <i>n</i>-order determinant</span></p>
+          <p>$$\begin{vmatrix}1&2&2&\cdots&2&2&2\\ 2&2&2&\cdots&2&2&2\\ 2&2&3&\cdots&2&2&2\\ \vdots&\vdots&\vdots&&\vdots&\vdots&\vdots\\ 2&2&2&\cdots&2&n-1&2\\ 2&2&2&\cdots&2&2&n\end{vmatrix}.$$</p>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="ch2-s3.html"><span class="dir">上一頁 previous</span>§3 行列式的性質</a>
+        <a href="ch2-s5.html"><span class="dir">下一頁 next</span>§5 克萊姆法則</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

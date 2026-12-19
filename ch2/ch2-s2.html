@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§2 n 階行列式的定義 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch2.html">第二章</a>
+    <a href="ch2-s1.html">§1</a>
+    <a href="ch2-s2.html">§2</a>
+    <a href="ch2-s3.html">§3</a>
+    <a href="ch2-s4.html">§4</a>
+    <a href="ch2-s5.html">§5</a>
+    <a href="ch2-s6.html">§6</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§2 <i>n</i> 階行列式的定義</h2>
+    <div class="crumb">Definition of determinants of order <i>n</i></div>
+    <ul>
+      <li><a href="ch2.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch2-s1.html">§1 <i>n</i> 元排列</a></li>
+      <li class="current"><a href="ch2-s2.html">§2 <i>n</i> 階行列式的定義</a></li>
+      <li><a href="#ex22">習題 2.2 Exercises</a></li>
+      <li><a href="ch2-s3.html">§3 行列式的性質</a></li>
+      <li><a href="ch2-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§2 <i>n</i> 階行列式的定義</h1>
+      <p class="page-subtitle">Definition of determinants of order <i>n</i> <span class="en">（書頁 27–31）</span></p>
+
+      <h2 class="sec"><span class="tag tag-sikao">思考</span> <span class="en">Motivation</span></h2>
+      <p>2 階行列式是一個表達式：</p>
+      <p>$$\begin{vmatrix}a_{11}&a_{12}\\ a_{21}&a_{22}\end{vmatrix}=a_{11}a_{22}-a_{12}a_{21}.$$</p>
+      <p>如何定義 3 階行列式？它應該是什麼樣的表達式？</p>
+
+      <h2 class="sec"><span class="tag tag-fenxi">分析</span> 從 2 階到 3 階 <span class="en">From order 2 to order 3</span></h2>
+      <p>從 2 階行列式看到，它的一項是位於不同行、不同列的兩個元素的乘積；第 1 項 $a_{11}a_{22}$ 前面帶正號，此時這兩個元素按行指標成自然序排好，其列指標所成排列是偶排列；第 2 項 $-a_{12}a_{21}$ 帶負號，其行指標成自然序排列，列指標的排列 21 是奇排列。由於 2 元排列共 2! 個，因此 2 階行列式共有 2! 項，即 2 項。</p>
+      <p>從 2 階行列式的上述特點受到啟發，我們定義 3 階行列式是如下的表達式：</p>
+      <p>$$\begin{vmatrix}a_{11}&a_{12}&a_{13}\\ a_{21}&a_{22}&a_{23}\\ a_{31}&a_{32}&a_{33}\end{vmatrix}\overset{\text{def}}{=}a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}-a_{12}a_{21}a_{33}-a_{11}a_{23}a_{32},$$</p>
+      <p>即 3 階行列式是 3! 項的代數和，其中每一項都是位於不同行、不同列的 3 個元素的乘積，把每一項的 3 個元素按行指標成自然序排好位置，當列指標形成的排列是偶排列時，該項帶正號；奇排列時，該項帶負號。</p>
+      <p>（注意：123, 231, 312 都是偶排列；而 321, 213, 132 都是奇排列。）3 階行列式的 6 項及其所帶符號可以採用下圖來記憶：</p>
+      <p>把 $a_{11},a_{22},a_{33}$、$a_{12},a_{23},a_{31}$、$a_{13},a_{21},a_{32}$ 三條「正」對角鏈（實線）取正號；把 $a_{13},a_{22},a_{31}$、$a_{11},a_{23},a_{32}$、$a_{12},a_{21},a_{33}$ 三條「反」對角鏈（虛線）取負號（書中以 Sarrus 法圖示）。</p>
+
+      <h2 class="sec">3 階行列式的一般項 <span class="en">The general term</span></h2>
+      <p>3 階行列式的每一項的 3 個元素的乘積都是形如</p>
+      <p>$$a_{1j_1}a_{2j_2}a_{3j_3},$$</p>
+      <p>其中 $j_1j_2j_3$ 是一個 3 元排列。這一項前面所帶的符號由排列 $j_1j_2j_3$ 的奇偶性決定：奇排列時，帶負號；偶排列時，帶正號。於是可以用 $(-1)^{\tau(j_1j_2j_3)}$ 來確定該項前面所帶的符號。從而 3 階行列式的每一項都是形如</p>
+      <p>$$(-1)^{\tau(j_1j_2j_3)}a_{1j_1}a_{2j_2}a_{3j_3}.\qquad(3)$$</p>
+      <p>由於 $j_1j_2j_3$ 可以取遍 3! 個 3 元排列，因此 3 階行列式是形如 (3) 的 3! 項的和。我們用 $\sum$ 表示求和，稱 $\sum$ 是<strong>連加號</strong> <span class="en">(summation sign)</span>。於是 3 階行列式的定義可以簡潔地寫成</p>
+      <div class="eqno">
+        <div>
+        $$\begin{vmatrix}a_{11}&a_{12}&a_{13}\\ a_{21}&a_{22}&a_{23}\\ a_{31}&a_{32}&a_{33}\end{vmatrix}\overset{\text{def}}{=}\sum_{j_1j_2j_3}(-1)^{\tau(j_1j_2j_3)}a_{1j_1}a_{2j_2}a_{3j_3},$$
+        </div>
+        <span class="no">(4)</span>
+      </div>
+      <p>其中 $\sum_{j_1j_2j_3}$ 表示對於所有 3 元排列求和。</p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> <i>n</i> 階行列式 <span class="en">The <i>n</i>-order determinant</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 1</span> <span class="en">Definition 1</span> <i>n</i> 階行列式</div>
+        <p>$$\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ a_{21}&a_{22}&\cdots&a_{2n}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{vmatrix}\overset{\text{def}}{=}\sum_{j_1j_2\cdots j_n}(-1)^{\tau(j_1j_2\cdots j_n)}a_{1j_1}a_{2j_2}\cdots a_{nj_n},$$</p>
+        <p>其中 $j_1j_2\cdots j_n$ 是一個 <i>n</i> 元排列，$\sum_{j_1j_2\cdots j_n}$ 表示對所有 <i>n</i> 元排列求和。</p>
+      </div>
+      <p>令 $A=(a_{ij})_{n\times n}$，則 <i>n</i> 階行列式也稱為 <strong><i>n</i> 級矩陣 A 的行列式</strong> <span class="en">(the determinant of the <i>n</i>-order matrix <i>A</i>)</span>，簡記作 $|A|$ 或者 $\det(A)$。</p>
+      <p><strong>注意 Caution：</strong> <i>n</i> 級矩陣 $A$ 是指形如 $(a_{ij})$ 的一張表，而 <i>n</i> 階行列式 $|A|$ 是指一個表達式（一個數），不要混淆它們。按照定義 1，1 階行列式 $|a|=a$。</p>
+
+      <h2 class="sec"><span class="tag tag-sikao">思考</span> 上三角形行列式 <span class="en">Upper triangular determinant</span></h2>
+      <p>如何運用行列式的定義計算 4 階行列式</p>
+      <div class="eqno">
+        <div>
+        $$\begin{vmatrix}a_{11}&a_{12}&a_{13}&a_{14}\\ 0&a_{22}&a_{23}&a_{24}\\ 0&0&a_{33}&a_{34}\\ 0&0&0&a_{44}\end{vmatrix}$$
+        </div>
+        <span class="no">(7)</span>
+      </div>
+      <p>的值？</p>
+      <p><strong>分析 Analysis.</strong> 上述 4 階行列式的主對角線下方的元素全為 0，像這樣的行列式稱為<strong>上三角形行列式</strong> <span class="en">(upper triangular determinant)</span>。</p>
+      <p>按照行列式的定義，行列式 (7) 的每一項是取自不同行、不同列的 4 個元素的乘積。由於第 4 行有 3 個 0，因此第 4 行只有取 $a_{44}$ 才有可能使乘積項不為 0，此時第 3 行只有取 $a_{33}$ 才有可能使乘積項不為 0（注意第 4 行已經取了第 4 列的元素 $a_{44}$，因此第 3 行不能取第 4 列元素 $a_{34}$）。類似地，第 2 行只能取 $a_{22}$，第 1 行只能取 $a_{11}$ 才有可能使乘積項不為 0，這一項 $a_{11}a_{22}a_{33}a_{44}$ 前面帶正號。因此</p>
+      <div class="eqno">
+        <div>
+        $$\begin{vmatrix}a_{11}&a_{12}&a_{13}&a_{14}\\ 0&a_{22}&a_{23}&a_{24}\\ 0&0&a_{33}&a_{34}\\ 0&0&0&a_{44}\end{vmatrix}=a_{11}a_{22}a_{33}a_{44}.$$
+        </div>
+        <span class="no">(8)</span>
+      </div>
+      <p>類似的方法可以得出</p>
+      <div class="eqno">
+        <div>
+        $$\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ 0&a_{22}&\cdots&a_{2n}\\ \vdots&\vdots&&\vdots\\ 0&0&\cdots&a_{nn}\end{vmatrix}=a_{11}a_{22}\cdots a_{nn}.$$
+        </div>
+        <span class="no">(9)</span>
+      </div>
+      <p>即 <strong><i>n</i> 階上三角形行列式的值等於它的主對角線上 <i>n</i> 個元素的乘積</strong>。</p>
+
+      <h2 class="sec"><span class="tag tag-pingzhu">評註</span> 行指標版本 <span class="en">The row-index version</span></h2>
+      <p>在 3 階行列式的定義中，我們把每一項的 3 個元素的乘積按照行指標成自然序排好位置，但是數的乘法有交換律，因此我們可以按任一次序排它們的位置，這時該項所帶的符號怎麼表達呢？例如，(2) 式中的第 2 項為 $a_{12}a_{23}a_{31}$，它前面帶正號。我們把這 3 個元素相乘的次序改變成 $a_{23}a_{12}a_{31}$，此時如何用行指標所成排列與列指標所成排列的奇偶性來表達該項前面所帶的正號呢？它的行指標所成排列 213 的逆序數是 1，列指標所成排列 321 的逆序數是 3，$(-1)^{1+3}=1$，這正好表達了該項前面所帶的正號。因此這一項也可以寫成</p>
+      <p>$$(-1)^{\tau(213)+\tau(321)}a_{23}a_{12}a_{31}.$$</p>
+      <p>3 階行列式的其他各項也有類似的表達方式。由此我們猜想：<i>n</i> 階行列式的每一項</p>
+      <p>$$(-1)^{\tau(j_1j_2\cdots j_n)}a_{1j_1}a_{2j_2}\cdots a_{nj_n},\qquad(10)$$</p>
+      <p>也可以寫成</p>
+      <p>$$(-1)^{\tau(i_1i_2\cdots i_n)+\tau(k_1k_2\cdots k_n)}a_{i_1k_1}a_{i_2k_2}\cdots a_{i_nk_n}.\qquad(11)$$</p>
+      <p>證明可以參看《高等代數（上冊）》（丘維聲編著，高等教育出版社出版）第 35 頁至第 36 頁。從而 <i>n</i> 階行列式也可以把它的一項中 <i>n</i> 個元素按列指標成自然序排好位置。這時用行指標所成排列的奇偶性來決定該項前面所帶的符號。即 <i>n</i> 階行列式又可以寫成下述表達式：</p>
+      <p>$$\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ a_{21}&a_{22}&\cdots&a_{2n}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{vmatrix}=\sum_{i_1i_2\cdots i_n}(-1)^{\tau(i_1i_2\cdots i_n)}a_{i_11}a_{i_22}\cdots a_{i_nn}.\qquad(12)$$</p>
+      <p>(12) 式與 (5) 式表明：<strong>行列式中行與列的地位是對稱的</strong> <span class="en">(the roles of rows and columns in a determinant are symmetric)</span>。</p>
+
+      <h2 class="sec" id="ex22">習題 2.2 <span class="en">Exercises 2.2</span></h2>
+      <div class="exercises">
+        <div class="exercise">
+          <p><span class="ex-no">1.</span> 按定義計算下列行列式：<br>
+          <span class="en">Compute the following determinants by definition:</span></p>
+          <p>$(1)\ \begin{vmatrix}0&0&0&a_{14}\\ 0&0&a_{23}&a_{24}\\ 0&a_{32}&a_{33}&a_{34}\\ a_{41}&a_{42}&a_{43}&a_{44}\end{vmatrix};\qquad
+          (2)\ \begin{vmatrix}0&0&\cdots&0&a_1\\ 0&0&\cdots&a_2&0\\ \vdots&\vdots&&\vdots&\vdots\\ 0&a_{n-1}&\cdots&0&0\\ a_n&0&\cdots&0&0\end{vmatrix};$</p>
+          <p>$(3)\ \begin{vmatrix}0&b_1&0&\cdots&0\\ 0&0&b_2&\cdots&0\\ \vdots&\vdots&\vdots&&\vdots\\ 0&0&0&\cdots&b_{n-1}\\ b_n&0&0&\cdots&0\end{vmatrix};\qquad
+          (4)\ \begin{vmatrix}0&0&\cdots&0&a_1&0\\ 0&0&\cdots&a_2&0&0\\ \vdots&\vdots&&\vdots&\vdots&\vdots\\ a_{n-1}&0&\cdots&0&0&0\\ 0&0&\cdots&0&0&a_n\end{vmatrix};\qquad
+          (5)\ \begin{vmatrix}0&0&0&1&0\\ 0&0&2&0&0\\ 0&3&8&0&0\\ 4&9&0&7&0\\ 6&0&0&0&5\end{vmatrix}.$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">2.</span> 計算下列 3 階行列式：<br>
+          <span class="en">Compute the following 3-order determinants:</span></p>
+          <p>$(1)\ \begin{vmatrix}1&4&2\\ 3&5&1\\ 2&1&6\end{vmatrix};\qquad
+          (2)\ \begin{vmatrix}2&-1&5\\ 3&1&-2\\ 1&4&6\end{vmatrix};\qquad
+          (3)\ \begin{vmatrix}a_{11}&a_{12}&a_{13}\\ 0&a_{22}&a_{23}\\ 0&0&a_{33}\end{vmatrix};\qquad
+          (4)\ \begin{vmatrix}c&0&0\\ 0&a_1&a_2\\ 0&b_1&b_2\end{vmatrix}.$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">*3.</span> 用行列式定義計算：<br>
+          <span class="en">Compute using the definition:</span></p>
+          <p>$$\begin{vmatrix}a_1&a_2&a_3&a_4&a_5\\ b_1&b_2&b_3&b_4&b_5\\ c_1&c_2&0&0&0\\ d_1&d_2&0&0&0\\ e_1&e_2&0&0&0\end{vmatrix}.$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">4.</span> <i>n</i> 階行列式的反對對角線上 <i>n</i> 個元素的乘積一定帶負號嗎？<br>
+          <span class="en">Must the product of the anti-diagonal entries of an <i>n</i>-order determinant always carry a minus sign?</span></p>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="ch2-s1.html"><span class="dir">上一頁 previous</span>§1 <i>n</i> 元排列</a>
+        <a href="ch2-s3.html"><span class="dir">下一頁 next</span>§3 行列式的性質</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

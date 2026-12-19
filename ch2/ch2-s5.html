@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§5 克萊姆（Cramer）法則 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch2.html">第二章</a>
+    <a href="ch2-s1.html">§1</a>
+    <a href="ch2-s2.html">§2</a>
+    <a href="ch2-s3.html">§3</a>
+    <a href="ch2-s4.html">§4</a>
+    <a href="ch2-s5.html">§5</a>
+    <a href="ch2-s6.html">§6</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§5 克萊姆法則</h2>
+    <div class="crumb">Cramer's rule</div>
+    <ul>
+      <li><a href="ch2.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch2-s4.html">§4 按一行（列）展開</a></li>
+      <li class="current"><a href="ch2-s5.html">§5 克萊姆法則</a></li>
+      <li><a href="#ex25">習題 2.5 Exercises</a></li>
+      <li><a href="ch2-s6.html">§6 按 <i>k</i> 行（列）展開</a></li>
+      <li><a href="ch2-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§5 克萊姆（Cramer）法則</h1>
+      <p class="page-subtitle">Cramer's rule <span class="en">（書頁 52–58）</span></p>
+
+      <h2 class="sec">回顧 <span class="en">Recall</span></h2>
+      <p>在本章開頭的命題 1′ 裡，我們證明了：兩個方程的二元一次方程組有惟一解的充分必要條件是它的係數行列式 $|A|\neq0$，此時它的惟一解是</p>
+      <p>$$\left(\frac{|B_1|}{|A|},\frac{|B_2|}{|A|}\right),$$</p>
+      <p>其中 $|B_1|$ 是把 $|A|$ 中第 1 列換成常數項，第 2 列不動得到的行列式，$|B_2|$ 是把 $|A|$ 中第 2 列換成常數項，第 1 列不動得到的行列式。</p>
+      <p>上述結論對於 <i>n</i> 個方程的 <i>n</i> 元線性方程組是否成立？本節就來探討這個問題。</p>
+
+      <h2 class="sec">探索與論證 <span class="en">Exploration and proof</span></h2>
+      <p>數域 $K$ 上 <i>n</i> 個方程的 <i>n</i> 元線性方程組</p>
+      <div class="eqno">
+        <div>
+        $$\begin{cases}
+        a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\
+        a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\
+        \qquad\qquad\cdots\cdots\cdots\\
+        a_{n1}x_1+a_{n2}x_2+\cdots+a_{nn}x_n=b_n
+        \end{cases}$$
+        </div>
+        <span class="no">(1)</span>
+      </div>
+      <p>的係數矩陣用 $A$ 表示，增廣矩陣用 $\widetilde{A}$ 表示，顯然 $\widetilde{A}$ 是在 $A$ 的右邊添上由常數項組成的又一列。</p>
+      <p>對增廣矩陣 $\widetilde{A}$ 施行初等行變換化成階梯形矩陣，記作 $\widetilde{J}$，則係數矩陣 $A$ 經過這些初等行變換也被化成階梯形矩陣，記作 $J$，顯然 $J$ 比 $\widetilde{J}$ 少了最後一列。</p>
+      <p>據本章 §3 的評註 [2] 得，$|J|=l|A|$，其中 $l$ 是 $K$ 中某個非零數。</p>
+      <p><strong>情形 1</strong> <span class="en">(Case 1)</span> 設 $|A|\neq0$，則 $|J|\neq0$。於是 $J$ 沒有零行，因此 $J$ 的 <i>n</i> 行都是非零行。從而 $J$ 有 <i>n</i> 個主元。由於 $J$ 只有 <i>n</i> 列，因此 $J$ 的 <i>n</i> 個主元分別位於第 $1,2,\cdots,n$ 列。從而 $J$ 必定形如上三角形矩陣，其中主元 $c_{11}c_{22}\cdots c_{nn}\neq0$。由於 $\widetilde{J}$ 比 $J$ 多一列，因此 $\widetilde{J}$ 形如</p>
+      <p class="flow">
+      $$\widetilde{J}=\begin{bmatrix}c_{11}&c_{12}&\cdots&c_{1n}&d_1\\ 0&c_{22}&\cdots&c_{2n}&d_2\\ \vdots&\vdots&&\vdots&\vdots\\ 0&0&\cdots&c_{nn}&d_n\end{bmatrix}.$$
+      </p>
+      <p>由此看出原方程組 (1) 有解。由於 $\widetilde{J}$ 的非零行個數等於未知量個數 <i>n</i>，從而原方程組 (1) 有惟一解。</p>
+      <p><strong>情形 2</strong> <span class="en">(Case 2)</span> 設 $|A|=0$，則 $|J|=0$。我們斷言 $J$ 必有零行（否則，$J$ 的 <i>n</i> 行全是非零行。據情形 1 的討論過程知道，此時 $|J|=c_{11}c_{22}\cdots c_{nn}\neq0$，矛盾）。因此 $J$ 的非零行個數 $r&lt;n$。從而當 $d_{r+1}\neq0$ 時，原方程組 (1) 無解；當 $d_{r+1}=0$ 時，原方程組有解；由於 $\widetilde{J}$ 的非零行個數 $r&lt;n$，因此原方程組 (1) 有無窮多個解。</p>
+      <p>綜上所述，我們得到了下述結論：</p>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 1</span> <span class="en">Theorem 1</span></div>
+        <p><i>n</i> 個方程的 <i>n</i> 元線性方程組，如果它的<strong>係數行列式</strong> <span class="en">(coefficient determinant)</span> $|A|\neq0$，則它有惟一解；如果它的係數行列式 $|A|=0$，則它無解或者有無窮多個解。從而 <i>n</i> 個方程的 <i>n</i> 元線性方程組有惟一解的充分必要條件是它的係數行列式不等於 0。</p>
+        <p><span class="en">An <i>n</i>×<i>n</i> system has a unique solution iff its coefficient determinant is nonzero.</span></p>
+      </div>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-tuilun">推論 2</span> <span class="en">Corollary 2</span></div>
+        <p><i>n</i> 個方程的 <i>n</i> 元<strong>齊次線性方程組</strong> <span class="en">(homogeneous system)</span>只有零解的充分必要條件是它的係數行列式不等於 0。從而 <i>n</i> 個方程的 <i>n</i> 元齊次線性方程組有非零解的充分必要條件是它的係數行列式等於零。</p>
+        <p><span class="en">A homogeneous <i>n</i>×<i>n</i> system has only the zero solution iff its coefficient determinant is nonzero.</span></p>
+      </div>
+
+      <p>定理 1 使得我們對於 <i>n</i> 個方程的 <i>n</i> 元線性方程組不用對它的增廣矩陣進行初等行變換，而只需計算它的係數行列式，就可以判斷方程組是否有惟一解。推論 2 使得我們同樣可以由係數行列式判斷齊次方程組有沒有非零解。</p>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> <span class="en">Demonstration</span></h2>
+      <div class="box example">
+        <div class="box-title">例 1 <span class="en">Example 1</span> 判斷下述線性方程組是否有惟一解：</div>
+        <div class="eqno">
+          <div>
+          $$\begin{cases}
+          a_1x_1+a_2x_2+\cdots+a_nx_n=b_1,\\
+          a_1^2x_1+a_2^2x_2+\cdots+a_n^2x_n=b_2,\\
+          \qquad\cdots\cdots\cdots\\
+          a_1^nx_1+a_2^nx_2+\cdots+a_n^nx_n=b_n,
+          \end{cases}$$
+          </div>
+          <span class="no">(2)</span>
+        </div>
+        <p>其中 $a_1,a_2,\cdots,a_n$ 是兩兩不同的非零數。</p>
+        <p><strong>解 Solution.</strong> 方程組 (2) 的方程個數等於未知量個數 <i>n</i>，考慮係數行列式：</p>
+        <p class="flow">
+        $$\begin{vmatrix}a_1&a_2&\cdots&a_n\\ a_1^2&a_2^2&\cdots&a_n^2\\ \vdots&\vdots&&\vdots\\ a_1^n&a_2^n&\cdots&a_n^n\end{vmatrix}=a_1a_2\cdots a_n\begin{vmatrix}1&1&\cdots&1\\ a_1&a_2&\cdots&a_n\\ a_1^{n-1}&a_2^{n-1}&\cdots&a_n^{n-1}\end{vmatrix}.$$
+        </p>
+        <p>由於 $a_1,a_2,\cdots,a_n$ 兩兩不同，而且它們都不等於 0，因此上述行列式不等於 0。從而方程組 (2) 有惟一解。</p>
+      </div>
+
+      <div class="box example">
+        <div class="box-title">例 2 <span class="en">Example 2</span> 當 $\lambda$ 取什麼值時，下述齊次線性方程組有非零解？</div>
+        <div class="eqno">
+          <div>
+          $$\begin{cases}
+          (\lambda-6)x_1+2x_2-2x_3=0,\\
+          2x_1+(\lambda-3)x_2-4x_3=0,\\
+          -2x_1-4x_2+(\lambda-3)x_3=0.
+          \end{cases}$$
+          </div>
+          <span class="no">(3)</span>
+        </div>
+        <p><strong>解 Solution.</strong> 先計算齊次線性方程組的係數行列式：</p>
+        <p class="flow">
+        $$\begin{vmatrix}\lambda-6&2&-2\\ 2&\lambda-3&-4\\ -2&-4&\lambda-3\end{vmatrix}
+        =\begin{vmatrix}\lambda-6&2&-2\\ 2&\lambda-3&-4\\ 0&\lambda-7&\lambda-7\end{vmatrix}
+        =\begin{vmatrix}\lambda-6&4&-2\\ 2&\lambda+1&-4\\ 0&0&\lambda-7\end{vmatrix}
+        =(\lambda-7)\begin{vmatrix}\lambda-6&4\\ 2&\lambda+1\end{vmatrix}$$
+        </p>
+        <p>$$=(\lambda-7)(\lambda^2-5\lambda-14)=(\lambda-7)^2(\lambda+2).$$</p>
+        <p>於是</p>
+        <p>齊次線性方程組 (3) 有非零解 $\iff(\lambda-7)^2(\lambda+2)=0\iff\lambda=7$ 或 $\lambda=-2$。</p>
+      </div>
+
+      <h2 class="sec">連加號的性質與克萊姆法則 <span class="en">Summation and Cramer's rule</span></h2>
+      <p>為了探討 <i>n</i> 個方程的 <i>n</i> 元線性方程組有惟一解時，這個解是什麼，我們需要了解連加號 $\sum$ 的性質。設有 $m\cdot n$ 個數相加：</p>
+      <p class="flow">
+      $$S=c_{11}+c_{12}+\cdots+c_{1n}+c_{21}+c_{22}+\cdots+c_{2n}+\cdots+c_{m1}+c_{m2}+\cdots+c_{mn}.\qquad(4)$$
+      </p>
+      <p>按照 (4) 式的行分組，先分別把第 1 行、第 2 行、…、第 <i>m</i> 行的 <i>n</i> 個元素相加，然後再求所得數的和：</p>
+      <p>$$S=\Big(\sum_{j=1}^{n}c_{1j}\Big)+\Big(\sum_{j=1}^{n}c_{2j}\Big)+\cdots+\Big(\sum_{j=1}^{n}c_{mj}\Big)=\sum_{i=1}^{m}\Big(\sum_{j=1}^{n}c_{ij}\Big).\qquad(5)$$</p>
+      <p>按列分組類似地得到</p>
+      <p>$$S=\Big(\sum_{i=1}^{m}c_{i1}\Big)+\Big(\sum_{i=1}^{m}c_{i2}\Big)+\cdots+\Big(\sum_{i=1}^{m}c_{in}\Big)=\sum_{j=1}^{n}\Big(\sum_{i=1}^{m}c_{ij}\Big).\qquad(6)$$</p>
+      <p>從 (5) 式和 (6) 式得</p>
+      <p>$$\sum_{i=1}^{m}\Big(\sum_{j=1}^{n}c_{ij}\Big)=\sum_{j=1}^{n}\Big(\sum_{i=1}^{m}c_{ij}\Big).\qquad(7)$$</p>
+      <p>公式 (7) 在下面將用到，以後也經常用到。</p>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 3</span> <span class="en">Theorem 3 — Cramer's rule</span></div>
+        <p><i>n</i> 個方程的 <i>n</i> 元線性方程組 (1) 有惟一解時，這個解是</p>
+        <div class="eqno">
+          <div>
+          $$\left(\frac{|B_1|}{|A|},\frac{|B_2|}{|A|},\cdots,\frac{|B_n|}{|A|}\right),$$
+          </div>
+          <span class="no">(8)</span>
+        </div>
+        <p>其中 $|A|$ 是方程組的係數行列式，並且</p>
+        <div class="eqno">
+          <div>
+          $$|B_j|=\begin{vmatrix}a_{11}&\cdots&a_{1,j-1}&b_1&a_{1,j+1}&\cdots&a_{1n}\\ a_{21}&\cdots&a_{2,j-1}&b_2&a_{2,j+1}&\cdots&a_{2n}\\ \vdots&&\vdots&\vdots&\vdots&&\vdots\\ a_{n1}&\cdots&a_{n,j-1}&b_n&a_{n,j+1}&\cdots&a_{nn}\end{vmatrix},\quad j=1,2,\cdots,n.$$
+          </div>
+          <span class="no">(9)</span>
+        </div>
+        <p>即 $|B_j|$ 是把 $|A|$ 的第 <i>j</i> 列換成常數項列得到的行列式。</p>
+      </div>
+
+      <p><strong>證明 Proof.</strong> 為了證有序數組 (8) 是方程組 (1) 的解，只要把它們代入 (1) 的每一個方程，看是否變成恆等式。對於 $i\in\{1,2,\cdots,n\}$，把 (8) 式代入第 <i>i</i> 個方程，計算它的左邊的值：</p>
+      <p class="flow">
+      $$a_{i1}\frac{|B_1|}{|A|}+a_{i2}\frac{|B_2|}{|A|}+\cdots+a_{in}\frac{|B_n|}{|A|}=\sum_{j=1}^{n}a_{ij}\frac{|B_j|}{|A|}=\frac{1}{|A|}\sum_{j=1}^{n}a_{ij}|B_j|.\qquad(10)$$
+      </p>
+      <p>把 (9) 式中的行列式按照第 <i>j</i> 列展開，注意它的 $(k,j)$ 元的代數餘子式與 $|A|$ 的 $(k,j)$ 元的代數餘子式 $A_{kj}$ 一致，因此得到</p>
+      <p>$$|B_j|=b_1A_{1j}+b_2A_{2j}+\cdots+b_nA_{nj}=\sum_{k=1}^{n}b_kA_{kj}.\qquad(11)$$</p>
+      <p>把 (11) 式代入 (10) 式得，第 <i>i</i> 個方程的左邊的值為</p>
+      <p class="flow">
+      $$\frac{1}{|A|}\sum_{j=1}^{n}a_{ij}|B_j|=\frac{1}{|A|}\sum_{j=1}^{n}\Big(a_{ij}\sum_{k=1}^{n}b_kA_{kj}\Big)
+      =\frac{1}{|A|}\sum_{k=1}^{n}\Big(b_k\sum_{j=1}^{n}a_{ij}A_{kj}\Big)$$
+      </p>
+      <p>$$=\frac{1}{|A|}\big(b_i\cdot 0+\cdots+b_{i-1}\cdot 0+b_i|A|+b_{i+1}\cdot 0+\cdots+b_n\cdot 0\big)=b_i.$$</p>
+      <p>$b_i$ 是第 <i>i</i> 個方程的右邊的值。因此，有序數組 (8) 是方程組 (1) 的解。</p>
+      <p>定理 1 的充分性和定理 3 合起來稱為<strong>克萊姆（Cramer）法則</strong> <span class="en">(Cramer's rule)</span>。定理 1 的必要性是本書作者給出的。</p>
+
+      <p>利用行列式的性質和按一行（列）展開的定理，我們解決了 <i>n</i> 個方程的 <i>n</i> 元線性方程組有惟一解的判定和解的公式表示。行列式的應用遠不止於線性方程組，它在幾何、分析等各個數學分支以及實際問題中都有重要應用。</p>
+
+      <h2 class="sec" id="ex25">習題 2.5 <span class="en">Exercises 2.5</span></h2>
+      <div class="exercises">
+        <div class="exercise">
+          <p><span class="ex-no">1.</span> 判斷下述線性方程組有無解？有多少解？<br>
+          <span class="en">Decide solvability and the number of solutions:</span></p>
+          <p>$$\begin{cases}x_1+\ 4x_2+\ \ 9x_3=b_1,\\ x_1+\ 8x_2+27x_3=b_2,\\ x_1+16x_2+81x_3=b_3.\end{cases}$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">2.</span> 判斷下述線性方程組有無解？有多少解？其中 $a_1,a_2,\cdots,a_n$ 是兩兩不同的非零數。<br>
+          <span class="en">Decide solvability; the $a_i$ are pairwise distinct nonzero numbers:</span></p>
+          <p>$$\begin{cases}a_1^2x_1+\ a_2^2x_2+\ \cdots+\ a_n^2x_n=b_1,\\ a_1^3x_1+\ a_2^3x_2+\ \cdots+\ a_n^3x_n=b_2,\\ \qquad\cdots\cdots\cdots\\ a_1^{n+1}x_1+a_2^{n+1}x_2+\cdots+a_n^{n+1}x_n=b_n.\end{cases}$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">3.</span> 當 $\lambda$ 取什麼值時，下述齊次線性方程組有非零解？<br>
+          <span class="en">For what $\lambda$ does the homogeneous system have a nonzero solution?</span></p>
+          <p>$$\begin{cases}(\lambda-2)x_1-3x_2-2x_3=0,\\ -x_1+(\lambda-8)x_2-2x_3=0,\\ 2x_1+14x_2+(\lambda+3)x_3=0.\end{cases}$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">4.</span> 當 $a,b$ 取什麼值時，下述齊次線性方程組有非零解？<br>
+          <span class="en">For what $a,b$ does the homogeneous system have a nonzero solution?</span></p>
+          <p>$$\begin{cases}ax_1+\ x_2+\ x_3=0,\\ x_1+\ bx_2+\ x_3=0,\\ x_1+2bx_2+\ x_3=0.\end{cases}$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">5.</span> 當 $a,b$ 取什麼值時，下述線性方程組有惟一解？<br>
+          <span class="en">For what $a,b$ does the system have a unique solution?</span></p>
+          <p>$$\begin{cases}ax_1+\ x_2+\ x_3=2,\\ x_1+\ bx_2+\ x_3=1,\\ x_1+2bx_2+\ x_3=2.\end{cases}$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">*6.</span> 對於第 5 題中的線性方程組，當 $a,b$ 為何值時，方程組無解？當 $a,b$ 為何值時，方程組有無窮多個解？<br>
+          <span class="en">For the system in Exercise 5: when is it inconsistent? When does it have infinitely many solutions?</span></p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">*7.</span> 討論下述線性方程組何時的有惟一解？有無窮多個解？無解？<br>
+          <span class="en">Discuss unique / infinitely many / no solutions according to parameters:</span></p>
+          <p>$$\begin{cases}a_1x_1+\ x_2+\ x_3=2,\\ x_1+\ bx_2+\ x_3=1,\\ x_1+2bx_2+\ x_3=1.\end{cases}$$</p>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="ch2-s4.html"><span class="dir">上一頁 previous</span>§4 按一行（列）展開</a>
+        <a href="ch2-s6.html"><span class="dir">下一頁 next</span>§6 行列式按 <i>k</i> 行（列）展開</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

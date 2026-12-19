@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§3 正定二次型與正定矩陣 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch6.html">第六章</a>
+    <a href="ch6-s1.html">§1</a>
+    <a href="ch6-s2.html">§2</a>
+    <a href="ch6-s3.html">§3</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§3 正定二次型與正定矩陣</h2>
+    <div class="crumb">Positive definite quadratic forms and matrices</div>
+    <ul>
+      <li><a href="ch6.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch6-s1.html">§1 二次型和它的標準形</a></li>
+      <li><a href="ch6-s2.html">§2 實二次型的規範形</a></li>
+      <li class="current"><a href="ch6-s3.html">§3 正定二次型與正定矩陣</a></li>
+      <li><a href="#ex63">習題 6.3 Exercises</a></li>
+      <li><a href="ch6-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§3 正定二次型與正定矩陣</h1>
+      <p class="page-subtitle">Positive definite quadratic forms and matrices <span class="en">（書頁 210–216）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 從最小值問題說起 <span class="en">Observation</span></h2>
+      <p>一元二次函數 $f(x)=x^2$ 在 $x=0$ 處達到最小值，這是因為對任意實數 $a\neq 0$，都有 $f(a)=a^2>0$，而 $f(0)=0$。這個例子表明，一元二次函數 $f(x)=x^2$ 的最小值問題與一元二次型 $x^2$ 的性質密切相關。一般地，$n$ 元函數的極值問題是否也與 $n$ 元實二次型的性質有關係？與 $n$ 元實二次型的什麼樣的性質有關？本節就來研究這個問題。</p>
+
+      <h2 class="sec"><span class="tag tag-fenxi">分析</span> 正定二次型 <span class="en">Analysis</span></h2>
+      <div class="box definition">
+        <h3>定義 1 <span class="en">Definition 1</span></h3>
+        <p>$n$ 元實二次型 $X'AX$ 稱為<strong>正定的</strong> <span class="en">(positive definite)</span>，如果對於 $\boldsymbol{R}^n$ 中任意非零列向量 $\alpha$，都有</p>
+        <div class="eqno">$$\alpha'A\alpha>0.$$<span class="no"></span></div>
+      </div>
+      <p>例如，3 元實二次型</p>
+      <div class="eqno">$$X'AX=x_1^2+x_2^2+x_3^2$$<span class="no"></span></div>
+      <p>是正定的。</p>
+      <p>3 元實二次型</p>
+      <div class="eqno">$$X'BX=x_1^2+x_2^2$$<span class="no"></span></div>
+      <p>不是正定的，因為對於 $\alpha=(0,0,1)'$，有 $\alpha'B\alpha=0$。</p>
+      <p>3 元實二次型</p>
+      <div class="eqno">$$X'DX=x_1^2+x_2^2-x_3^2$$<span class="no"></span></div>
+      <p>也不是正定的，因為對於 $\alpha=(0,0,1)'$，有 $\alpha'D\alpha=-1$。</p>
+      <p>由上述 3 個例子受到啟發，猜想有下述結論：</p>
+      <div class="box theorem">
+        <h3>定理 1 <span class="en">Theorem 1</span></h3>
+        <p><strong>$n$ 元實二次型 $X'AX$ 是正定的充分必要條件為它的正慣性指數等於 $n$。</strong> <span class="en">A real quadratic form is positive definite iff its positive index of inertia equals $n$.</span></p>
+      </div>
+      <p><strong>證明：</strong>必要性 設 $X'AX$ 是正定的。作非退縮線性替換 $X=CY$，化成規範形。即</p>
+      <div class="eqno">$$X'AX\xlongequal{X=CY}y_1^2+y_2^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_r^2.$$<span class="no"></span></div>
+      <p>如果 $p<n$，則 $y_p^2$ 的係數為 0 或 $-1$。取 $\beta=(0,\cdots,0,1)'$，令 $\alpha=C\beta$，顯然 $\alpha\neq 0$，並且有 $\alpha'A\alpha=0$ 或 $-1$。矛盾，因此 $p=n$。</p>
+      <p>充分性 設 $X'AX$ 的正慣性指數等於 $n$，則可以作非退縮線性替換 $X=CY$，化成規範形。即</p>
+      <div class="eqno">$$X'AX\xlongequal{X=CY}y_1^2+y_2^2+\cdots+y_n^2.$$<span class="no"></span></div>
+      <p>任取 $\alpha\in\boldsymbol{R}^n$ 且 $\alpha\neq 0$。令 $\beta=C^{-1}\alpha=(b_1,b_2,\cdots,b_n)'$，則 $\beta\neq 0$，從而得出</p>
+      <div class="eqno">$$\alpha'A\alpha\xlongequal{\alpha=C\beta}b_1^2+b_2^2+\cdots+b_n^2>0,$$<span class="no"></span></div>
+      <p>因此 $X'AX$ 是正定的。$\blacksquare$</p>
+      <p>從定理 1 立即得出</p>
+      <div class="box theorem">
+        <h3>推論 2 <span class="en">Corollary 2</span></h3>
+        <p><strong>$n$ 元實二次型 $X'AX$ 是正定的</strong> <span class="en">A real quadratic form is positive definite</span></p>
+        <p>$$\iff\text{它的規範形為 }y_1^2+y_2^2+\cdots+y_n^2\iff\text{它的標準形中 }n\text{ 個係數全大於 0。}$$</p>
+      </div>
+      <div class="box definition">
+        <h3>定義 2 <span class="en">Definition 2</span></h3>
+        <p>實對稱矩陣 $A$ 稱為<strong>正定的</strong> <span class="en">(positive definite)</span>，如果實二次型 $X'AX$ 是正定的，即對於 $\boldsymbol{R}^n$ 中任意非零列向量 $\alpha$，有 $\alpha'A\alpha>0$。正定的實對稱矩陣簡稱為<strong>正定矩陣</strong> <span class="en">(positive definite matrix)</span>。</p>
+      </div>
+      <p>從定義 2、定理 1、推論 2 立即得出</p>
+      <div class="box theorem">
+        <h3>定理 3 <span class="en">Theorem 3</span></h3>
+        <p><strong>$n$ 級實對稱矩陣 $A$ 是正定的</strong> <span class="en">An $n\times n$ real symmetric matrix $A$ is positive definite</span></p>
+        <p>$$\iff A\text{ 的正慣性指數等於 }n\iff A\simeq I\iff A\text{ 的合同標準形中，主對角元全大於 0。}$$</p>
+      </div>
+      <p>對於 $n$ 級實對稱矩陣 $A$，能找到正交矩陣 $T$，使得 $T'AT=\mathrm{diag}\{\lambda_1,\lambda_2,\cdots,\lambda_n\}$，其中 $\lambda_1,\lambda_2,\cdots,\lambda_n$ 是 $A$ 的全部特徵值。因此從定理 3 立即得到</p>
+      <div class="box theorem">
+        <h3>推論 4 <span class="en">Corollary 4</span></h3>
+        <p><strong>$n$ 級實對稱矩陣 $A$ 是正定的當且僅當 $A$ 的特徵值全大於零。</strong> <span class="en">A real symmetric matrix is positive definite iff all its eigenvalues are positive.</span></p>
+      </div>
+      <p>由於實對稱矩陣 $A$ 正定當且僅當 $A\simeq I$，根據合同的對稱性和傳遞性立即得到</p>
+      <div class="box theorem">
+        <h3>推論 5 <span class="en">Corollary 5</span></h3>
+        <p><strong>與正定矩陣合同的實對稱矩陣也是正定矩陣。</strong> <span class="en">A matrix congruent to a positive definite matrix is positive definite.</span></p>
+      </div>
+      <p>從推論 5 立即得出</p>
+      <div class="box theorem">
+        <h3>推論 6 <span class="en">Corollary 6</span></h3>
+        <p><strong>與正定二次型等價的實二次型也是正定的，從而非退縮線性替換不改變實二次型的正定性。</strong> <span class="en">Equivalence via non-degenerate substitution preserves positive definiteness.</span></p>
+      </div>
+      <div class="box theorem">
+        <h3>推論 7 <span class="en">Corollary 7</span></h3>
+        <p><strong>正定矩陣的行列式大於零。</strong> <span class="en">The determinant of a positive definite matrix is positive.</span></p>
+      </div>
+      <p><strong>證明：</strong>設 $A$ 是 $n$ 級正定矩陣，則 $A\simeq I$。從而存在實可逆矩陣 $C$，使得 $A=C'IC=C'C$，因此</p>
+      <div class="eqno">$$|A|=|C'C|=|C'|\,|C|=|C|^2>0.\qquad\blacksquare$$<span class="no"></span></div>
+      <p>反之，如果實對稱矩陣 $A$ 的行列式大於零，$A$ 不一定是正定的。例如，設</p>
+      <div class="eqno">$$A=\begin{bmatrix}-1&0\\ 0&-1\end{bmatrix},$$<span class="no"></span></div>
+      <p>顯然，$|A|=1>0$，但是 $A$ 的正慣性指數為 0，因此 $A$ 不是正定的。</p>
+
+      <h2 class="sec"><span class="tag tag-dingyi">定義</span> 主子式・順序主子式 <span class="en">Minors</span></h2>
+      <p>為了從子式的角度研究實對稱矩陣 $A$ 是正定的條件，我們引出下述概念：</p>
+      <div class="box definition">
+        <h3>定義 3 <span class="en">Definition 3</span></h3>
+        <p>設 $A$ 是一個 $n$ 級矩陣，$A$ 的一個子式稱為<strong>主子式</strong> <span class="en">(principal minor)</span>。如果它的行指標與列指標相同，即它形如</p>
+        <div class="eqno">$$A\begin{pmatrix}i_1,i_2,\cdots,i_k\\ i_1,i_2,\cdots,i_k\end{pmatrix},$$<span class="no"></span></div>
+        <p>$A$ 的下述主子式</p>
+        <div class="eqno">$$A\begin{pmatrix}1,2,\cdots,k\\ 1,2,\cdots,k\end{pmatrix}$$<span class="no"></span></div>
+        <p>稱為 $A$ 的 <strong>$k$ 階順序主子式</strong> <span class="en">(leading principal minor of order $k$)</span>，$k=1,2,\cdots,n$。</p>
+      </div>
+      <p>例如，設</p>
+      <div class="eqno">$$A=\begin{bmatrix}1&0&3\\ -1&2&1\\ 0&1&4\end{bmatrix},$$<span class="no"></span></div>
+      <p>則 $A$ 的順序主子式有 3 個，分別為</p>
+      <div class="eqno">$$|1|,\qquad\begin{vmatrix}1&0\\ -1&2\end{vmatrix},\qquad\begin{vmatrix}1&0&3\\ -1&2&1\\ 0&1&4\end{vmatrix}.$$<span class="no"></span></div>
+      <div class="box theorem">
+        <h3>定理 8 <span class="en">Theorem 8</span></h3>
+        <p><strong>實對稱矩陣 $A$ 是正定的充分必要條件為 $A$ 的所有順序主子式全大於零。</strong> <span class="en">A real symmetric matrix is positive definite iff all its leading principal minors are positive.</span></p>
+      </div>
+      <p><strong>證明：</strong>必要性 設 $n$ 級實對稱矩陣 $A$ 是正定的。對於 $k\in\{1,2,\cdots,n\}$，把 $A$ 寫成分塊矩陣：</p>
+      <div class="eqno">$$A=\begin{bmatrix}A_k&B_1\\ B_1'&B_2\end{bmatrix},$$<span class="no"></span></div>
+      <p>其中 $|A_k|$ 是 $A$ 的 $k$ 級順序主子式。我們來證 $A_k$ 是正定的。在 $\boldsymbol{R}^k$ 中任取一個非零列向量 $\delta$，由於 $A$ 是正定的，因此</p>
+      <div class="eqno">$$0<\begin{bmatrix}\delta'\end{bmatrix}\!\!\quad\begin{bmatrix}\delta\\ 0\end{bmatrix}'A\begin{bmatrix}\delta\\ 0\end{bmatrix}=(\delta',0)\begin{bmatrix}A_k&B_1\\ B_1'&B_2\end{bmatrix}\begin{bmatrix}\delta\\ 0\end{bmatrix}=\delta'A_k\delta,$$<span class="no"></span></div>
+      <p>從而 $A_k$ 是正定矩陣。因此 $|A_k|>0$。</p>
+      <p>充分性 對於實對稱矩陣的級數 $n$ 作數學歸納法。</p>
+      <p>當 $n=1$ 時，1 級矩陣 $(a)$，已知 $a>0$，從而 $(a)$ 正定。</p>
+      <p>假設對於 $n-1$ 級實對稱矩陣命題為真。現在来看 $n$ 級實對稱矩陣 $A=(a_{ij})$。把 $A$ 寫成分塊矩陣：</p>
+      <div class="eqno">$$A=\begin{bmatrix}A_{n-1}&\alpha\\ \alpha'&a_{nn}\end{bmatrix},\tag{1}$$<span class="no">(1)</span></div>
+      <p>其中 $A_{n-1}$ 是 $n-1$ 級實對稱矩陣，顯然 $A_{n-1}$ 的所有順序主子式是 $A$ 的 1 階至 $n-1$ 階順序主子式。由已知條件得，它們都大於零，於是據歸納假設得，$A_{n-1}$ 是正定的。因此有 $n-1$ 級實可逆矩陣 $C_1$，使得</p>
+      <div class="eqno">$$C_1'A_{n-1}C_1=I_{n-1}.\tag{2}$$<span class="no">(2)</span></div>
+      <p>由於</p>
+      <div class="eqno">$$\begin{bmatrix}A_{n-1}&\alpha\\ \alpha'&a_{nn}\end{bmatrix}\xrightarrow{\ ②+(-\alpha'A_{n-1}^{-1})\cdot①\ }\begin{bmatrix}A_{n-1}&\alpha\\ 0&a_{nn}-\alpha'A_{n-1}^{-1}\alpha\end{bmatrix}\xrightarrow{\ ②+①\cdot(-A_{n-1}^{-1}\alpha)\ }\begin{bmatrix}A_{n-1}&0\\ 0&a_{nn}-\alpha'A_{n-1}^{-1}\alpha\end{bmatrix},$$<span class="no"></span></div>
+      <p>記 $b=a_{nn}-\alpha'A_{n-1}^{-1}\alpha$，因此</p>
+      <div class="eqno">$$\begin{bmatrix}I_{n-1}&0\\ -\alpha'A_{n-1}^{-1}&1\end{bmatrix}\begin{bmatrix}A_{n-1}&\alpha\\ \alpha'&a_{nn}\end{bmatrix}\begin{bmatrix}I_{n-1}&-A_{n-1}^{-1}\alpha\\ 0&1\end{bmatrix}=\begin{bmatrix}A_{n-1}&0\\ 0&b\end{bmatrix}.\tag{3}$$<span class="no">(3)</span></div>
+      <p>由於</p>
+      <div class="eqno">$$\begin{bmatrix}I_{n-1}&0\\ -\alpha'A_{n-1}^{-1}&1\end{bmatrix}=\begin{bmatrix}I_{n-1}&-A_{n-1}^{-1}\alpha\\ 0&I\end{bmatrix},$$<span class="no"></span></div>
+      <p>因此從 (3) 式得</p>
+      <div class="eqno">$$A\simeq\begin{bmatrix}A_{n-1}&0\\ 0&b\end{bmatrix},\tag{4}$$<span class="no">(4)</span></div>
+      <p>且 $|A|=|A_{n-1}|\,b$，從而 $b>0$。由於</p>
+      <div class="eqno">$$\begin{bmatrix}C_1&0\\ 0&1\end{bmatrix}\begin{bmatrix}A_{n-1}&0\\ 0&b\end{bmatrix}\begin{bmatrix}C_1&0\\ 0&1\end{bmatrix}=\begin{bmatrix}C_1'A_{n-1}C_1&0\\ 0&b\end{bmatrix}=\begin{bmatrix}I_{n-1}&0\\ 0&b\end{bmatrix},$$<span class="no"></span></div>
+      <p>因此</p>
+      <div class="eqno">$$\begin{bmatrix}A_{n-1}&0\\ 0&b\end{bmatrix}\simeq\begin{bmatrix}I_{n-1}&0\\ 0&b\end{bmatrix}.\tag{5}$$<span class="no">(5)</span></div>
+      <p>由於 (5) 式右端的矩陣是正定的，於是從 (4)，(5) 式得，$A$ 是正定的。根據數學歸納法原理，充分性得證。$\blacksquare$</p>
+      <p>從定理 8 立即得到</p>
+      <div class="box theorem">
+        <h3>推論 9 <span class="en">Corollary 9</span></h3>
+        <p><strong>實二次型 $X'AX$ 是正定的充分必要條件為 $A$ 的所有順序主子式全大於零。</strong> <span class="en">A real quadratic form is positive definite iff its matrix has all leading principal minors positive.</span></p>
+      </div>
+
+      <div class="box example">
+        <h3>例 1 <span class="en">Example 1</span></h3>
+        <p>判別下述實二次型是否正定：</p>
+        <div class="eqno">$$f(x_1,x_2,x_3)=x_1^2+2x_2^2-3x_3^2+4x_1x_2+2x_2x_3.$$<span class="no"></span></div>
+        <p><strong>解：</strong>$f(x_1,x_2,x_3)$ 的矩陣是</p>
+        <div class="eqno">$$A=\begin{bmatrix}1&2&0\\ 2&2&1\\ 0&1&-3\end{bmatrix}.$$<span class="no"></span></div>
+        <p>由於 $A$ 的 2 階順序主子式</p>
+        <div class="eqno">$$\begin{vmatrix}1&2\\ 2&2\end{vmatrix}=2-4=-2<0,$$<span class="no"></span></div>
+        <p>因此實二次型 $f(x_1,x_2,x_3)$ 不是正定的。</p>
+      </div>
+
+      <div class="box example">
+        <h3>例 2 <span class="en">Example 2</span></h3>
+        <p>證明：對於任一實可逆矩陣 $C$，都有 $C'C$ 是正定矩陣。</p>
+        <p><strong>證明：</strong>顯然，$C'C$ 是對稱矩陣。由於 $C'C=C'IC$，且 $C$ 是實可逆矩陣，因此</p>
+        <div class="eqno">$$C'C\simeq I,$$<span class="no"></span></div>
+        <p>從而 $C'C$ 是正定矩陣。$\blacksquare$</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-dingyi">定義</span> 半正定・負定・不定 <span class="en">Other types</span></h2>
+      <p>實二次型除了有正定的以外，還有其他一些類型。</p>
+      <div class="box definition">
+        <h3>定義 4 <span class="en">Definition 4</span></h3>
+        <p>$n$ 元實二次型 $X'AX$ 稱為是<strong>半正定</strong> <span class="en">(semi-positive definite)</span>（<strong>負定</strong> <span class="en">(negative definite)</span>，<strong>半負定</strong> <span class="en">(semi-negative definite)</span>）的，如果對於 $\boldsymbol{R}^n$ 中任一非零列向量 $\alpha$，都有</p>
+        <div class="eqno">$$\alpha'A\alpha\geqslant 0\qquad(\alpha'A\alpha<0,\ \alpha'A\alpha\leqslant 0).$$<span class="no"></span></div>
+        <p>如果 $X'AX$ 既不是半正定的，又不是半負定的，則稱它是<strong>不定的</strong> <span class="en">(indefinite)</span>。</p>
+      </div>
+      <div class="box definition">
+        <h3>定義 5 <span class="en">Definition 5</span></h3>
+        <p>實對稱矩陣 $A$ 稱為<strong>半正定</strong>（<strong>負定</strong>，<strong>半負定</strong>，<strong>不定</strong>）的，如果實二次型 $X'AX$ 是半正定（負定，半負定，不定）的。</p>
+      </div>
+
+      <div class="box example">
+        <h3>例 3 <span class="en">Example 3</span></h3>
+        <p>判別下列 3 元實二次型屬於哪種類型：</p>
+        <div class="eqno">$$(1)\ y_1^2+y_2^2;\qquad (2)\ y_1^2;\qquad (3)\ y_1^2+y_2^2-y_3^2;\qquad (4)\ -y_1^2-y_2^2-y_3^2;\qquad (5)\ -y_1^2-y_2^2.$$<span class="no"></span></div>
+        <p><strong>解：</strong>(1) 半正定 <span class="en">(semi-positive definite)</span>；(2) 半正定；(3) 不定 <span class="en">(indefinite)</span>；(4) 負定 <span class="en">(negative definite)</span>；(5) 半負定 <span class="en">(semi-negative definite)</span>。</p>
+      </div>
+
+      <h2 class="sec" id="ex63">習題 6.3</h2>
+      <div class="exercise">
+        <ol>
+          <li>證明：如果 $A,B$ 都是 $n$ 級正定矩陣，則 $A+B$ 也是正定矩陣。<br><span class="en-inline">Prove: the sum of two positive definite matrices is positive definite.</span></li>
+          <li>證明：如果 $A$ 是正定矩陣，則 $A^{-1}$ 也是正定矩陣。<br><span class="en-inline">Prove: the inverse of a positive definite matrix is positive definite.</span></li>
+          <li>證明：如果 $A$ 是 $n$ 級正定矩陣，則 $A^*$ 也是正定矩陣。<br><span class="en-inline">Prove: the adjugate of a positive definite matrix is positive definite.</span></li>
+          <li>設 $A$ 是 $n$ 級實對稱矩陣，它的 $n$ 個特徵值的絕對值中最大者記作 $S_r(A)$。證明：當 $t>S_r(A)$ 時，$tI+A$ 是正定矩陣。<br><span class="en-inline">Prove: if $t>\max|\lambda_i|$, then $tI+A$ is positive definite.</span></li>
+          <li>證明：正定矩陣的蹟大於零。<br><span class="en-inline">Prove: the trace of a positive definite matrix is positive.</span></li>
+          <li>判斷下列實二次型是否正定：<br><span class="en-inline">Determine whether each real quadratic form is positive definite.</span><br>
+            (1) $f(x_1,x_2,x_3)=5x_1^2+6x_2^2+4x_3^2-4x_1x_2-4x_2x_3$；(2) $f(x_1,x_2,x_3)=10x_1^2+8x_1x_2+24x_1x_3+2x_2^2-28x_2x_3+x_3^2$；(3) $f(x_1,x_2,x_3)=3x_1^2+4x_2^2+5x_3^2+4x_1x_2-4x_2x_3$。</li>
+          <li>$t$ 滿足什麼條件時，下列實二次型是正定的？<br><span class="en-inline">For what values of $t$ are the following forms positive definite?</span><br>
+            (1) $f(x_1,x_2,x_3)=x_1^2+x_2^2+5x_3^2+2tx_1x_2-2x_1x_3+4x_2x_3$；(2) $f(x_1,x_2,x_3)=x_1^2+4x_2^2+2x_3^2+2tx_1x_2+2x_1x_3$。</li>
+          <li>*證明：$n$ 級實對稱矩陣 $A$ 是正定的充分必要條件為：有可逆實對稱矩陣 $C$ 使得 $A=C^2$。<br><span class="en-inline">Prove: $A$ is positive definite iff $A=C^2$ for some invertible real symmetric $C$.</span></li>
+          <li>*證明：如果 $A$ 是正定矩陣，則存在正定矩陣 $C$，使得 $A=C^2$。<br><span class="en-inline">Prove: a positive definite matrix has a positive definite square root.</span></li>
+          <li>證明：如果 $A$ 是 $n$ 級正定矩陣，$B$ 是 $n$ 級半正定矩陣，則 $A+B$ 是正定矩陣。<br><span class="en-inline">Prove: $A+B$ is positive definite when $A$ is positive definite and $B$ is semi-positive definite.</span></li>
+          <li>判斷 $I+J$ 是否正定矩陣，其中 $J$ 是元素全為 1 的 $n$ 級矩陣。<br><span class="en-inline">Determine whether $I+J$ is positive definite, where $J$ is the all-ones matrix.</span></li>
+          <li>證明：$n$ 級實對稱矩陣 $A$ 是負定的充分必要條件為：它的偶數階順序主子式全大於零，奇數階順序主子式全小於零。<br><span class="en-inline">Prove: $A$ is negative definite iff its leading principal minors of even order are positive and those of odd order are negative.</span></li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch6-s2.html"><span class="dir">上一頁 previous</span>§2 實二次型的規範形</a>
+        <a href="ch6-glossary.html"><span class="dir">下一頁 next</span>術語中英對照 Glossary</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

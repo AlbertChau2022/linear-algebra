@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§5 實對稱矩陣的對角化 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch5.html">第五章</a>
+    <a href="ch5-s1.html">§1</a>
+    <a href="ch5-s2.html">§2</a>
+    <a href="ch5-s3.html">§3</a>
+    <a href="ch5-s4.html">§4</a>
+    <a href="ch5-s5.html">§5</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§5 實對稱矩陣的對角化</h2>
+    <div class="crumb">Diagonalization of real symmetric matrices</div>
+    <ul>
+      <li><a href="ch5.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch5-s4.html">§4 可對角化的條件</a></li>
+      <li class="current"><a href="ch5-s5.html">§5 實對稱矩陣的對角化</a></li>
+      <li><a href="#ex55">習題 5.5 Exercises</a></li>
+      <li><a href="ch5-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§5 實對稱矩陣的對角化</h1>
+      <p class="page-subtitle">Diagonalization of real symmetric matrices <span class="en">（書頁 186–192）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">背景</span> 二次曲面方程的化簡 <span class="en">Background</span></h2>
+      <p>設二次曲面 (quadric surface) $S$ 在直角坐標系 Ⅰ 中的方程為</p>
+      <div class="eqno">$$x^2+4y^2+z^2-4xy-8xz-4yz-1=0.\tag{1}$$<span class="no">(1)</span></div>
+      <p>這是什麼樣的二次曲面呢？解決的思路是：作直角坐標變換，使得在新坐標系 Ⅱ 中 $S$ 的方程不含交叉項、只含平方項，那麼就可以看出 $S$ 是什麼二次曲面。設直角坐標變換公式為</p>
+      <div class="eqno">$$\begin{bmatrix}x\\ y\\ z\end{bmatrix}=T\begin{bmatrix}x^*\\ y^*\\ z^*\end{bmatrix},\tag{2}$$<span class="no">(2)</span></div>
+      <p>其中 $T$ 一定是<strong>正交矩陣</strong> <span class="en">(orthogonal matrix)</span>。把 (1) 式左端的二次項部分寫成</p>
+      <div class="eqno">$$(x,y,z)\begin{bmatrix}1&-2&-4\\ -2&4&-2\\ -4&-2&1\end{bmatrix}\begin{bmatrix}x\\ y\\ z\end{bmatrix}.\tag{3}$$<span class="no">(3)</span></div>
+      <p>把 (3) 式右端的 3 階實對稱矩陣記作 $A$。用 (2) 式代入 (3) 式，得</p>
+      <div class="eqno">$$(x^*,y^*,z^*)\,T'(AT)\begin{bmatrix}x^*\\ y^*\\ z^*\end{bmatrix}.\tag{4}$$<span class="no">(4)</span></div>
+      <p>為了使 (4) 式中不出現交叉項（即 $x^*y^*$ 項、$x^*z^*$ 項、$y^*z^*$ 項），只要使 $T'AT$ 為對角矩陣。由於 $T'=T^{-1}$，這也就是要使 $T^{-1}AT$ 為對角矩陣。這就希望 $A$ 能對角化，並且要找一個<strong>正交矩陣</strong> <span class="en">(orthogonal matrix)</span> $T$，使 $A$ 對角化。注意 $A$ 是實數域上的<strong>對稱矩陣</strong> <span class="en">(symmetric matrix)</span>，於是提出了一個問題：對於實數域上的對稱矩陣 $A$，能不能找到正交矩陣 $T$，使 $T^{-1}AT$ 為對角矩陣？本節就來研究這個問題。</p>
+
+      <h2 class="sec"><span class="tag tag-dingyi">探索</span> 實對稱矩陣、正交相似 <span class="en">Real symmetric matrices</span></h2>
+      <p>實數域上的矩陣簡稱為<strong>實矩陣</strong> <span class="en">(real matrix)</span>，實數域上的對稱矩陣簡稱為<strong>實對稱矩陣</strong> <span class="en">(real symmetric matrix)</span>。</p>
+      <p>對於 $n$ 級實矩陣 $A,B$，若存在一個 $n$ 級<strong>正交矩陣</strong> <span class="en">(orthogonal matrix)</span> $T$，使得 $T^{-1}AT=B$，則稱 $A$ <strong>正交相似於</strong> <span class="en">(orthogonally similar to)</span> $B$。</p>
+      <p>二次曲面方程的化簡提出了這樣一個問題：實對稱矩陣 $A$ 能不能正交相似於對角矩陣？如果能夠，那麼由於對角矩陣的主對角元都是 $A$ 的特徵值，因此 $A$ 的特徵多項式在複數域中的根全是實數。這是真的嗎？</p>
+
+      <div class="box theorem">
+        <h3>定理 1 <span class="en">Theorem 1</span></h3>
+        <p><strong>實對稱矩陣的特徵多項式在複數域中的每一個根都是實數。</strong> <span class="en">Every root of the characteristic polynomial of a real symmetric matrix (over the complex field) is real.</span></p>
+      </div>
+      <p><strong>證明：</strong>設 $A$ 是 $n$ 級實對稱矩陣，設 $\lambda_0$ 是 $A$ 的特徵多項式 $|\lambda I-A|$ 在複數域中的任一個根，於是 $|\lambda_0 I-A|=0$，從而齊次線性方程組 $(\lambda_0 I-A)X=0$ 有非零解。取它的一個非零解</p>
+      <div class="eqno">$$\alpha=\begin{bmatrix}c_1\\ c_2\\ \vdots\\ c_n\end{bmatrix},$$<span class="no"></span></div>
+      <p>則 $(\lambda_0 I-A)\alpha=0$，從而</p>
+      <div class="eqno">$$A\alpha=\lambda_0\alpha.\tag{5}$$<span class="no">(5)</span></div>
+      <p>想證 $\overline{\lambda}_0=\lambda_0$，於是對 (5) 式兩邊取複數共軛 <span class="en">(complex conjugate)</span>，得</p>
+      <div class="eqno">$$\overline{A}\,\overline{\alpha}=\overline{\lambda}_0\,\overline{\alpha}.\tag{6}$$<span class="no">(6)</span></div>
+      <p>由於 $A$ 是實矩陣，因此 $\overline{A}=A$。從而 (6) 式也就是</p>
+      <div class="eqno">$$A\overline{\alpha}=\overline{\lambda}_0\,\overline{\alpha}.\tag{7}$$<span class="no">(7)</span></div>
+      <p>(7) 式兩邊左乘 $\alpha'$，得</p>
+      <div class="eqno">$$\alpha'A\overline{\alpha}=\overline{\lambda}_0\alpha'\overline{\alpha}.\tag{8}$$<span class="no">(8)</span></div>
+      <p>由於 $A$ 是對稱矩陣，因此 $A'=A$。在 (5) 式兩邊取轉置，然後用 $\overline{\alpha}$ 右乘，得</p>
+      <div class="eqno">$$\alpha'A\overline{\alpha}=\lambda_0\alpha'\overline{\alpha}.\tag{9}$$<span class="no">(9)</span></div>
+      <p>比較 (8)，(9) 兩式，得</p>
+      <div class="eqno">$$\overline{\lambda}_0\alpha'\overline{\alpha}=\lambda_0\alpha'\overline{\alpha},$$<span class="no"></span></div>
+      <div class="eqno">$$(\overline{\lambda}_0-\lambda_0)\alpha'\overline{\alpha}=0.\tag{10}$$<span class="no">(10)</span></div>
+      <p>由於 $\alpha\neq 0$，因此</p>
+      <div class="eqno">$$\alpha'\overline{\alpha}=c_1\overline{c_1}+c_2\overline{c_2}+\cdots+c_n\overline{c_n}=|c_1|^2+|c_2|^2+\cdots+|c_n|^2\neq 0,$$<span class="no"></span></div>
+      <p>於是從 (10) 式得 $\overline{\lambda}_0-\lambda_0=0$，即 $\overline{\lambda}_0=\lambda_0$，因此 $\lambda_0$ 是實數。$\blacksquare$</p>
+      <div class="box pingzhu">
+        <p>從定理 1 得出：實對稱矩陣的特徵多項式在複數域中的每一個根都是這個矩陣的特徵值。也就是說，實對稱矩陣一定可以對角化（特徵值皆實數），這是它與一般矩陣的關鍵差別。</p>
+      </div>
+
+      <div class="box theorem">
+        <h3>定理 2 <span class="en">Theorem 2</span></h3>
+        <p><strong>實對稱矩陣 $A$ 的屬於不同特徵值的特徵向量是正交的。</strong> <span class="en">Eigenvectors of a real symmetric matrix belonging to different eigenvalues are orthogonal.</span></p>
+      </div>
+      <p><strong>證明：</strong>設 $\lambda_1$ 與 $\lambda_2$ 是 $A$ 的不同特徵值，$\alpha_i$ 是 $A$ 的屬於 $\lambda_i$ 的特徵向量，$i=1,2$。由於</p>
+      <div class="eqno">$$\lambda_1(\alpha_1,\alpha_2)=(\lambda_1\alpha_1,\alpha_2)=(A\alpha_1,\alpha_2)=(A\alpha_1)'\alpha_2=a_1' A'\alpha_2=\alpha_1'A\alpha_2,$$<span class="no"></span></div>
+      <div class="eqno">$$\lambda_2(\alpha_1,\alpha_2)=(\alpha_1,\lambda_2\alpha_2)=(\alpha_1,A\alpha_2)=\alpha_1'A\alpha_2,$$<span class="no"></span></div>
+      <p>因此 $\lambda_1(\alpha_1,\alpha_2)=\lambda_2(\alpha_1,\alpha_2)$，於是 $(\lambda_1-\lambda_2)(\alpha_1,\alpha_2)=0$。由於 $\lambda_1\neq\lambda_2$，因此 $(\alpha_1,\alpha_2)=0$，即 $\alpha_1$ 與 $\alpha_2$ 正交。$\blacksquare$</p>
+
+      <div class="box theorem">
+        <h3>定理 3 <span class="en">Theorem 3</span></h3>
+        <p><strong>實對稱矩陣一定正交相似於對角矩陣。</strong> <span class="en">A real symmetric matrix is always orthogonally similar to a diagonal matrix.</span></p>
+      </div>
+      <p><strong>證明：</strong>對於實對稱矩陣的級數 $n$ 作<strong>數學歸納法</strong> <span class="en">(mathematical induction)</span>。</p>
+      <p>當 $n=1$ 時，$(a)$ 已經是對角矩陣，且 $I_1^{-1}(a)I_1=(a)$。</p>
+      <p>假設任一個 $n-1$ 級實對稱矩陣都能正交相似於對角矩陣。現在來看 $n$ 級實對稱矩陣 $A$：</p>
+      <p>取 $A$ 的一個特徵值 $\lambda_1$（這由定理 1 保證可取到），取 $A$ 的屬於 $\lambda_1$ 的一個特徵向量 $\eta_1$，且 $|\eta_1|=1$。$\eta_1$ 可扩充成 $\boldsymbol{R}^n$ 的一個基（見第三章 §8 指出的一個結論），然後經過<strong>施密特正交化</strong> <span class="en">(Gram–Schmidt orthonormalization)</span> 和單位化，可得到 $\boldsymbol{R}^n$ 的一個<strong>標準正交基</strong> <span class="en">(orthonormal basis)</span>：$\eta_1,\eta_2,\cdots,\eta_n$。令</p>
+      <div class="eqno">$$T_1=(\eta_1,\eta_2,\cdots,\eta_n),$$<span class="no"></span></div>
+      <p>則 $T_1$ 是 $n$ 級正交矩陣。我們有</p>
+      <div class="eqno">$$T_1^{-1}AT_1=T_1^{-1}(A\eta_1,A\eta_2,\cdots,A\eta_n)=(T_1^{-1}\lambda_1\eta_1,T_1^{-1}A\eta_2,\cdots,T_1^{-1}A\eta_n).$$<span class="no"></span></div>
+      <p>因為 $T_1^{-1}T_1=I$，所以</p>
+      <div class="eqno">$$T_1^{-1}(\eta_1,\eta_2,\cdots,\eta_n)=(\epsilon_1,\epsilon_2,\cdots,\epsilon_n).$$<span class="no"></span></div>
+      <p>於是得 $T_1^{-1}\eta_1=\epsilon_1$。從而 $T_1^{-1}AT_1$ 的第 1 列是 $\lambda_1\epsilon_1$。因此可以設</p>
+      <div class="eqno">$$T_1^{-1}AT_1=\begin{bmatrix}\lambda_1&\alpha\\ 0&B\end{bmatrix}.$$<span class="no"></span></div>
+      <p>由於 $T_1$ 是正交矩陣，$A$ 是實對稱矩陣，因此 $T_1^{-1}AT_1$ 也是實對稱矩陣。從而得 $\alpha=0$，且 $B$ 是 $n-1$ 級實對稱矩陣。據歸納假設，有 $n-1$ 級正交矩陣 $T_2$，使得</p>
+      <div class="eqno">$$T_2^{-1}BT_2=\mathrm{diag}\{\lambda_2,\cdots,\lambda_n\}.$$<span class="no"></span></div>
+      <p>令</p>
+      <div class="eqno">$$T=T_1\begin{bmatrix}1&0\\ 0&T_2\end{bmatrix}.$$<span class="no"></span></div>
+      <p>由於上式右端的兩個矩陣都是 $n$ 級正交矩陣，因此 $T$ 是 $n$ 級正交矩陣，並且有</p>
+      <div class="eqno">$$T^{-1}AT=\begin{bmatrix}1&0\\ 0&T_2\end{bmatrix}^{-1}T_1^{-1}AT_1\begin{bmatrix}1&0\\ 0&T_2\end{bmatrix}=\begin{bmatrix}1&0\\ 0&T_2^{-1}\end{bmatrix}\begin{bmatrix}\lambda_1&0\\ 0&B\end{bmatrix}\begin{bmatrix}1&0\\ 0&T_2\end{bmatrix}=\begin{bmatrix}\lambda_1&0\\ 0&T_2^{-1}BT_2\end{bmatrix}=\mathrm{diag}\{\lambda_1,\lambda_2,\cdots,\lambda_n\}.$$<span class="no"></span></div>
+      <p>據數學歸納法原理，對任意正整數 $n$，任一 $n$ 級實對稱矩陣都正交相似於對角矩陣。$\blacksquare$</p>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> 求正交矩陣對角化的具體做法 <span class="en">The concrete procedure</span></h2>
+      <p>定理 3 告訴我們，對於 $n$ 級實對稱矩陣 $A$，一定能找到一個正交矩陣 $T$，使得 $T^{-1}AT$ 為對角矩陣。具體做法如下：</p>
+      <div class="flow">
+        <p><strong>第一步：</strong>求 $A$ 的特徵多項式 $|\lambda I-A|$，它在複數域中的全部不同根 $\lambda_1,\lambda_2,\cdots,\lambda_m$ 都是實數，從而它們都是 $A$ 的特徵值。</p>
+        <p><strong>第二步：</strong>對於每一個特徵值 $\lambda_j$，求出齊次線性方程組 $(\lambda_j I-A)X=0$ 的一個基礎解系 (fundamental system of solutions) $\alpha_{j1},\cdots,\alpha_{jr_j}$，然後把 $\alpha_{j1},\cdots,\alpha_{jr_j}$ 進行施密特正交化和單位化，得 $\eta_{j1},\cdots,\eta_{jr_j}$，它們與 $\alpha_{j1},\cdots,\alpha_{jr_j}$ 等價，因此它們也是 $A$ 的屬於 $\lambda_j$ 的特徵向量，並且它們是正交單位向量組。</p>
+        <p><strong>第三步：</strong>令</p>
+      </div>
+      <div class="eqno">$$T=(\eta_{11},\cdots,\eta_{1r_1},\eta_{m1},\cdots,\eta_{mr_m}).$$<span class="no"></span></div>
+      <p>由於 $A$ 可對角化，因此</p>
+      <div class="eqno">$$r_1+\cdots+r_m=n,$$<span class="no"></span></div>
+      <p>從而 $T$ 是 $n$ 級矩陣。據定理 2 得，$T$ 的列向量組是正交單位向量組，從而 $T$ 是 $n$ 級正交矩陣。由於 $T$ 的列向量都是 $A$ 的特徵向量，因此</p>
+      <div class="eqno">$$T^{-1}AT=\mathrm{diag}\{\underbrace{\lambda_1,\cdots,\lambda_1}_{r_1},\underbrace{\lambda_m,\cdots,\lambda_m}_{r_m}\}.$$<span class="no"></span></div>
+
+      <div class="box example">
+        <h3>例 1 <span class="en">Example 1</span></h3>
+        <p>設實數域上的 3 級對稱矩陣</p>
+        <div class="eqno">$$A=\begin{bmatrix}1&-2&-4\\ -2&4&-2\\ -4&-2&1\end{bmatrix},$$<span class="no"></span></div>
+        <p>求正交矩陣 $T$，使得 $T^{-1}AT$ 為對角矩陣。</p>
+        <p><strong>解：</strong>矩陣 $A$ 的特徵多項式是</p>
+        <div class="eqno">$$|\lambda I-A|=\begin{vmatrix}\lambda-1&2&4\\ 2&\lambda-4&2\\ 4&2&\lambda-1\end{vmatrix}=\begin{vmatrix}\lambda-1&2&4\\ 2&\lambda-4&2\\ 0&-2\lambda+10&\lambda-5\end{vmatrix}=\begin{vmatrix}\lambda-1&10&4\\ 2&\lambda&2\\ 0&0&\lambda-5\end{vmatrix}=(\lambda-5)\begin{vmatrix}\lambda-1&10\\ 2&\lambda\end{vmatrix}$$<span class="no"></span></div>
+        <div class="eqno">$$=(\lambda-5)(\lambda^2-\lambda-20)=(\lambda-5)^2(\lambda+4),$$<span class="no"></span></div>
+        <p>因此 $A$ 的全部特徵值是 $5$（二重）、$-4$。</p>
+        <p>對於特徵值 $5$，求出齊次線性方程組 $(5I-A)X=0$ 的一個基礎解系：</p>
+        <div class="eqno">$$\alpha_1=\begin{bmatrix}1\\ -2\\ 0\end{bmatrix},\qquad \alpha_2=\begin{bmatrix}1\\ 0\\ -1\end{bmatrix}.$$<span class="no"></span></div>
+        <p>令 $\beta_1=\alpha_1$，</p>
+        <div class="eqno">$$\beta_2=\alpha_2-\frac{(\alpha_2,\beta_1)}{(\beta_1,\beta_1)}\beta_1=\begin{bmatrix}1\\ 0\\ -1\end{bmatrix}-\frac{1}{5}\begin{bmatrix}1\\ -2\\ 0\end{bmatrix}=\begin{bmatrix}\frac{4}{5}\\[2pt] \frac{2}{5}\\[2pt] -1\end{bmatrix}.$$<span class="no"></span></div>
+        <p>令</p>
+        <div class="eqno">$$\eta_1=\frac{1}{|\beta_1|}\beta_1=\begin{bmatrix}\frac{1}{5}\sqrt{5}\\[2pt] -\frac{2}{5}\sqrt{5}\\[2pt] 0\end{bmatrix},\qquad \eta_2=\frac{1}{|\beta_2|}\beta_2=\begin{bmatrix}\frac{4}{15}\sqrt{5}\\[2pt] \frac{2}{15}\sqrt{5}\\[2pt] -\frac{1}{3}\sqrt{5}\end{bmatrix}.$$<span class="no"></span></div>
+        <p>對於特徵值 $-4$，求出齊次線性方程組 $(-4I-A)X=0$ 的一個基礎解系：</p>
+        <div class="eqno">$$\alpha_3=\begin{bmatrix}2\\ 1\\ 2\end{bmatrix},\qquad \eta_3=\frac{1}{|\alpha_3|}\alpha_3=\begin{bmatrix}\frac{2}{3}\\[2pt] \frac{1}{3}\\[2pt] \frac{2}{3}\end{bmatrix}.$$<span class="no"></span></div>
+        <p>令</p>
+        <div class="eqno">$$T=\begin{bmatrix}\frac{1}{5}\sqrt{5}&\frac{4}{15}\sqrt{5}&\frac{2}{3}\\[2pt] -\frac{2}{5}\sqrt{5}&\frac{2}{15}\sqrt{5}&\frac{1}{3}\\[2pt] 0&-\frac{1}{3}\sqrt{5}&\frac{2}{3}\end{bmatrix},$$<span class="no"></span></div>
+        <p>則 $T$ 是正交矩陣，並且有</p>
+        <div class="eqno">$$T^{-1}AT=\begin{bmatrix}5&0&0\\ 0&5&0\\ 0&0&-4\end{bmatrix}.$$<span class="no"></span></div>
+      </div>
+
+      <h2 class="sec" id="ex55">習題 5.5</h2>
+      <div class="exercise">
+        <ol>
+          <li>對於下述實對稱矩陣 $A$，求正交矩陣 $T$，使 $T^{-1}AT$ 為對角矩陣。<br><span class="en-inline">For each real symmetric matrix $A$, find an orthogonal matrix $T$ such that $T^{-1}AT$ is diagonal.</span><br>
+            (1) $A=\begin{bmatrix}0&-2&2\\ -2&-3&4\\ 2&4&-3\end{bmatrix}$；(2) $A=\begin{bmatrix}1&2&4\\ 2&-2&2\\ 4&2&1\end{bmatrix}$；(3) $A=\begin{bmatrix}3&-2&0\\ -2&2&-2\\ 0&-2&1\end{bmatrix}$；(4) $A=\begin{bmatrix}4&1&0&-1\\ 1&4&-1&0\\ 0&-1&4&1\\ -1&0&1&4\end{bmatrix}$。</li>
+          <li>證明：如果 $n$ 級實對稱矩陣 $A,B$ 有相同的特徵多項式，則 $A$ 與 $B$ 相似。<br><span class="en-inline">Prove: two $n\times n$ real symmetric matrices with the same characteristic polynomial are similar.</span></li>
+          <li>證明：如果實矩陣 $A$ 正交相似於對角矩陣，則 $A$ 一定是對稱矩陣。<br><span class="en-inline">Prove: if a real matrix $A$ is orthogonally similar to a diagonal matrix, then $A$ is symmetric.</span></li>
+          <li>*證明：如果 $n$ 級實矩陣 $A$ 的特徵多項式在複數域中的根都是實數，則 $A$ 一定正交相似於上三角矩陣。<br><span class="en-inline">Prove: if all roots of the characteristic polynomial of a real matrix $A$ are real, then $A$ is orthogonally similar to an upper triangular matrix.</span></li>
+          <li>*證明：如果 $A$ 是實對稱矩陣，並且 $A$ 是冪零矩陣 <span class="en">(nilpotent matrix)</span>，則 $A=0$。<br><span class="en-inline">Prove: if $A$ is real symmetric and nilpotent, then $A=0$.</span></li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch5-s4.html"><span class="dir">上一頁 previous</span>§4 可對角化的條件</a>
+        <a href="ch5-glossary.html"><span class="dir">下一頁 next</span>術語中英對照 Glossary</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

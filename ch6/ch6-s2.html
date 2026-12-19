@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§2 實二次型的規範形 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch6.html">第六章</a>
+    <a href="ch6-s1.html">§1</a>
+    <a href="ch6-s2.html">§2</a>
+    <a href="ch6-s3.html">§3</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§2 實二次型的規範形</h2>
+    <div class="crumb">Normal form of real quadratic forms</div>
+    <ul>
+      <li><a href="ch6.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch6-s1.html">§1 二次型和它的標準形</a></li>
+      <li class="current"><a href="ch6-s2.html">§2 實二次型的規範形</a></li>
+      <li><a href="#ex62">習題 6.2 Exercises</a></li>
+      <li><a href="ch6-s3.html">§3 正定二次型與正定矩陣</a></li>
+      <li><a href="ch6-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§2 實二次型的規範形</h1>
+      <p class="page-subtitle">Normal form of real quadratic forms <span class="en">（書頁 206–209）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 標準形不惟一，但平方項個數相同 <span class="en">Observation</span></h2>
+      <p>本章 §1 的例 2 與例 3 表明，同一個二次型 $g(x_1,x_2,x_3)$，它的標準形不惟一：$z_1^2-z_2^2+3z_3^2$，$y_1^2-\frac{1}{4}y_2^2+3y_3^2$。但是標準形中<strong>係數不為零的平方項的個數相同</strong>，並且<strong>係數為正的平方項的個數相同</strong>。前者對於任何數域 $K$ 上的二次型都成立，後者是否成立？本節將證明後者對於實數域上的二次型是成立的。</p>
+
+      <h2 class="sec"><span class="tag tag-fenxi">分析</span> 實二次型的規範形 <span class="en">Analysis</span></h2>
+      <p>實數域上的二次型，簡稱為<strong>實二次型</strong> <span class="en">(real quadratic form)</span>。</p>
+      <p>$n$ 元實二次型 $X'AX$ 經過一個適當的非退縮線性替換 $X=CY$ 可以化成下述形式的標準形：</p>
+      <div class="eqno">$$d_1y_1^2+d_2y_2^2+\cdots+d_py_p^2-d_{p+1}y_{p+1}^2-\cdots-d_ry_r^2,\tag{1}$$<span class="no">(1)</span></div>
+      <p>其中 $d_i>0$，$i=1,2,\cdots,r$；並且 $r$ 是這個二次型的<strong>秩</strong> <span class="en">(rank)</span>。因為正實數總可以開平方，所以可以再作一個非退縮線性替換：</p>
+      <div class="eqno">$$y_i=\frac{1}{\sqrt{d_i}}z_i,\quad i=1,2,\cdots,r,\qquad y_j=z_j,\quad j=r+1,\cdots,n,$$<span class="no"></span></div>
+      <p>則二次型 (1) 可以變成</p>
+      <div class="eqno">$$z_1^2+z_2^2+\cdots+z_p^2-z_{p+1}^2-\cdots-z_r^2.\tag{2}$$<span class="no">(2)</span></div>
+      <p>因此實二次型 $X'AX$ 有形如 (2) 式的標準形，稱它為 $X'AX$ 的<strong>規範形</strong> <span class="en">(normal form)</span>。它的特點是：只含平方項，且平方項的係數為 $1,-1$ 或 $0$；係數為 1 的平方項都寫在前面。實二次型 $X'AX$ 的規範形被兩個自然數 $p$ 和 $r$ 決定。$X'AX$ 的規範形是不是惟一呢？回答是肯定的。</p>
+
+      <div class="box theorem">
+        <h3>定理 1（慣性定理） <span class="en">Theorem 1 (Law of Inertia)</span></h3>
+        <p><strong>$n$ 元實二次型 $X'AX$ 的規範形是惟一的。</strong> <span class="en">The normal form of a real quadratic form is unique (Sylvester's law of inertia).</span></p>
+      </div>
+      <p><strong>證明：</strong>設 $n$ 元實二次型 $X'AX$ 的秩為 $r$。假設它分別經過非退縮線性替換 $X=CY$，$X=BZ$ 變成兩個規範形：</p>
+      <div class="eqno">$$X'AX=y_1^2+y_2^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_r^2,\tag{3}$$<span class="no">(3)</span></div>
+      <div class="eqno">$$X'AX=z_1^2+z_2^2+\cdots+z_q^2-z_{q+1}^2-\cdots-z_r^2.\tag{4}$$<span class="no">(4)</span></div>
+      <p>我們來證明 $p=q$，從而 $X'AX$ 的規範形惟一。</p>
+      <p>從 (3) 式和 (4) 式看出，經過非退縮線性替換 $Z=(B^{-1}C)Y$，有</p>
+      <div class="eqno">$$z_1^2+z_2^2+\cdots+z_q^2-z_{q+1}^2-\cdots-z_r^2=y_1^2+y_2^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_r^2.\tag{5}$$<span class="no">(5)</span></div>
+      <p>設 $G=B^{-1}C=(g_{ij})$。假如 $p>q$，我們想找到變量 $y_1,y_2,\cdots,y_n$ 取的一組值，使得 (5) 式右端大於 0，而左端小於或等於 0，從而產生矛盾。為此令</p>
+      <div class="eqno">$$(y_1,y_2,\cdots,y_p,y_{p+1},\cdots,y_n)=(k_1,k_2,\cdots,k_p,0,\cdots,0),\tag{6}$$<span class="no">(6)</span></div>
+      <p>其中 $k_1,k_2,\cdots,k_p$ 是待定的不全為 0 的實數，並且使變量 $z_1,z_2,\cdots,z_q$ 取的值全為 0。由於</p>
+      <div class="eqno">$$\begin{bmatrix}z_1\\ \vdots\\ z_q\\ z_{q+1}\\ \vdots\\ z_n\end{bmatrix}=\begin{bmatrix}g_{11}&g_{12}&\cdots&g_{1n}\\ g_{21}&g_{22}&\cdots&g_{2n}\\ \vdots&\vdots&&\vdots\\ g_{n1}&g_{n2}&\cdots&g_{nn}\end{bmatrix}\begin{bmatrix}k_1\\ \vdots\\ k_p\\ 0\\ \vdots\\ 0\end{bmatrix},\tag{7}$$<span class="no">(7)</span></div>
+      <p>因此</p>
+      <div class="eqno">$$\begin{cases}z_1=g_{11}k_1+g_{12}k_2+\cdots+g_{1p}k_p,\\ z_2=g_{21}k_1+g_{22}k_2+\cdots+g_{2p}k_p,\\ \qquad\qquad\cdots\\ z_q=g_{q1}k_1+g_{q2}k_2+\cdots+g_{qp}k_p.\end{cases}$$<span class="no"></span></div>
+      <p>為了使 $z_1,z_2,\cdots,z_q$ 取的值為 0，考慮齊次線性方程組：</p>
+      <div class="eqno">$$\begin{cases}g_{11}k_1+g_{12}k_2+\cdots+g_{1p}k_p=0,\\ g_{21}k_1+g_{22}k_2+\cdots+g_{2p}k_p=0,\\ \qquad\qquad\cdots\\ g_{q1}k_1+g_{q2}k_2+\cdots+g_{qp}k_p=0.\end{cases}\tag{8}$$<span class="no">(8)</span></div>
+      <p>由於 $q<p$，因此齊次線性方程組 (8) 有非零解。於是 $k_1,k_2,\cdots,k_p$ 可以取到一組不全為 0 的實數，使得 $z_1=0,z_2=0,\cdots,z_q=0$。此時 (5) 式左端小於或等於 0，而右端大於 0，矛盾。因此 $p\leqslant q$。同理可證 $q\leqslant p$，從而 $p=q$。$\blacksquare$</p>
+
+      <div class="box definition">
+        <h3>定義 1 <span class="en">Definition 1</span></h3>
+        <p>在實二次型 $X'AX$ 的規範形中，係數為 $+1$ 的平方項的個數 $p$ 稱為 $X'AX$ 的<strong>正慣性指數</strong> <span class="en">(positive index of inertia)</span>，係數為 $-1$ 的平方項的個數 $r-p$ 稱為 $X'AX$ 的<strong>負慣性指數</strong> <span class="en">(negative index of inertia)</span>；正慣性指數減去負慣性指數所得的差 $2p-r$ 稱為 $X'AX$ 的<strong>符號差</strong> <span class="en">(signature)</span>。</p>
+      </div>
+      <p>由上述知，實二次型 $X'AX$ 的規範形被它的<strong>秩</strong>和<strong>正慣性指數</strong>決定。利用二次型等價的傳遞性和對稱性立即得出</p>
+      <div class="box theorem">
+        <h3>命題 2 <span class="en">Proposition 2</span></h3>
+        <p><strong>兩個 $n$ 元實二次型等價</strong> <span class="en">Two real quadratic forms are equivalent</span></p>
+        <p>$$\iff\text{它們的規範形相同}\iff\text{它們的秩相等，並且正慣性指數也相等。}$$</p>
+      </div>
+      <p>從實二次型 $X'AX$ 經過非退縮線性替換化成規範形的過程中看到，$X'AX$ 的任一標準形中係數為正的平方項個數等於 $X'AX$ 的正慣性指數，係數為負的平方項個數等於 $X'AX$ 的負慣性指數，從而雖然 $X'AX$ 的標準形不惟一，但是標準形中係數為正（或負）的平方項個數是惟一的。</p>
+      <p>從慣性定理得出</p>
+      <div class="box theorem">
+        <h3>推論 3 <span class="en">Corollary 3</span></h3>
+        <p><strong>任一 $n$ 級實對稱矩陣 $A$ 合同於一個主對角元只有 $1,-1,0$ 的對角矩陣 $\mathrm{diag}\{1,1,\cdots,1,-1,-1,\cdots,-1,0,0,\cdots,0\}$，其中 1 的個數等於 $X'AX$ 的正慣性指數，$-1$ 的個數等於 $X'AX$ 的負慣性指數（分別把它們稱為 $A$ 的正慣性指數、負慣性指數）。這個對角矩陣稱為 $A$ 的<strong>合同規範形</strong> <span class="en">(canonical form under congruence)</span>。</strong></p>
+      </div>
+      <p>容易看出，$n$ 級實對稱矩陣 $A$ 的合同標準形中，主對角元為正（負）數的個數等於 $A$ 的正（負）慣性指數。</p>
+      <p>從命題 2 立即得出</p>
+      <div class="box theorem">
+        <h3>推論 4 <span class="en">Corollary 4</span></h3>
+        <p><strong>兩個 $n$ 級實對稱矩陣合同 $\iff$ 它們的秩相等，並且正慣性指數也相等。</strong> <span class="en">Two real symmetric matrices are congruent iff they have the same rank and the same positive index of inertia.</span></p>
+      </div>
+
+      <div class="box example">
+        <h3>例 1 <span class="en">Example 1</span></h3>
+        <p>2 級實對稱矩陣組成的集合按照合同關係來分類，可以分成多少類？每一類裡寫一個最簡單的矩陣（即合同規範形）。</p>
+        <p><strong>解：</strong>2 級實對稱矩陣的秩有 3 種可能：$0,1,2$。</p>
+        <p>秩為 0 的矩陣只有零矩陣 $\begin{bmatrix}0&0\\ 0&0\end{bmatrix}$。</p>
+        <p>秩為 1 的 2 級實對稱矩陣，其正慣性指數有 2 種可能：$0,1$。它們各成一類，合同規範形分別為</p>
+        <div class="eqno">$$\begin{bmatrix}-1&0\\ 0&0\end{bmatrix},\qquad\begin{bmatrix}1&0\\ 0&0\end{bmatrix}.$$<span class="no"></span></div>
+        <p>秩為 2 的 2 級實對稱矩陣，其正慣性指數有 3 種可能：$0,1,2$。它們各成一類，合同規範形分別為</p>
+        <div class="eqno">$$\begin{bmatrix}-1&0\\ 0&-1\end{bmatrix},\qquad\begin{bmatrix}1&0\\ 0&-1\end{bmatrix},\qquad\begin{bmatrix}1&0\\ 0&1\end{bmatrix}.$$<span class="no"></span></div>
+        <p>綜上述，總共可分成 <strong>6 類</strong>。這 6 類正好對應 2 級實對稱矩陣的（秩，正慣性指數）的所有可能組合。</p>
+      </div>
+
+      <h2 class="sec" id="ex62">習題 6.2</h2>
+      <div class="exercise">
+        <ol>
+          <li>把習題 6.1 的第 3 題的所有實二次型的標準形進一步化成規範形，並且寫出所作的非退縮線性替換。<br><span class="en-inline">Further reduce the canonical forms from Exercise 6.1.3 to normal forms, and write out the substitutions.</span></li>
+          <li>3 級實對稱矩陣組成的集合按照合同關係分類，可以分成多少類？每一類裡寫一個最簡單的矩陣（即合同規範形）。<br><span class="en-inline">Classify the set of $3\times 3$ real symmetric matrices up to congruence; how many classes, and what is the simplest matrix in each class?</span></li>
+          <li>*$n$ 級實對稱矩陣組成的集合按照合同關係分類，可以分成多少類？<br><span class="en-inline">Classify the set of $n\times n$ real symmetric matrices up to congruence.</span></li>
+          <li>設 $X'AX$ 是一個 $n$ 元實二次型，證明：如果 $\boldsymbol{R}^n$ 中有列向量 $\alpha_1,\alpha_2$，使得 $\alpha_1'A\alpha_1>0$，$\alpha_2'A\alpha_2<0$，則 $\boldsymbol{R}^n$ 中有非零列向量 $\alpha_3$，使得 $\alpha_3'A\alpha_3=0$。<br><span class="en-inline">Prove: there exists a nonzero $\alpha_3$ with $\alpha_3'A\alpha_3=0$.</span></li>
+          <li>設 $A$ 為一個 $n$ 級實對稱矩陣，證明：如果 $|A|<0$，則在 $\boldsymbol{R}^n$ 中有非零列向量 $\alpha$，使得 $\alpha'A\alpha<0$。<br><span class="en-inline">Prove: if $|A|<0$, there is a nonzero $\alpha$ with $\alpha'A\alpha<0$.</span></li>
+          <li>*證明：一個 $n$ 元實二次型可以分解成兩個實係數 1 次齊次多項式的乘積當且僅當它的秩等於 2，並且符號差為 0，或者它的秩等於 1。<br><span class="en-inline">Prove: a real quadratic form factors into two real linear forms iff its rank is 2 with signature 0, or its rank is 1.</span></li>
+          <li>證明：複數域上 $n$ 元二次型（簡稱為復二次型 <span class="en-inline">complex quadratic form</span>）$X'AX$ 能經過非退縮線性替換化成下述形式的標準形：<br><span class="en-inline">Prove: a complex quadratic form can be reduced to</span>
+            $$z_1^2+z_2^2+\cdots+z_r^2,$$
+            <span class="en-inline">where $r$ is the rank. This normal form contains only square terms with coefficients 1 or 0.</span></li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch6-s1.html"><span class="dir">上一頁 previous</span>§1 二次型和它的標準形</a>
+        <a href="ch6-s3.html"><span class="dir">下一頁 next</span>§3 正定二次型與正定矩陣</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

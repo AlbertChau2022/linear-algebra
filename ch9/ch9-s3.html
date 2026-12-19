@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§3 正交變換 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch9.html">第九章</a>
+    <a href="ch9-s1.html">§1</a>
+    <a href="ch9-s2.html">§2</a>
+    <a href="ch9-s3.html">§3</a>
+    <a href="ch9-s4.html">§4</a>
+    <a href="ch9-s5.html">§5</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§3 正交變換</h2>
+    <div class="crumb">Orthogonal transformations</div>
+    <ul>
+      <li><a href="ch9.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch9-s2.html">§2 正交補・正交投影</a></li>
+      <li class="current"><a href="ch9-s3.html">§3 正交變換</a></li>
+      <li><a href="#ex93">習題 9.3 Exercises</a></li>
+      <li><a href="ch9-s4.html">§4 酉空間</a></li>
+      <li><a href="ch9-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§3 正交變換</h1>
+      <p class="page-subtitle">Orthogonal transformations <span class="en">（書頁 279–281）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 保持距離的變換 <span class="en">Distance-preserving transformations</span></h2>
+      <p>平面到自身上做的一個變換 $\sigma$ 如果保持兩點間的距離不變，則稱 $\sigma$ 是平面上的<strong>正交變換</strong>。在實內積空間中也有正交變換的概念。本節來討論正交變換。</p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 定義與基本性質 <span class="en">Definition and basic properties</span></h2>
+      <div class="box definition">
+        <h3>定義 1 <span class="en">Definition 1</span></h3>
+        <p>實內積空間 $V$ 到自身的滿射 $A$ 如果保持向量的內積不變，即</p>
+        <div class="eqno">$$(A\alpha,A\beta)=(\alpha,\beta),\qquad\forall\,\alpha,\beta\in V,\tag{1}$$<span class="no">(1)</span></div>
+        <p>則稱 $A$ 是 $V$ 上的一個<strong>正交變換</strong> <span class="en">(orthogonal transformation)</span>。</p>
+        <p>從定義 1 容易看出，$V$ 上的正交變換保持向量的長度不變。</p>
+      </div>
+      <div class="box theorem">
+        <h3>命題 1 <span class="en">Proposition 1</span></h3>
+        <p><strong>實內積空間 $V$ 上的正交變換 $A$ 一定是線性變換。</strong></p>
+      </div>
+      <p><strong>證明：</strong>先證 $A(\alpha+\beta)=A\alpha+A\beta$。由於</p>
+      <div class="eqno">$$\begin{aligned}|A(\alpha+\beta)-(A\alpha+A\beta)|^2&=|A(\alpha+\beta)|^2-2(A(\alpha+\beta),A\alpha+A\beta)+|A\alpha+A\beta|^2\\ &=|\alpha+\beta|^2-2(A(\alpha+\beta),A\alpha)-2(A(\alpha+\beta),A\beta)\\ &\quad +|A\alpha|^2+2(A\alpha,A\beta)+|A\beta|^2\\ &=|\alpha+\beta|^2-2(\alpha+\beta,\alpha)-2(\alpha+\beta,\beta)+|\alpha|^2+2(\alpha,\beta)+|\beta|^2\\ &=|\alpha+\beta|^2-2(\alpha+\beta,\alpha+\beta)+|\alpha+\beta|^2=0,\end{aligned}$$<span class="no"></span></div>
+      <p>因此 $A(\alpha+\beta)-(A\alpha+A\beta)=0$，即 $A(\alpha+\beta)=A\alpha+A\beta$。同理可證 $A(k\alpha)=kA\alpha$。因此 $A$ 是 $V$ 上的一個線性變換。$\blacksquare$</p>
+      <div class="box theorem">
+        <h3>命題 2 <span class="en">Proposition 2</span></h3>
+        <p><strong>實內積空間 $V$ 上的正交變換 $A$ 一定是單射，從而 $A$ 是可逆的。</strong></p>
+      </div>
+      <p><strong>證明：</strong>設 $A\alpha=A\beta$，則 $A(\alpha-\beta)=0$，從而 $|\alpha-\beta|=|A(\alpha-\beta)|=|0|=0$，因此 $\alpha=\beta$。這證明了 $A$ 是單射，又由於定義知 $A$ 是滿射，因此 $A$ 是雙射，從而 $A$ 是可逆的。$\blacksquare$</p>
+      <div class="box theorem">
+        <h3>命題 3 <span class="en">Proposition 3</span></h3>
+        <p><strong>實內積空間 $V$ 上做的一個變換 $A$ 是正交變換當且僅當 $A$ 是 $V$ 到自身的一個同構映射。</strong></p>
+      </div>
+      <p>從實內積空間之間同構關係的對稱性和傳遞性得出，正交變換的逆變換仍是正交變換；正交變換的乘積仍是正交變換。容易看出，正交變換還保持兩個非零向量的夾角不變，保持正交性不變，保持兩個向量之間的距離不變。</p>
+      <div class="box theorem">
+        <h3>命題 4 <span class="en">Proposition 4</span></h3>
+        <p><strong>$n$ 維歐幾里得空間 $V$ 上的線性變換 $A$ 是正交變換</strong></p>
+        <div class="eqno">$$\iff A\ \text{把}\ V\ \text{的標準正交基映成標準正交基}\iff A\ \text{在}\ V\ \text{的標準正交基下的矩陣}\ A\ \text{是正交矩陣}.$$<span class="no"></span></div>
+      </div>
+      <p><strong>證明：</strong>第一個等價條件的必要性：設 $A$ 是 $V$ 上做的一個正交變換，則 $A$ 是實內積空間 $V$ 到自身的一個同構映射，從而 $A$ 把 $V$ 的標準正交基映成標準正交基。充分性：設 $V$ 上的線性變換 $A$ 把 $V$ 的一個標準正交基 $\eta_1,\eta_2,\cdots,\eta_n$ 映成標準正交基 $\gamma_1,\gamma_2,\cdots,\gamma_n$，則 $A$ 是滿射。對於任意 $\alpha,\beta\in V$，設 $\alpha=\sum\limits_{i=1}^n x_i\eta_i$，$\beta=\sum\limits_{i=1}^n y_i\eta_i$，則 $A\alpha=\sum\limits_{i=1}^n x_i\gamma_i$，$A\beta=\sum\limits_{i=1}^n y_i\gamma_i$。因此</p>
+      <div class="eqno">$$(A\alpha,A\beta)=\sum_{i=1}^n x_iy_i=(\alpha,\beta),$$<span class="no"></span></div>
+      <p>從而 $A$ 是 $V$ 上的正交變換。第二個等價條件：設 $\eta_1,\eta_2,\cdots,\eta_n$ 是 $V$ 的一個標準正交基，並且 $(\gamma_1,\gamma_2,\cdots,\gamma_n)=(\eta_1,\eta_2,\cdots,\eta_n)A$。則據本章 §1 命題 6 和命題 7 得</p>
+      <div class="eqno">$$A\eta_1,A\eta_2,\cdots,A\eta_n\ \text{是}\ V\ \text{的一個標準正交基}\iff A\ \text{是正交矩陣}.\qquad\blacksquare$$<span class="no"></span></div>
+      <p>既然歐幾里得空間 $V$ 上的正交變換 $A$ 在 $V$ 的任一標準正交基下的矩陣是正交矩陣，而正交矩陣的行列式等於 $1$ 或者 $-1$，因此<strong>正交變換的行列式等於 $1$ 或 $-1$</strong>。行列式等於 $1$ 的正交變換稱為<strong>第一類的（或旋轉）</strong> <span class="en">(first kind / rotation)</span>；行列式等於 $-1$ 的正交變換稱為<strong>第二類的</strong> <span class="en">(second kind)</span>。</p>
+
+      <h2 class="sec" id="ex93">習題 9.3</h2>
+      <div class="exercise">
+        <ol>
+          <li>設 $V$ 是實內積空間，證明：$V$ 上的正交變換 $A$ 如果有特徵值，則它的特徵值必為 $1$ 或 $-1$。<br><span class="en-inline">Prove: if an orthogonal transformation $A$ has an eigenvalue, it must be $1$ or $-1$.</span></li>
+          <li>設 $V$ 是 $n$ 維歐幾里得空間，$\eta$ 是 $V$ 中一個單位向量，設 $P$ 是 $V$ 在 $\langle\eta\rangle$ 上的正交投影。令<br>
+            $$A=I-2P,$$<span class="en-inline">Let $P$ be the orthogonal projection onto $\langle\eta\rangle$ and set $A=I-2P$.</span><br>
+            則 $A$ 稱為關於超平面 $\langle\eta\rangle^{\perp}$ 的<strong>鏡面反射</strong> <span class="en">(reflection)</span>（$n$ 維線性空間的任一 $(n-1)$ 維子空間稱為一個<strong>超平面</strong> <span class="en">(hyperplane)</span>），簡稱為鏡面反射。證明：鏡面反射是正交變換，並且是第二類的。<br><span class="en-inline">Prove that the reflection $A=I-2P$ is an orthogonal transformation of the second kind.</span></li>
+          <li>*設 $A$ 是 $n$ 維歐幾里得空間 $V$ 上做的一個正交變換，並且 $1$ 是 $A$ 的一個特徵值，$A$ 的屬於 $1$ 的<strong>特徵子空間</strong> <span class="en">(eigenspace)</span> $V_1$ 的維數是 $n-1$。證明：$A$ 是鏡面反射。<br><span class="en-inline">If $A$ is orthogonal, $1$ is an eigenvalue whose eigenspace has dimension $n-1$, prove $A$ is a reflection.</span></li>
+          <li>證明：實內積空間 $V$ 到自身的滿射 $A$ 是正交變換當且僅當 $A$ 是保持向量長度不變的線性變換。<br><span class="en-inline">Prove: a surjection $A$ is orthogonal iff it is a norm-preserving linear transformation.</span></li>
+          <li>*實內積空間 $V$ 上的線性變換 $A$ 如果滿足 $(A\alpha,\beta)=(\alpha,A\beta)$，$\forall\,\alpha,\beta\in V$，則稱 $A$ 是<strong>對稱變換</strong> <span class="en">(symmetric transformation)</span>。證明：$n$ 維歐幾里得空間 $V$ 上的線性變換 $A$ 是對稱變換當且僅當 $A$ 在 $V$ 的任一標準正交基下的矩陣是對稱矩陣。<br><span class="en-inline">Prove: $A$ is symmetric iff its matrix in any orthonormal basis is symmetric.</span></li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch9-s2.html"><span class="dir">上一章 previous</span>§2 正交補・正交投影</a>
+        <a href="ch9-s4.html"><span class="dir">下一頁 next</span>§4 酉空間</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

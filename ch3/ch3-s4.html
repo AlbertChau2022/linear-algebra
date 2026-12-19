@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§4 矩陣的秩 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch3.html">第三章</a>
+    <a href="ch3-s1.html">§1</a>
+    <a href="ch3-s2.html">§2</a>
+    <a href="ch3-s3.html">§3</a>
+    <a href="ch3-s4.html">§4</a>
+    <a href="ch3-s5.html">§5</a>
+    <a href="ch3-s6.html">§6</a>
+    <a href="ch3-s7.html">§7</a>
+    <a href="ch3-s8.html">§8</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§4 矩陣的秩</h2>
+    <div class="crumb">Rank of a matrix</div>
+    <ul>
+      <li><a href="ch3.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch3-s3.html">§3 向量組的秩</a></li>
+      <li class="current"><a href="ch3-s4.html">§4 矩陣的秩</a></li>
+      <li><a href="#ex34">習題 3.4 Exercises</a></li>
+      <li><a href="ch3-s5.html">§5 線性方程組有解的充分必要條件</a></li>
+      <li><a href="ch3-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§4 矩陣的秩</h1>
+      <p class="page-subtitle">Rank of a matrix <span class="en">（書頁 89–95）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 矩陣的列秩與行秩 <span class="en">Column rank and row rank of a matrix</span></h2>
+      <p>為了求向量組的秩，我們來考慮矩陣。因為矩陣既有<strong>列向量組</strong> <span class="en">(column vector system)</span>，又有<strong>行向量組</strong> <span class="en">(row vector system)</span>。我們把矩陣的列向量組的秩稱為矩陣的<strong>列秩</strong> <span class="en">(column rank)</span>，行向量組的秩稱為矩陣的<strong>行秩</strong> <span class="en">(row rank)</span>。如果我們能想辦法求出矩陣的列秩（或行秩），那麼我們也就會求向量組的秩。讓我們先看作一個特殊情形。</p>
+      <p>設 $J$ 是一個 $4\times 5$ <strong>階梯形矩陣</strong> <span class="en">(staircase matrix, echelon matrix)</span>：</p>
+      <p class="flow">
+      $$J=\begin{bmatrix} a_1 & b_1 & c_1 & d_1 & e_1\\ 0 & b_2 & c_2 & d_2 & e_2\\ 0 & 0 & c_3 & d_3 & e_3\\ 0 & 0 & 0 & 0 & 0\end{bmatrix},$$
+      </p>
+      <p>其中 $a_1b_2c_3\neq 0$；$a_1,b_2,c_3$ 是 $J$ 的<strong>主元</strong> <span class="en">(pivots)</span>。把 $J$ 的列向量組記作 $\alpha_1,\alpha_2,\alpha_3,\alpha_4,\alpha_5$；行向量組記作 $\gamma_1,\gamma_2,\gamma_3,\gamma_4$。</p>
+      <p><strong>先求 $J$ 的列秩。</strong>由於</p>
+      <div class="eqno">
+        <div>$$\begin{vmatrix} a_1 & b_1 & c_1\\ 0 & b_2 & c_2\\ 0 & 0 & c_3\end{vmatrix}=a_1b_2c_3\neq 0,$$</div>
+        <span class="no">(1)</span>
+      </div>
+      <p>因此向量組 $\begin{bmatrix}a_1\\0\\0\end{bmatrix},\begin{bmatrix}b_1\\b_2\\0\end{bmatrix},\begin{bmatrix}c_1\\c_2\\c_3\end{bmatrix}$ 線性無關，從而它的延伸組 $\alpha_1,\alpha_2,\alpha_3$ 也線性無關。從 $J$ 的列向量組的其餘向量中任取一個添進去，譬如添上 $\alpha_4$，所得到的新的部分組 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 是否線性相關？為此考慮齊次線性方程組 $x_1\alpha_1+x_2\alpha_2+x_3\alpha_3+x_4\alpha_4=0$。它的係數矩陣是 $J$ 的前 4 列組成的矩陣，因此也是階梯形矩陣。它的非零行個數 3 小於未知量個數 4，從而方程組有非零解，因此 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 線性相關。同理，$\alpha_1,\alpha_2,\alpha_3,\alpha_5$ 也線性相關。於是 $\alpha_1,\alpha_2,\alpha_3$ 是 $J$ 的列向量組的一個極大線性無關組，它們正好是 $J$ 的主元所在的列。<strong>這樣我們求出了 $J$ 的列秩是 3。</strong></p>
+      <p><strong>再求 $J$ 的行秩。</strong>從 (1) 式又得出，向量組 $(a_1,b_1,c_1)$，$(0,b_2,c_2)$，$(0,0,c_3)$ 線性無關，從而它的延伸組 $\gamma_1,\gamma_2,\gamma_3$ 也線性無關。由於 $\gamma_4=0$，因此 $\gamma_1,\gamma_2,\gamma_3,\gamma_4$ 線性相關，從而 $\gamma_1,\gamma_2,\gamma_3$ 是 $J$ 的行向量組的一個極大線性無關組，於是 <strong>$J$ 的行秩是 3。</strong></p>
+      <p>(1) 式表明：$J$ 有一個 3 階子式不等於零。由於 $J$ 只有 3 個非零行，因此 $J$ 的任意一個 4 階子式必含有零行，從而 $J$ 的任意一個 4 階子式都等於零。因此 <strong>$J$ 的不等於零的子式的最高階數是 3。</strong></p>
+      <p>從上面看到，階梯形矩陣 $J$ 的列秩等於行秩，而且等於 $J$ 的不為零的子式的最高階數；它們都等於 $J$ 的非零行個數 3。對於任意一個矩陣，它的列秩是否等於行秩？是否等於不為零的子式的最高階數？如何求矩陣的列秩（或行秩）？這一節就來探討這些問題。</p>
+
+      <h2 class="sec"><span class="tag tag-dingli">探索</span> 三個命題與核心定理 <span class="en">Three propositions and the central theorem</span></h2>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">命題 1</span> <span class="en">Proposition 1</span></div>
+        <p>階梯形矩陣 $J$ 的行秩與列秩相等，它們都等於 $J$ 的非零行的個數；並且 $J$ 的主元所在的列構成 $J$ 的列向量組的一個極大線性無關組。</p>
+        <p><strong>證明：</strong>與上述 $4\times 5$ 階梯形矩陣的論證方法一樣。$\blacksquare$</p>
+      </div>
+      <p>一般矩陣，其行秩與列秩是否相等？由於任何一個矩陣都可以經過一系列<strong>初等行變換</strong> <span class="en">(elementary row operations)</span>化成階梯形矩陣，因此解決此問題的思路自然是去研究矩陣的初等行變換會不會改變矩陣的行秩？會不會改變矩陣的列秩？</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">命題 2</span> <span class="en">Proposition 2</span></div>
+        <p>矩陣的初等行變換不改變矩陣的行秩。</p>
+        <p><strong>證明：</strong>設矩陣 $A$ 的行向量組是 $\gamma_1,\gamma_2,\cdots,\gamma_s$。設 $A$ 經過 Ⅰ 型初等行變換（把一行的倍數加到另一行）$\text{①}+\text{②}\cdot k$ 變成矩陣 $B$，則 $B$ 的行向量組是 $\gamma_1,\gamma_2,\cdots,\gamma_i,\cdots,k\gamma_i+\gamma_j,\cdots,\gamma_s$。顯然，两組向量可以互相線性表出，因此它們等價，而等價的向量組有相同的秩，因此 $A$ 的行秩等於 $B$ 的行秩。容易證明 Ⅱ 型和 Ⅲ 型初等行變換也如此。$\blacksquare$</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">命題 3</span> <span class="en">Proposition 3</span></div>
+        <p>矩陣的初等行變換不改變矩陣的列向量組的線性相關性，從而不改變矩陣的列秩。即：</p>
+        <p>（1）設矩陣 $C$ 經過初等行變換變成矩陣 $D$，則 $C$ 的列向量組線性相關當且僅當 $D$ 的列向量組線性相關；</p>
+        <p>（2）設矩陣 $A$ 經過初等行變換變成矩陣 $B$，並且設 $B$ 的第 $j_1,j_2,\cdots,j_r$ 列構成 $B$ 的列向量組的一個極大線性無關組，則 $A$ 的第 $j_1,j_2,\cdots,j_r$ 列構成 $A$ 的列向量組的一個極大線性無關組；從而 $A$ 的列秩等於 $B$ 的列秩。</p>
+        <p><strong>證明：</strong>（1）設 $C$ 的列向量組是 $\eta_1,\eta_2,\cdots,\eta_n$；$D$ 的列向量組是 $\delta_1,\delta_2,\cdots,\delta_n$，則齊次線性方程組 $x_1\eta_1+\cdots+x_n\eta_n=0$ 的係數矩陣為 $C$；$x_1\delta_1+\cdots+x_n\delta_n=0$ 的係數矩陣為 $D$。由於 $C$ 經過初等行變換變成 $D$，因此上述兩個方程組同解，從而</p>
+        $$\eta_1,\cdots,\eta_n\ \text{線性相關}\iff x_1\eta_1+\cdots+x_n\eta_n=0\ \text{有非零解}\iff x_1\delta_1+\cdots+x_n\delta_n=0\ \text{有非零解}\iff \delta_1,\cdots,\delta_n\ \text{線性相關}.$$
+        <p>（2）當 $A$ 經過一系列初等行變換變成 $B$ 時，$A$ 的第 $j_1,j_2,\cdots,j_r$ 列組成的矩陣 $A_1$ 變成了 $B$ 的第 $j_1,j_2,\cdots,j_r$ 列組成的矩陣 $B_1$。由（1）的結論即得。$\blacksquare$</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 4</span> <span class="en">Theorem 4</span></div>
+        <p>任一矩陣的行秩等於它的列秩。</p>
+        <p><strong>證明：</strong>任取矩陣 $A$，把它經過初等行變換化成階梯形矩陣 $J$。據命題 2、命題 1 和命題 3 得出：$A$ 的行秩 $=J$ 的行秩 $=J$ 的列秩 $=A$ 的列秩。$\blacksquare$</p>
+      </div>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 1</span> <span class="en">Definition 1</span></div>
+        <p>矩陣 $A$ 的行秩與列秩統稱為 $A$ 的<strong>秩</strong> <span class="en">(rank)</span>，記作 $\mathrm{rank}(A)$。</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-tuilun">推論 5</span> <span class="en">Corollary 5</span></div>
+        <p>設矩陣 $A$ 經過初等行變換化成階梯形矩陣 $J$，則 $A$ 的秩等於 $J$ 的非零行的個數。設 $J$ 的主元所在的列是第 $j_1,j_2,\cdots,j_r$ 列，則 $A$ 的第 $j_1,j_2,\cdots,j_r$ 列構成 $A$ 的列向量組的一個極大線性無關組。$\blacksquare$</p>
+        <p><strong>注：</strong>推論 5 給出了同時求出矩陣 $A$ 的秩和它的列向量組的一個極大線性無關組的方法。這個方法也可以用來求向量組的秩和它的一個極大線性無關組，只要把每個向量寫成列向量，並且組成一個矩陣。</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> 例 1：求秩與極大線性無關組 <span class="en">Example 1</span></h2>
+      <div class="box example">
+        <div class="box-title">例 1</div>
+        <p>設向量組</p>
+        $$\alpha_1=\begin{bmatrix}1\\-2\\4\end{bmatrix},\quad \alpha_2=\begin{bmatrix}-1\\3\\-5\end{bmatrix},\quad \alpha_3=\begin{bmatrix}3\\-11\\17\end{bmatrix},\quad \alpha_4=\begin{bmatrix}2\\5\\3\end{bmatrix},$$
+        <p>求 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 的秩和它的一個極大線性無關組。</p>
+        <p><strong>解：</strong></p>
+        <p class="flow">
+        $$\begin{bmatrix} 1&-1&3&2\\ -2&3&-11&5\\ 4&-5&17&3\end{bmatrix}\rightarrow\begin{bmatrix} 1&-1&3&2\\ 0&1&-5&9\\ 0&0&0&4\end{bmatrix}.$$
+        </p>
+        <p>由此看出，$\mathrm{rank}\{\alpha_1,\alpha_2,\alpha_3,\alpha_4\}=3$，並且 $\alpha_1,\alpha_2,\alpha_4$ 是向量組 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 的一個極大線性無關組。</p>
+      </div>
+
+      <h2 class="sec">轉置、初等列變換與秩的行列式刻畫 <span class="en">Transpose, column operations, and the minor characterization</span></h2>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-tuilun">推論 6</span> <span class="en">Corollary 6</span></div>
+        <p>$\mathrm{rank}(A')=\mathrm{rank}(A)$（其中 $A'$ 是 $A$ 的<strong>轉置</strong> <span class="en">(transpose)</span>）。</p>
+        <p><strong>證明：</strong>由於 $A'$ 的行（列）向量組是 $A$ 的列（行）向量組，因此 $\mathrm{rank}(A')=A'$ 的行秩 $=A$ 的列秩 $=\mathrm{rank}(A)$。$\blacksquare$</p>
+      </div>
+      <p>與矩陣的初等行變換類似，矩陣有 3 種類型的<strong>初等列變換</strong> <span class="en">(elementary column operations)</span>：把一列的倍數加到另一列上；兩列互換位置；用一個非零數乘某一列。</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-tuilun">推論 7</span> <span class="en">Corollary 7</span></div>
+        <p>矩陣的初等列變換不改變矩陣的秩。</p>
+        <p><strong>證明：</strong>設矩陣 $A$ 經過初等列變換變成矩陣 $B$。由於一個矩陣的第 $j$ 列是它的轉置矩陣的第 $j$ 行，因此 $A'$ 經過相應的初等行變換變成 $B'$。於是據命題 2 和推論 6 得 $\mathrm{rank}(A)=\mathrm{rank}(A')=\mathrm{rank}(B')=\mathrm{rank}(B)$。$\blacksquare$</p>
+        <p><strong>注：</strong>既然矩陣的初等行變換與初等列變換都不改變矩陣的秩，因此如果只需要求矩陣 $A$ 的秩，而不需要求 $A$ 的列向量組的極大線性無關組時，可以對 $A$ 既作初等行變換，又作初等列變換，化成階梯形矩陣。</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 8</span> <span class="en">Theorem 8</span></div>
+        <p>任一非零矩陣的秩等於它的<strong>不為零的子式的最高階數</strong> <span class="en">(the highest order of a non-vanishing minor)</span>。</p>
+        <p><strong>證明：</strong>設 $s\times n$ 矩陣 $A$ 的秩為 $r$。則 $A$ 的行向量組中有 $r$ 個向量線性無關。設 $A$ 的第 $i_1,i_2,\cdots,i_r$ 行線性無關，它們組成一個矩陣 $A_1$（$A_1$ 是 $A$ 的子矩陣）。由於 $A_1$ 的行向量組線性無關，因此 $A_1$ 的行秩為 $r$，從而 $A_1$ 的列秩也為 $r$。於是 $A_1$ 有 $r$ 個線性無關的列。設 $A_1$ 的第 $j_1,j_2,\cdots,j_r$ 列線性無關，它們組成 $A_1$ 的一個子矩陣 $A_2$。由於 $r$ 階方陣 $A_2$ 的列向量組線性無關，因此 $|A_2|\neq 0$，即 $A$ 有一個 $r$ 階子式不等於零。再設 $m>r$ 並且 $m\leqslant\min\{s,n\}$，任取 $A$ 的一個 $m$ 階子式，其列可由 $A$ 的列向量組的極大線性無關組線性表出，由於 $m>r$，這些列線性相關，而子式的列向量組是它的縮短組，因此也線性相關，從而該 $m$ 階子式等於零。綜上得證。$\blacksquare$</p>
+      </div>
+      <p>定理 4 和定理 8 告訴我們：任一非零矩陣的行秩等於它的列秩，並且等於它的不等於零的子式的最高階數。注意到 $s\times n$ 矩陣 $A$ 的行向量組是 $K^n$ 中的向量組，而 $A$ 的列向量組是 $K^s$ 中的向量組，它們的秩竟然一樣！而且還等於 $A$ 的不等於零的子式的最高階數，真是奇妙！</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-tuilun">推論 9</span> <span class="en">Corollary 9</span></div>
+        <p>一個 $n$ 階矩陣 $A$ 的秩等於 $n$ 當且僅當 $|A|\neq 0$。</p>
+        <p><strong>證明：</strong>$n$ 階方陣 $A$ 的秩等於 $n$ $\iff$ $A$ 的不等於零的子式的最高階數為 $n$ $\iff$ $|A|\neq 0$。$\blacksquare$</p>
+        <p><strong>注：</strong>一個方陣的秩如果等於它的階數，則稱這方陣為<strong>滿秩矩陣</strong> <span class="en">(full rank matrix)</span>。從推論 9 立即得出：方陣 $A$ 為滿秩矩陣當且僅當 $|A|\neq 0$。</p>
+      </div>
+      <p>定理 8 還給出了求矩陣的秩的另一種方法，即去求不等於零的子式的最高階數。利用最高階的不等於零的子式，還可以把矩陣的列（行）向量組的一個極大線性無關組求出。即：</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-tuilun">推論 10</span> <span class="en">Corollary 10</span></div>
+        <p>設 $s\times n$ 矩陣 $A$ 的秩為 $r$，則 $A$ 的不等於零的 $r$ 階子式所在的列（行）構成 $A$ 的列（行）向量組的一個極大線性無關組。</p>
+        <p><strong>證明：</strong>設 $A$ 的秩為 $r$，且 $A\begin{pmatrix} i_1,i_2,\cdots,i_r\\ j_1,j_2,\cdots,j_r\end{pmatrix}\neq 0$。於是這個 $r$ 階子式的列向量組線性無關，從而它的延伸組，即 $A$ 的第 $j_1,j_2,\cdots,j_r$ 列線性無關。由於 $A$ 的列秩為 $r$，因此這 $r$ 個列構成 $A$ 的列向量組的一個極大線性無關組。類似地可證明關於行向量組的結論。$\blacksquare$</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> 例 2：范德蒙矩陣 <span class="en">Example 2: a Vandermonde matrix</span></h2>
+      <div class="box example">
+        <div class="box-title">例 2</div>
+        <p>設 $s\times n$ 矩陣 $A$ 為</p>
+        $$A=\begin{bmatrix} 1 & a & a^2 & \cdots & a^{n-1}\\ 1 & a^2 & a^4 & \cdots & a^{2(n-1)}\\ \vdots & \vdots & \vdots & & \vdots\\ 1 & a^s & a^{2s} & \cdots & a^{s(n-1)}\end{bmatrix},$$
+        <p>其中 $s\leqslant n$，且當 $0<r<n$ 時，$a^r\neq 1$。求 $A$ 的秩和它的列向量組的一個極大線性無關組。</p>
+        <p><strong>解：</strong>$A$ 的前 $s$ 列組成的 $s$ 階子式為<strong>范德蒙行列式</strong> <span class="en">(Vandermonde determinant)</span>：</p>
+        $$D=\begin{vmatrix} 1 & a & a^2 & \cdots & a^{s-1}\\ 1 & a^2 & a^4 & \cdots & a^{2(s-1)}\\ \vdots & \vdots & \vdots & & \vdots\\ 1 & a^s & a^{2s} & \cdots & a^{s(s-1)}\end{vmatrix}.$$
+        <p>由於當 $0<r<n$ 時，$a^r\neq 1$，因此 $a,a^2,\cdots,a^s$ 兩兩不同，從而 $D\neq 0$。於是 $\mathrm{rank}(A)\geqslant s$。又由於 $A$ 的行數為 $s$，因此 $\mathrm{rank}(A)\leqslant s$。從而</p>
+        $$\mathrm{rank}(A)=s.$$
+        <p>據推論 10，$s$ 階子式 $D$ 所在的列，即 $A$ 的前 $s$ 列構成 $A$ 的列向量組的一個極大線性無關組。</p>
+        <p><strong>注：</strong>像例 2 這樣，先求出矩陣 $A$ 的一個 $s$ 階子式不等於 0，從而 $\mathrm{rank}(A)\geqslant s$；然後利用 $A$ 的秩不超過它的行（列）數，得出 $\mathrm{rank}(A)\leqslant s$，這樣一夾逼就求出了 $\mathrm{rank}(A)=s$。這種求矩陣的秩的方法是常用的。</p>
+      </div>
+
+      <h2 class="sec" id="ex34">習題 3.4</h2>
+      <div class="exercise">
+        <ol>
+          <li>計算下列矩陣的秩，並且求出它的列向量組的一個極大線性無關組：<span class="en-inline">Compute the rank of each matrix and find a maximal linearly independent subset of its column vector system:</span>
+            <p class="flow">
+            (1)&nbsp; $\begin{bmatrix} 3&-2&0&1\\ -1&-3&2&0\\ 2&0&-4&5\\ 4&1&-2&1\end{bmatrix}$;&nbsp;&nbsp;
+            (2)&nbsp; $\begin{bmatrix} 3&6&1&5\\ 1&4&-1&3\\ -1&-10&5&-7\\ 4&-2&8&0\end{bmatrix}$.</p>
+          </li>
+          <li>求下列向量組的秩以及它的一個極大線性無關組：<span class="en-inline">Find the rank of each vector system and a maximal linearly independent subset:</span>
+            <p class="flow">
+            (1)&nbsp; $\alpha_1=\begin{bmatrix}-1\\5\\3\\-2\end{bmatrix},\ \alpha_2=\begin{bmatrix}4\\1\\-2\\9\end{bmatrix},\ \alpha_3=\begin{bmatrix}2\\0\\-1\\4\end{bmatrix},\ \alpha_4=\begin{bmatrix}0\\3\\4\\-5\end{bmatrix}$;</p>
+            <p class="flow">
+            (2)&nbsp; $\alpha_1=\begin{bmatrix}1\\1\\4\end{bmatrix},\ \alpha_2=\begin{bmatrix}-1\\-1\\-4\end{bmatrix},\ \alpha_3=\begin{bmatrix}-3\\2\\3\end{bmatrix},\ \alpha_4=\begin{bmatrix}1\\-1\\-2\end{bmatrix}$;</p>
+            <p class="flow">
+            (3)&nbsp; $\alpha_1=\begin{bmatrix}1\\-1\\2\\3\end{bmatrix},\ \alpha_2=\begin{bmatrix}3\\-7\\8\\9\end{bmatrix},\ \alpha_3=\begin{bmatrix}-1\\-3\\0\\-3\end{bmatrix},\ \alpha_4=\begin{bmatrix}1\\-9\\6\\3\end{bmatrix}$.</p>
+          </li>
+          <li>對於 $\lambda$ 的不同取值，下述矩陣的秩分別是多少？<span class="en-inline">For different values of $\lambda$, what is the rank of the following matrix?</span>
+            $$\begin{bmatrix} 1&\lambda&-1&2\\ 2&-1&\lambda&5\\ 1&10&-6&1\end{bmatrix}$$
+          </li>
+          <li>證明：矩陣的任何一個子矩陣的秩不會超過這個矩陣的秩。<span class="en-inline">Prove: the rank of any submatrix of a matrix does not exceed the rank of the matrix.</span></li>
+          <li>求複數域上列向量組的秩：設 <span class="en-inline">over the complex field, find the rank of the column vector system of</span> $A=\begin{bmatrix} 1 & i^m & i^{2m} & i^{3m} & i^{4m}\\ 1 & i^{m+1} & i^{2(m+1)} & i^{3(m+1)} & i^{4(m+1)}\\ 1 & i^{m+2} & i^{2(m+2)} & i^{3(m+2)} & i^{4(m+2)}\\ 1 & i^{m+3} & i^{2(m+3)} & i^{3(m+3)} & i^{4(m+3)}\end{bmatrix}$<span class="en-inline">，其中</span> $i=\sqrt{-1}$，$m$ 是正整數。<span class="en-inline">where $i=\sqrt{-1}$ and $m$ is a positive integer.</span></li>
+          <li>求複數域上列向量組的秩：設 <span class="en-inline">over the complex field, find the rank of the column vector system of</span> $A=\begin{bmatrix} 1 & \omega^m & \omega^{2m} & \omega^{3m} & \omega^{4m}\\ 1 & \omega^{m+1} & \omega^{2(m+1)} & \omega^{3(m+1)} & \omega^{4(m+1)}\\ 1 & \omega^{m+2} & \omega^{2(m+2)} & \omega^{3(m+2)} & \omega^{4(m+2)}\end{bmatrix}$，其中 <span class="en-inline">where</span> $\omega=\dfrac{-1+\sqrt{3}i}{2}$，$m$ 是正整數。<span class="en-inline">and $m$ is a positive integer.</span></li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch3-s3.html"><span class="dir">上一頁 previous</span>§3 向量組的秩</a>
+        <a href="ch3-s5.html"><span class="dir">下一頁 next</span>§5 線性方程組有解的充分必要條件</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

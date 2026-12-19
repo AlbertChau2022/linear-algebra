@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§1 歐幾里得空間的結構 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch9.html">第九章</a>
+    <a href="ch9-s1.html">§1</a>
+    <a href="ch9-s2.html">§2</a>
+    <a href="ch9-s3.html">§3</a>
+    <a href="ch9-s4.html">§4</a>
+    <a href="ch9-s5.html">§5</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§1 歐幾里得空間的結構</h2>
+    <div class="crumb">Structure of Euclidean spaces</div>
+    <ul>
+      <li><a href="ch9.html">章導讀 Chapter opening</a></li>
+      <li class="current"><a href="ch9-s1.html">§1 歐幾里得空間的結構</a></li>
+      <li><a href="#ex91">習題 9.1 Exercises</a></li>
+      <li><a href="ch9-s2.html">§2 正交補・正交投影</a></li>
+      <li><a href="ch9-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§1 歐幾里得空間的結構</h1>
+      <p class="page-subtitle">Structure of Euclidean spaces <span class="en">（書頁 267–274）</span></p>
+
+      <h2 class="sec"><span class="tag tag-dingyi">定義</span> 內積與歐幾里得空間 <span class="en">Inner products and Euclidean spaces</span></h2>
+      <div class="box definition">
+        <h3>定義 1 <span class="en">Definition 1</span></h3>
+        <p>設 $V$ 是實數域 $\boldsymbol{R}$ 上任一線性空間。$V$ 上的一個二元函數記作 $(\alpha,\beta)$，如果它滿足下述 4 條性質：$\forall\,\alpha,\beta,\gamma\in V$，$k\in\boldsymbol{R}$，有</p>
+        <p>$1^\circ$ $(\alpha,\beta)=(\beta,\alpha)$（<strong>對稱性</strong> <span class="en">(symmetry)</span>）；<br>
+        $2^\circ$ $(\alpha+\gamma,\beta)=(\alpha,\beta)+(\gamma,\beta)$（<strong>線性性之一</strong>）；<br>
+        $3^\circ$ $(k\alpha,\beta)=k(\alpha,\beta)$（<strong>線性性之二</strong>）；<br>
+        $4^\circ$ $(\alpha,\alpha)\geqslant 0$，等號成立當且僅當 $\alpha=0$（<strong>正定性</strong> <span class="en">(positive definiteness)</span>），</p>
+        <p>則稱這個二元函數 $(\alpha,\beta)$ 是 $V$ 上的一個<strong>內積</strong> <span class="en">(inner product)</span>。從內積的定義容易得出</p>
+        <div class="eqno">$$(k_1\alpha_1+k_2\alpha_2,\beta)=k_1(\alpha_1,\beta)+k_2(\alpha_2,\beta),\qquad (\alpha,k_1\beta_1+k_2\beta_2)=k_1(\alpha,\beta_1)+k_2(\alpha,\beta_2).$$<span class="no"></span></div>
+      </div>
+      <div class="box example">
+        <h3>例 1–3 <span class="en">Examples 1–3</span></h3>
+        <p><strong>例 1：</strong>$\boldsymbol{R}^3$ 中，設 $\alpha=(a_1,a_2,a_3)$，$\beta=(b_1,b_2,b_3)$，規定</p>
+        <div class="eqno">$$(\alpha,\beta)\overset{\mathrm{def}}{=}a_1b_1+2a_2b_2+3a_3b_3,\tag{1}$$<span class="no">(1)</span></div>
+        <p>容易驗證，$(\alpha,\beta)$ 是 $\boldsymbol{R}^3$ 上的一個內積，它與 $\boldsymbol{R}^3$ 上的標準內積不同。</p>
+        <p><strong>例 2：</strong>在實數域 $\boldsymbol{R}$ 上的線性空間 $M_n(\boldsymbol{R})$ 中，規定一個二元函數為</p>
+        <div class="eqno">$$(A,B)\overset{\mathrm{def}}{=}\mathrm{tr}(AB'),\tag{2}$$<span class="no">(2)</span></div>
+        <p>容易驗證，$(A,B)$ 是 $M_n(\boldsymbol{R})$ 上的一個內積。</p>
+        <p><strong>例 3：</strong>在 $C[a,b]$ 中，規定一個二元函數為</p>
+        <div class="eqno">$$(f,g)\overset{\mathrm{def}}{=}\int_a^b f(x)g(x)\mathrm{d}x,\tag{3}$$<span class="no">(3)</span></div>
+        <p>容易驗證，$(f,g)$ 是 $C[a,b]$ 上的一個內積。</p>
+      </div>
+      <div class="box definition">
+        <h3>定義 2 <span class="en">Definition 2</span></h3>
+        <p>實數域 $\boldsymbol{R}$ 上的線性空間 $V$ 如果給定了一個內積，則稱 $V$ 是一個<strong>實內積空間</strong> <span class="en">(real inner product space)</span>。有限維的實內積空間 $V$ 稱為<strong>歐幾里得空間</strong> <span class="en">(Euclidean space)</span>，此時把線性空間 $V$ 的維數叫做<strong>歐幾里得空間的維數</strong> <span class="en">(dimension of Euclidean space)</span>。</p>
+        <p>在實內積空間 $V$ 中，由於有了內積的概念，因此就會有長度、角度、正交、距離等度量概念。</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-dingyi">定義</span> 長度・夾角・正交・距離 <span class="en">Length, angle, orthogonality, distance</span></h2>
+      <div class="box definition">
+        <h3>定義 3 <span class="en">Definition 3</span></h3>
+        <p>非負實數 $\sqrt{(\alpha,\alpha)}$ 稱為向量 $\alpha$ 的<strong>長度</strong> <span class="en">(length)</span>或<strong>模</strong> <span class="en">(norm)</span>，記作 $|\alpha|$（或者 $\|\alpha\|$）。根據內積的正定性，零向量的長度為 $0$，非零向量的長度是正數。我們有</p>
+        <div class="eqno">$$|k\alpha|=|k||\alpha|,\qquad\forall\,\alpha\in V,\ k\in\boldsymbol{R}.$$<span class="no"></span></div>
+        <p><strong>證明：</strong>$|k\alpha|=\sqrt{(k\alpha,k\alpha)}=\sqrt{k^2(\alpha,\alpha)}=|k||\alpha|$。$\blacksquare$</p>
+        <p>長度為 $1$ 的向量稱為<strong>單位向量</strong> <span class="en">(unit vector)</span>。如果 $\alpha\neq 0$，則 $\dfrac{1}{|\alpha|}\alpha$ 是一個單位向量。把 $\alpha$ 變成 $\dfrac{1}{|\alpha|}\alpha$ 稱為把 $\alpha$ <strong>單位化</strong> <span class="en">(normalization)</span>。</p>
+      </div>
+      <div class="box theorem">
+        <h3>定理 1（Cauchy–Buniakowski 不等式） <span class="en">Theorem 1 (Cauchy–Buniakowski / Cauchy–Schwarz inequality)</span></h3>
+        <p><strong>在實內積空間 $V$ 中，對於任意向量 $\alpha,\beta$，有</strong></p>
+        <div class="eqno">$$|(\alpha,\beta)|\leqslant|\alpha||\beta|,\tag{4}$$<span class="no">(4)</span></div>
+        <p><strong>等號成立當且僅當 $\alpha,\beta$ 線性相關。</strong></p>
+      </div>
+      <p><strong>證明：</strong>如果 $\alpha,\beta$ 線性相關，則 $\alpha=0$ 或者 $\beta=k\alpha$。如果 $\alpha=0$，則 $|(\alpha,\beta)|=|0(0,\beta)|=0=|0||\beta|$；如果 $\beta=k\alpha$，則</p>
+      <div class="eqno">$$|(\alpha,\beta)|=|(\alpha,k\alpha)|=|k(\alpha,\alpha)|=|k||\alpha|^2=|\alpha||k\alpha|=|\alpha||\beta|.$$<span class="no"></span></div>
+      <p>如果 $\alpha,\beta$ 線性無關，則對一切實數 $t$，有 $\beta\neq t\alpha$，從而 $t\alpha-\beta\neq 0$。根據內積的正定性得，$\forall\,t\in\boldsymbol{R}$，有</p>
+      <div class="eqno">$$0&lt;(t\alpha-\beta,t\alpha-\beta)=t^2|\alpha|^2-2t(\alpha,\beta)+|\beta|^2,\tag{5}$$<span class="no">(5)</span></div>
+      <p>於是 (5) 式右端的 $t$ 的二次多项式的判別式小於 $0$，即 $4(\alpha,\beta)^2-4|\alpha|^2|\beta|^2&lt;0$，由此得出 $|(\alpha,\beta)|&lt;|\alpha||\beta|$。$\blacksquare$</p>
+      <div class="box definition">
+        <h3>定義 4 <span class="en">Definition 4</span></h3>
+        <p>實內積空間中，兩個非零向量 $\alpha,\beta$ 的<strong>夾角</strong> <span class="en">(angle)</span> $\langle\alpha,\beta\rangle$ 規定為</p>
+        <div class="eqno">$$\langle\alpha,\beta\rangle\overset{\mathrm{def}}{=}\arccos\frac{(\alpha,\beta)}{|\alpha||\beta|},\tag{6}$$<span class="no">(6)</span></div>
+        <p>於是 $0\leqslant\langle\alpha,\beta\rangle\leqslant\pi$。從 (6) 式得出</p>
+        <div class="eqno">$$\langle\alpha,\beta\rangle=\frac{\pi}{2}\iff(\alpha,\beta)=0.$$<span class="no"></span></div>
+      </div>
+      <div class="box definition">
+        <h3>定義 5 <span class="en">Definition 5</span></h3>
+        <p>如果 $(\alpha,\beta)=0$，則稱 $\alpha$ 與 $\beta$ <strong>正交</strong> <span class="en">(orthogonal)</span>，記作 $\alpha\perp\beta$。</p>
+      </div>
+      <div class="box theorem">
+        <h3>推論 2・3 <span class="en">Corollaries 2–3</span></h3>
+        <p><strong>推論 2（三角形不等式）：</strong>在實內積空間 $V$ 中，<strong>三角形不等式</strong> <span class="en">(triangle inequality)</span>成立，即對於任意 $\alpha,\beta\in V$，有</p>
+        <div class="eqno">$$|\alpha+\beta|\leqslant|\alpha|+|\beta|.\tag{7}$$<span class="no">(7)</span></div>
+        <p><strong>證明：</strong>$|\alpha+\beta|^2=(\alpha+\beta,\alpha+\beta)=|\alpha|^2+2(\alpha,\beta)+|\beta|^2\leqslant|\alpha|^2+2|\alpha||\beta|+|\beta|^2=(|\alpha|+|\beta|)^2$。由此得出 $|\alpha+\beta|\leqslant|\alpha|+|\beta|$。$\blacksquare$</p>
+        <p><strong>推論 3（勾股定理）：</strong>在實內積空間 $V$ 中，<strong>勾股定理</strong> <span class="en">(Pythagorean theorem)</span>成立，即如果 $\alpha$ 與 $\beta$ 正交，則</p>
+        <div class="eqno">$$|\alpha+\beta|^2=|\alpha|^2+|\beta|^2.\tag{8}$$<span class="no">(8)</span></div>
+        <p><strong>證明：</strong>$|\alpha+\beta|^2=(\alpha+\beta,\alpha+\beta)=|\alpha|^2+|\beta|^2$。$\blacksquare$</p>
+      </div>
+      <div class="box definition">
+        <h3>定義 6 <span class="en">Definition 6</span></h3>
+        <p>在實內積空間 $V$ 中，對於任意 $\alpha,\beta\in V$，規定</p>
+        <div class="eqno">$$d(\alpha,\beta)\overset{\mathrm{def}}{=}|\alpha-\beta|,\tag{9}$$<span class="no">(9)</span></div>
+        <p>稱 $d(\alpha,\beta)$ 是 $\alpha$ 與 $\beta$ 的<strong>距離</strong> <span class="en">(distance)</span>。容易驗證，對任意 $\alpha,\beta,\gamma\in V$，有</p>
+        <div class="eqno">$$1^\circ\ d(\alpha,\beta)=d(\beta,\alpha)\ \text{（對稱性）};\qquad 2^\circ\ d(\alpha,\beta)\geqslant 0\ \text{（正定性，等號 iff }\alpha=\beta\text{）};\qquad 3^\circ\ d(\alpha,\gamma)\leqslant d(\alpha,\beta)+d(\beta,\gamma)\ \text{（三角形不等式）}.$$<span class="no"></span></div>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">論證</span> 正交向量組・施密特正交化・標準正交基 <span class="en">Orthogonal systems, Schmidt orthonormalization, orthonormal bases</span></h2>
+      <p>在歐幾里得空間 $V$ 中，由兩兩正交的非零向量組成的向量組稱為<strong>正交向量組</strong> <span class="en">(orthogonal vector system)</span>。由兩兩正交的單位向量組成的向量組稱為<strong>正交單位向量組</strong> <span class="en">(orthonormal vector system)</span>。</p>
+      <div class="box theorem">
+        <h3>命題 4 <span class="en">Proposition 4</span></h3>
+        <p><strong>在歐幾里得空間 $V$ 中，正交向量組一定線性無關。</strong></p>
+      </div>
+      <p><strong>證明：</strong>與第四章 §6 的命題 2 的證明一樣。$\blacksquare$</p>
+      <p>在 $n$ 維歐幾里得空間 $V$ 中，$n$ 個向量組成的正交向量組一定是 $V$ 的一個基，稱它為<strong>正交基</strong> <span class="en">(orthogonal basis)</span>；$n$ 個單位向量組成的正交向量組稱為 $V$ 的一個<strong>標準正交基</strong> <span class="en">(standard orthonormal basis)</span>。與第四章 §6 的定理 4 的證明方法完全一樣，可以證明下述結論：</p>
+      <div class="box theorem">
+        <h3>定理 5 <span class="en">Theorem 5</span></h3>
+        <p><strong>設 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 是歐幾里得空間 $V$ 的一個線性無關的向量組，令</strong></p>
+        <div class="eqno">$$\begin{aligned}\beta_1&=\alpha_1,\\ \beta_2&=\alpha_2-\frac{(\alpha_2,\beta_1)}{(\beta_1,\beta_1)}\beta_1,\\ &\cdots\cdots\cdots\cdots\\ \beta_s&=\alpha_s-\sum_{j=1}^{s-1}\frac{(\alpha_s,\beta_j)}{(\beta_j,\beta_j)}\beta_j,\end{aligned}\tag{10}$$<span class="no">(10)</span></div>
+        <p><strong>則 $\beta_1,\beta_2,\cdots,\beta_s$ 是正交向量組，並且 $\beta_1,\beta_2,\cdots,\beta_s$ 與 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 等價。</strong></p>
+      </div>
+      <p>定理 5 中把線性無關的向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 變成與它等價的正交向量組 $\beta_1,\beta_2,\cdots,\beta_s$ 的過程稱為<strong>施密特正交化</strong> <span class="en">(Schmidt orthonormalization)</span>。只要再將每個 $\beta_j$ 單位化，就可得到一個與 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 等價的正交單位向量組 $\eta_1,\eta_2,\cdots,\eta_s$。因此把 $n$ 維歐幾里得空間 $V$ 的一個基 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 經過施密特正交化過程以及單位化，就可得到 $V$ 的一個標準正交基 $\eta_1,\eta_2,\cdots,\eta_n$。</p>
+      <p>由定義知道，$n$ 維歐幾里得空間 $V$ 中，向量組 $\eta_1,\eta_2,\cdots,\eta_n$ 是 $V$ 的一個標準正交基當且僅當</p>
+      <div class="eqno">$$(\eta_i,\eta_j)=\delta_{ij},\qquad i,j=1,2,\cdots,n.\tag{11}$$<span class="no">(11)</span></div>
+      <p>利用標準正交基容易計算向量的內積。設 $\alpha,\beta$ 在 $V$ 的標準正交基 $\eta_1,\eta_2,\cdots,\eta_n$ 下的坐標分別是 $X=(x_1,x_2,\cdots,x_n)'$，$Y=(y_1,y_2,\cdots,y_n)'$，則</p>
+      <div class="eqno">$$\begin{aligned}(\alpha,\beta)&=\Big(\sum_{i=1}^n x_i\eta_i,\ \sum_{j=1}^n y_j\eta_j\Big)=\sum_{i=1}^n\sum_{j=1}^n x_iy_j(\eta_i,\eta_j)\\ &=\sum_{i=1}^n x_iy_i=X'Y.\end{aligned}\tag{12}$$<span class="no">(12)</span></div>
+      <p>利用標準正交基，向量坐標的分量可以用內積表達。設 $\alpha$ 在標準正交基 $\eta_1,\eta_2,\cdots,\eta_n$ 下的坐標為 $(x_1,x_2,\cdots,x_n)'$，則 $\alpha=\sum\limits_{i=1}^n x_i\eta_i$。兩邊用 $\eta_j$ 作內積，得</p>
+      <div class="eqno">$$(\alpha,\eta_j)=\Big(\sum_{i=1}^n x_i\eta_i,\eta_j\Big)=\sum_{i=1}^n x_i(\eta_i,\eta_j)=x_j,$$<span class="no"></span></div>
+      <p>因此</p>
+      <div class="eqno">$$\alpha=\sum_{i=1}^n(\alpha,\eta_i)\eta_i.\tag{13}$$<span class="no">(13)</span></div>
+      <p>(13) 式稱為 $\alpha$ 的<strong>傅立葉展開</strong> <span class="en">(Fourier expansion)</span>，其中每個係數 $(\alpha,\eta_i)$ 都稱為 $\alpha$ 的<strong>傅立葉係數</strong> <span class="en">(Fourier coefficient)</span>。</p>
+      <div class="box theorem">
+        <h3>命題 6・7 <span class="en">Propositions 6–7</span></h3>
+        <p><strong>命題 6：</strong>歐幾里得空間 $V$ 中，標準正交基到標準正交基的過渡矩陣是<strong>正交矩陣</strong> <span class="en">(orthogonal matrix)</span>。</p>
+        <p><strong>證明：</strong>設 $\eta_1,\eta_2,\cdots,\eta_n$ 與 $\beta_1,\beta_2,\cdots,\beta_n$ 是 $V$ 的兩個標準正交基，$P$ 是基 $\eta_1,\eta_2,\cdots,\eta_n$ 到基 $\beta_1,\beta_2,\cdots,\beta_n$ 的過渡矩陣，即</p>
+        <div class="eqno">$$(\beta_1,\beta_2,\cdots,\beta_n)=(\eta_1,\eta_2,\cdots,\eta_n)P,\tag{14}$$<span class="no">(14)</span></div>
+        <p>於是 $P$ 的第 $j$ 列 $Y_j$ 是 $\beta_j$ 在標準正交基 $\eta_1,\eta_2,\cdots,\eta_n$ 下的坐標，$j=1,2,\cdots,n$，從而</p>
+        <div class="eqno">$$(\beta_i,\beta_j)=Y_i'Y_j,\qquad i,j=1,2,\cdots,n.\tag{15}$$<span class="no">(15)</span></div>
+        <p>由於 $\beta_1,\beta_2,\cdots,\beta_n$ 是標準正交基，因此 $(\beta_i,\beta_j)=\delta_{ij}$。從 (15) 式和 (16) 式得</p>
+        <div class="eqno">$$Y_i'Y_j=\delta_{ij},\qquad i,j=1,2,\cdots,n,\tag{17}$$<span class="no">(17)</span></div>
+        <p>據第四章 §6 的定理 1 得，$P$ 是正交矩陣。$\blacksquare$</p>
+        <p><strong>命題 7：</strong>$n$ 維歐幾里得空間 $V$ 中，設 $\eta_1,\eta_2,\cdots,\eta_n$ 是 $V$ 的一個標準正交基，向量組 $\beta_1,\beta_2,\cdots,\beta_n$ 滿足 $(\beta_1,\beta_2,\cdots,\beta_n)=(\eta_1,\eta_2,\cdots,\eta_n)P$，其中 $P$ 是正交矩陣，則 $\beta_1,\beta_2,\cdots,\beta_n$ 是 $V$ 的一個標準正交基。</p>
+        <p><strong>證明：</strong>$P$ 的第 $j$ 列 $Y_j$ 是 $\beta_j$ 在標準正交基下的坐標。由於 $P$ 是正交矩陣，因此 $Y_i'Y_j=\delta_{ij}$，於是 $(\beta_i,\beta_j)=Y_i'Y_j=\delta_{ij}$，因此 $\beta_1,\beta_2,\cdots,\beta_n$ 是 $V$ 的一個標準正交基。$\blacksquare$</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 同構映射・同構的歐幾里得空間 <span class="en">Isomorphic mappings and spaces</span></h2>
+      <div class="box definition">
+        <h3>定義 7 <span class="en">Definition 7</span></h3>
+        <p>設 $V$ 和 $V'$ 都是實內積空間，如果存在 $V$ 到 $V'$ 的一個雙射 $\sigma$，使得對於任意 $\alpha,\beta\in V$，$k\in\boldsymbol{R}$，有</p>
+        <div class="eqno">$$\sigma(\alpha+\beta)=\sigma(\alpha)+\sigma(\beta),\qquad\sigma(k\alpha)=k\sigma(\alpha),\qquad(\sigma(\alpha),\sigma(\beta))=(\alpha,\beta),$$<span class="no"></span></div>
+        <p>則稱 $\sigma$ 是實內積空間 $V$ 到 $V'$ 的一個<strong>同構映射</strong> <span class="en">(isomorphic mapping)</span>，此時稱 $V$ 與 $V'$ 是<strong>同構</strong> <span class="en">(isomorphic)</span>的，記作 $V\cong V'$。</p>
+      </div>
+      <p>從定義 7 看出，實內積空間 $V$ 到 $V'$ 的一個同構映射 $\sigma$ 首先是線性空間 $V$ 到 $V'$ 的一個同構映射，其次 $\sigma$ 還保持內積，因此 $\sigma$ 既具有線性空間的同構映射的性質，又還具有與內積有關的性質，譬如說 $\sigma$ 把 $V$ 的一個標準正交基映成 $V'$ 的一個標準正交基：設 $\eta_1,\eta_2,\cdots,\eta_n$ 是歐幾里得空間 $V$ 的一個標準正交基，則 $(\eta_i,\eta_j)=\delta_{ij}$，從而 $(\sigma(\eta_i),\sigma(\eta_j))=(\eta_i,\eta_j)=\delta_{ij}$。因此 $\sigma(\eta_1),\sigma(\eta_2),\cdots,\sigma(\eta_n)$ 不僅是 $V'$ 的一個基（據線性空間的同構映射的性質），而且是 $V'$ 的一個標準正交基。</p>
+      <div class="box theorem">
+        <h3>定理 8 <span class="en">Theorem 8</span></h3>
+        <p><strong>兩個歐幾里得空間同構的充分必要條件是它們的維數相同。</strong></p>
+      </div>
+      <p><strong>證明：</strong>必要性：由於 $V$ 與 $V'$ 作為線性空間也同構，因此它們的維數相同。充分性：在 $V$ 與 $V'$ 中各取一個標準正交基：$\eta_1,\eta_2,\cdots,\eta_n$ 與 $\delta_1,\delta_2,\cdots,\delta_n$，令</p>
+      <div class="eqno">$$\sigma:\quad V\to V',\qquad \alpha=\sum_{i=1}^n x_i\eta_i\ \mapsto\ \sum_{i=1}^n x_i\delta_i,$$<span class="no"></span></div>
+      <p>則 $\sigma$ 是線性空間 $V$ 到 $V'$ 的一個同構映射。設 $\beta=\sum\limits_{i=1}^n y_i\eta_i$，則 $\sigma(\beta)=\sum\limits_{i=1}^n y_i\delta_i$。於是</p>
+      <div class="eqno">$$(\sigma(\alpha),\sigma(\beta))=\sum_{i=1}^n x_iy_i=(\alpha,\beta).$$<span class="no"></span></div>
+      <p>因此 $\sigma$ 是實內積空間 $V$ 到 $V'$ 的一個同構映射，從而 $V\cong V'$。$\blacksquare$</p>
+      <p>從定理 8 得出，任一 $n$ 維歐幾里得空間 $V$ 都與標準了標準內積的歐幾里得空間 $\boldsymbol{R}^n$ 同構，並且一個同構映射是</p>
+      <div class="eqno">$$\sigma:\quad V\to\boldsymbol{R}^n,\qquad \alpha=\sum_{i=1}^n x_i\eta_i\ \mapsto\ (x_1,x_2,\cdots,x_n),$$<span class="no"></span></div>
+      <p>其中 $\eta_1,\eta_2,\cdots,\eta_n$ 是 $V$ 的一個標準正交基。可以證明，同構作為實內積空間之間的關係具有反身性、對稱性、傳遞性。</p>
+
+      <h2 class="sec" id="ex91">習題 9.1</h2>
+      <div class="exercise">
+        <ol>
+          <li>在 $\boldsymbol{R}^2$ 中，對於任意 $\alpha=(x_1,x_2)$，$\beta=(y_1,y_2)$，規定<br>
+            $$(\alpha,\beta)\overset{\mathrm{def}}{=}x_1y_1-x_1y_2-x_2y_1+4x_2y_2,$$<span class="en-inline">For $\alpha=(x_1,x_2)$, $\beta=(y_1,y_2)$ in $\boldsymbol{R}^2$ define $(\alpha,\beta)=x_1y_1-x_1y_2-x_2y_1+4x_2y_2$.</span><br>
+            判斷 $(\alpha,\beta)$ 是不是 $\boldsymbol{R}^2$ 上的一個內積。<br><span class="en-inline">Determine whether $(\alpha,\beta)$ is an inner product on $\boldsymbol{R}^2$.</span></li>
+          <li>在實線性空間 $M_n(\boldsymbol{R})$ 中，規定一個二元函數為<br>
+            $$f(A,B)\overset{\mathrm{def}}{=}\mathrm{tr}(AB),$$<span class="en-inline">On the real linear space $M_n(\boldsymbol{R})$ define $f(A,B)=\mathrm{tr}(AB)$.</span><br>
+            判斷 $f(A,B)$ 是不是 $M_n(\boldsymbol{R})$ 上的一個內積。<br><span class="en-inline">Determine whether $f(A,B)$ is an inner product on $M_n(\boldsymbol{R})$.</span></li>
+          <li>在 $\boldsymbol{R}^n$ 中，對於任意兩個列向量 $\alpha,\beta$，規定 $(\alpha,\beta)\overset{\mathrm{def}}{=}\alpha'A\beta$，其中 $A$ 是一個 $n$ 級正定矩陣。證明：$(\alpha,\beta)$ 是 $\boldsymbol{R}^n$ 上的一個內積。<br><span class="en-inline">On $\boldsymbol{R}^n$ define $(\alpha,\beta)=\alpha'A\beta$ with $A$ positive definite; prove it is an inner product.</span></li>
+          <li>在 $\boldsymbol{R}^4$ 中，給定了標準內積，求 $\alpha$ 與 $\beta$ 的夾角 $\langle\alpha,\beta\rangle$，其中 $\alpha=(1,-1,4,0)$，$\beta=(3,1,-2,2)$。<br><span class="en-inline">With the standard inner product on $\boldsymbol{R}^4$, find the angle between $\alpha=(1,-1,4,0)$ and $\beta=(3,1,-2,2)$.</span></li>
+          <li>在 $\boldsymbol{R}[x]_3$ 中，給定一個內積為<br>
+            $$(f(x),g(x))\overset{\mathrm{def}}{=}\int_{-1}^1 f(x)g(x)\mathrm{d}x,$$<span class="en-inline">On $\boldsymbol{R}[x]_3$ with inner product $(f,g)=\int_{-1}^1 fg\,\mathrm{d}x$,</span><br>
+            求 $\boldsymbol{R}[x]_3$ 的一個標準正交基。<br><span class="en-inline">find a standard orthonormal basis of $\boldsymbol{R}[x]_3$.</span></li>
+          <li>設 $V$ 是 3 維歐幾里得空間，$\alpha_1,\alpha_2,\alpha_3$ 是 $V$ 的一個基。令<br>
+            $$A=\begin{bmatrix}(\alpha_1,\alpha_1)&(\alpha_1,\alpha_2)&(\alpha_1,\alpha_3)\\ (\alpha_2,\alpha_1)&(\alpha_2,\alpha_2)&(\alpha_2,\alpha_3)\\ (\alpha_3,\alpha_1)&(\alpha_3,\alpha_2)&(\alpha_3,\alpha_3)\end{bmatrix},$$<span class="en-inline">Let $A$ be the matrix of inner products $(\alpha_i,\alpha_j)$ of a basis $\alpha_1,\alpha_2,\alpha_3$.</span><br>
+            稱 $A$ 是基 $\alpha_1,\alpha_2,\alpha_3$ 的<strong>度量矩陣</strong> <span class="en">(metric matrix / Gram matrix)</span>。設 $A=\begin{bmatrix}1&0&1\\ 0&10&-2\\ 1&-2&2\end{bmatrix}$，求 $V$ 的一個標準正交基。<br><span class="en-inline">Given $A=\begin{bmatrix}1&0&1\\0&10&-2\\1&-2&2\end{bmatrix}$, find a standard orthonormal basis of $V$.</span></li>
+          <li>設 $\eta_1,\eta_2,\eta_3$ 是 3 維歐幾里得空間 $V$ 的一個標準正交基，令<br>
+            $$\beta_1=\tfrac13(2\eta_1-\eta_2+2\eta_3),\quad \beta_2=\tfrac13(2\eta_1+2\eta_2-\eta_3),\quad \beta_3=\tfrac13(\eta_1-2\eta_2-2\eta_3).$$<span class="en-inline">Let $\beta_1,\beta_2,\beta_3$ be defined from the orthonormal basis $\eta_1,\eta_2,\eta_3$ as shown.</span><br>
+            證明：$\beta_1,\beta_2,\beta_3$ 是 $V$ 的一個標準正交基。<br><span class="en-inline">Prove that $\beta_1,\beta_2,\beta_3$ is a standard orthonormal basis of $V$.</span></li>
+          <li>設 $\eta_1,\eta_2,\eta_3,\eta_4,\eta_5$ 是 5 維歐幾里得空間 $V$ 的一個標準正交基，$V_1=\langle\alpha_1,\alpha_2,\alpha_3\rangle$，其中<br>
+            $$\alpha_1=\eta_1+2\eta_3-\eta_5,\quad \alpha_2=\eta_2-\eta_3+\eta_4,\quad \alpha_3=-\eta_2+\eta_3+\eta_5,$$<span class="en-inline">In the 5-dimensional space $V$ with orthonormal basis $\eta_1,\dots,\eta_5$, let $V_1=\langle\alpha_1,\alpha_2,\alpha_3\rangle$.</span><br>
+            (1) 求 $(\alpha_i,\alpha_j)$，$1\leqslant i,j\leqslant 3$；(2) 求 $V$ 的一個正交基。<br><span class="en-inline">(1) Compute $(\alpha_i,\alpha_j)$ for $1\leqslant i,j\leqslant 3$; (2) find an orthogonal basis of $V$.</span></li>
+          <li>*在 $\boldsymbol{R}^2$ 中指定一個內積為<br>
+            $$(\alpha,\beta)\overset{\mathrm{def}}{=}x_1y_1+2x_2y_2,$$<span class="en-inline">Endow $\boldsymbol{R}^2$ with the inner product $(\alpha,\beta)=x_1y_1+2x_2y_2$.</span><br>
+            其中 $\alpha=(x_1,x_2)'$，$\beta=(y_1,y_2)'$，把這個歐幾里得空間記作 $V$。找出 $V$ 到指定標準內積的歐幾里得空間 $\boldsymbol{R}^2$ 的一個同構映射。<br><span class="en-inline">Find an isomorphic mapping from $V$ onto $\boldsymbol{R}^2$ with its standard inner product.</span></li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch9.html"><span class="dir">上一章 previous</span>章導讀 Chapter opening</a>
+        <a href="ch9-s2.html"><span class="dir">下一頁 next</span>§2 正交補・正交投影</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

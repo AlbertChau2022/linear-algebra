@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§2 子空間的交與和·直和 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch7.html">第七章</a>
+    <a href="ch7-s1.html">§1</a>
+    <a href="ch7-s2.html">§2</a>
+    <a href="ch7-s3.html">§3</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§2 子空間的交與和·直和</h2>
+    <div class="crumb">Intersection and sum of subspaces; direct sums</div>
+    <ul>
+      <li><a href="ch7.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch7-s1.html">§1 線性空間的結構</a></li>
+      <li class="current"><a href="ch7-s2.html">§2 子空間的交與和·直和</a></li>
+      <li><a href="#ex72">習題 7.2 Exercises</a></li>
+      <li><a href="ch7-s3.html">§3 線性空間的同構</a></li>
+      <li><a href="ch7-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§2 子空間的交與和·直和</h1>
+      <p class="page-subtitle">Intersection and sum of subspaces; direct sums <span class="en">（書頁 229–238）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 從解空間說起 <span class="en">Observation</span></h2>
+      <p>數域 $K$ 上 $n$ 元齊次線性方程組 $AX=0$ 的解空間 $W$ 是 $K^n$ 的子空間，意思是齊次線性方程組的解集 $W$ 對於有序數組的加法與數量乘法封閉。數域 $K$ 上所有 $n$ 級對稱矩陣組成的集合 $V_1$，對於矩陣的加法與數量乘法也形成 $K$ 上的一個線性空間（見習題 7.1 的第 6 題）。顯然 $V_1$ 是 $M_n(K)$ 的子集，並且 $V_1$ 的加法就是 $M_n(K)$ 的加法，$V_1$ 的數量乘法就是 $M_n(K)$ 的數量乘法。很自然地把 $V_1$ 叫做 $M_n(K)$ 的一個<strong>子空間</strong> <span class="en">(subspace)</span>。</p>
+
+      <div class="box definition">
+        <h3>定義 1 <span class="en">Definition 1</span></h3>
+        <p>數域 $K$ 上線性空間 $V$ 的一個非空子集 $U$ 如果對於 $V$ 的加法與數量乘法也形成 $K$ 上的線性空間，則稱 $U$ 是 $V$ 的一個<strong>線性子空間</strong>，簡稱為<strong>子空間</strong> <span class="en">(subspace)</span>。</p>
+      </div>
+      <p>顯然，$\{0\}$ 是 $V$ 的一個子空間，稱它為 $V$ 的<strong>零子空間</strong> <span class="en">(zero subspace)</span>，也記作 $0$。顯然，$V$ 是 $V$ 的一個子空間，$0$ 和 $V$ 稱為 $V$ 的<strong>平凡子空間</strong> <span class="en">(trivial subspaces)</span>，其餘的子空間稱為<strong>非平凡子空間</strong> <span class="en">(non-trivial subspaces)</span>。</p>
+      <div class="box theorem">
+        <h3>定理 1 <span class="en">Theorem 1</span></h3>
+        <p><strong>數域 $K$ 上線性空間 $V$ 的非空子集 $U$ 是 $V$ 的一個子空間當且僅當 $U$ 對於 $V$ 的加法與數量乘法都封閉，即</strong></p>
+        <div class="eqno">$$1^\circ\ \ u_1,u_2\in U\Rightarrow u_1+u_2\in U;\qquad 2^\circ\ \ u\in U,\ k\in K\Rightarrow ku\in U.$$<span class="no"></span></div>
+      </div>
+      <p><strong>證明：</strong>必要性由定義 1 直接給出。現在證充分性。由已知條件得，$V$ 的加法與數量乘法都是 $U$ 的運算。由於 $V$ 是線性空間，因此 $U$ 的加法滿足交換律、結合律；數量乘法滿足 $5^\circ,6^\circ,7^\circ,8^\circ$ 這 4 條法則。</p>
+      <p>由於 $U$ 是非空集，因此有 $u\in U$。由已知條件得，$0u\in U$。由於 $V$ 是線性空間，因此 $0u=0$。從而 $0\in U$，於是 $V$ 的零元素是 $U$ 的零元素。任取 $\alpha\in U$，由已知條件得，$(-1)\alpha\in U$。由於 $V$ 是線性空間，因此 $(-1)\alpha=-\alpha$，從而 $-\alpha\in U$，於是 $\alpha$ 在 $V$ 中的負元素 $-\alpha$ 也是 $\alpha$ 在 $U$ 中的負元素。綜上述得，$U$ 是 $K$ 上一個線性空間。從而 $U$ 是 $V$ 的一個子空間。$\blacksquare$</p>
+
+      <div class="box example">
+        <h3>例 1 <span class="en">Example 1</span></h3>
+        <p>數域 $K$ 上所有<strong>次數小於 $n$</strong> <span class="en">(degree less than $n$)</span>的一元多项式組成的集合記作 $K_n[x]$，證明 $K_n[x]$ 是 $K[x]$ 的一個子空間。</p>
+        <p><strong>證明：</strong>顯然 $K_n[x]$ 非空集。由於兩個次數小於 $n$ 的一元多项式的和的次數仍小於 $n$，且任一數 $k$ 與一個次數小於 $n$ 的一元多项式的乘積的次數仍小於 $n$，因此 $K_n[x]$ 對於多项式的加法與數量乘法都封閉，從而 $K_n[x]$ 是 $K[x]$ 的一個子空間。$\blacksquare$</p>
+      </div>
+      <div class="box theorem">
+        <h3>命題 2・3 <span class="en">Propositions 2–3</span></h3>
+        <p><strong>設 $U$ 是數域 $K$ 上 $n$ 維線性空間 $V$ 的一個子空間，則 $\dim U\leqslant\dim V$。並且：如果 $\dim U=\dim V$，則 $U=V$。</strong></p>
+      </div>
+      <div class="box theorem">
+        <h3>命題 4 <span class="en">Proposition 4</span></h3>
+        <p><strong>設 $U$ 是數域 $K$ 上 $n$ 維線性空間 $V$ 的一個子空間，則 $U$ 的一個基可以扩充成 $V$ 的一個基。</strong> <span class="en">A basis of a subspace extends to a basis of the whole space.</span></p>
+      </div>
+      <p>如何構造數域 $K$ 上線性空間 $V$ 的子空間？與我們在第三章 §8 中指出的方法類似，$V$ 中給了向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s$，由它們的所有線性組組合成的集合</p>
+      <div class="eqno">$$\{k_1\alpha_1+k_2\alpha_2+\cdots+k_s\alpha_s\mid k_1,k_2,\cdots,k_s\in K\}$$<span class="no"></span></div>
+      <p>是 $V$ 的一個子空間，稱它是由 $\alpha_1,\alpha_2,\cdots,\alpha_s$ <strong>生成的子空間</strong> <span class="en">(the subspace generated by)</span>，記作 $\langle\alpha_1,\alpha_2,\cdots,\alpha_s\rangle$。</p>
+      <div class="box theorem">
+        <h3>定理 5 <span class="en">Theorem 5</span></h3>
+        <p><strong>在數域 $K$ 上的線性空間 $V$ 中，如果</strong></p>
+        <div class="eqno">$$U=\langle\alpha_1,\alpha_2,\cdots,\alpha_s\rangle,$$<span class="no"></span></div>
+        <p><strong>則向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 的一個極大線性無關組是 $U$ 的一個基，從而</strong></p>
+        <div class="eqno">$$\dim U=\mathrm{rank}\{\alpha_1,\alpha_2,\cdots,\alpha_s\}.\qquad\blacksquare$$<span class="no"></span></div>
+      </div>
+      <p>從基的定義容易看出，如果 $\delta_1,\delta_2,\cdots,\delta_r$ 是 $V$ 的子空間 $U$ 的一個基，則 $U=\langle\delta_1,\delta_2,\cdots,\delta_r\rangle$。由此看出，$V$ 的任一有限維子空間都是由向量組生成的子空間。</p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 兩個平面的交 <span class="en">Two planes</span></h2>
+      <p>幾何空間 $V$ 中，給了兩個過原點 $O$ 的平面 $V_1,V_2$，它們是 $V$ 的子空間，如圖 7-1 所示。從 $V_1$ 與 $V_2$ 能得到 $V$ 的哪些子空間呢？</p>
+      <p>上述幾何空間的例子中，平面 $V_1$ 與 $V_2$ 的交線 $L$ 是 $V$ 的一個子空間。一般地，我們有下述結論：</p>
+      <div class="box theorem">
+        <h3>定理 6 <span class="en">Theorem 6</span></h3>
+        <p><strong>設 $V_1,V_2$ 都是數域 $K$ 上線性空間 $V$ 的子空間，則 $V_1\cap V_2$ 也是 $V$ 的子空間。</strong> <span class="en">The intersection of two subspaces is a subspace.</span></p>
+      </div>
+      <p><strong>證明：</strong>因為 $0\in V_1\cap V_2$，所以 $V_1\cap V_2$ 非空集。設 $\alpha,\beta\in V_1\cap V_2$，則 $\alpha,\beta\in V_i$，$i=1,2$。從而 $\alpha+\beta\in V_i$，$i=1,2$，因此 $\alpha+\beta\in V_1\cap V_2$。同理可證，$V_1\cap V_2$ 對於 $V$ 的數量乘法封閉。因此 $V_1\cap V_2$ 是 $V$ 的子空間。$\blacksquare$</p>
+      <p>子空間的交適合交換律、結合律，即</p>
+      <div class="eqno">$$V_1\cap V_2=V_2\cap V_1,\qquad (V_1\cap V_2)\cap V_3=V_1\cap(V_2\cap V_3).$$<span class="no"></span></div>
+      <p>由結合律，我們可定義多個子空間的交：$\bigcap_{i=1}^{s}V_i$，它是 $V$ 的一個子空間。</p>
+      <p>$V_1\cup V_2$ 是不是 $V$ 的一個子空間？從上述幾何空間的例子看出，如果 $\alpha_i\in V_i$，且 $\alpha_i\notin L$，$i=1,2$，則雖然 $\alpha_i\in V_1\cup V_2$，但是 $\alpha_1+\alpha_2$ 可能不屬於 $V_1\cup V_2$，因此 $V_1\cup V_2$ 不是 $V$ 的子空間。如果我們想構造一個包含 $V_1\cup V_2$ 的子空間，那麼這個子空間應當包含 $V_1$ 中任一向量 $\alpha_1$ 與 $V_2$ 中任一向量 $\alpha_2$ 的和。由此受到啟發，我們應當考慮下述集合：</p>
+      <div class="eqno">$$\{\alpha_1+\alpha_2\mid\alpha_1\in V_1,\alpha_2\in V_2\}.$$<span class="no"></span></div>
+      <div class="box theorem">
+        <h3>定理 7 <span class="en">Theorem 7</span></h3>
+        <p><strong>設 $V_1,V_2$ 都是數域 $K$ 上線性空間 $V$ 的子空間，則 $V$ 的子集</strong></p>
+        <div class="eqno">$$\{\alpha_1+\alpha_2\mid\alpha_1\in V_1,\alpha_2\in V_2\}$$<span class="no"></span></div>
+        <p><strong>是 $V$ 的一個子空間，稱它是 $V_1$ 與 $V_2$ 的<strong>和</strong> <span class="en">(sum)</span>，記作 $V_1+V_2$，即</strong></p>
+        <div class="eqno">$$V_1+V_2=\{\alpha_1+\alpha_2\mid\alpha_1\in V_1,\alpha_2\in V_2\}.\tag{1}$$<span class="no">(1)</span></div>
+      </div>
+      <p><strong>證明：</strong>由於 $0=0+0$，因此 $0\in V_1+V_2$。在 $V_1+V_2$ 中任取兩個向量 $\alpha,\beta$，則 $\alpha=\alpha_1+\alpha_2$，$\beta=\beta_1+\beta_2$，其中 $\alpha_1,\beta_1\in V_1$，$\alpha_2,\beta_2\in V_2$。於是 $\alpha_1+\beta_1\in V_1$，$\alpha_2+\beta_2\in V_2$。因此</p>
+      <div class="eqno">$$\alpha+\beta=(\alpha_1+\alpha_2)+(\beta_1+\beta_2)=(\alpha_1+\beta_1)+(\alpha_2+\beta_2)\in V_1+V_2.$$<span class="no"></span></div>
+      <p>同理可證 $V_1+V_2$ 對於 $V$ 的數量乘法封閉，因此 $V_1+V_2$ 是 $V$ 的一個子空間。$\blacksquare$</p>
+      <p>從 (1) 式容易看出，子空間的和適合下述運算法則：</p>
+      <div class="eqno">$$1^\circ\ V_1+V_2=V_2+V_1\ \text{（交換律）};\qquad 2^\circ\ (V_1+V_2)+V_3=V_1+(V_2+V_3)\ \text{（結合律）}.$$<span class="no"></span></div>
+      <p>由結合律，我們可以定義多個子空間的和：</p>
+      <div class="eqno">$$V_1+V_2+\cdots+V_s=\{\alpha_1+\alpha_2+\cdots+\alpha_s\mid\alpha_i\in V_i,\,i=1,2,\cdots,s\},\tag{2}$$<span class="no">(2)</span></div>
+      <p>它仍是 $V$ 的一個子空間。</p>
+      <div class="box theorem">
+        <h3>命題 8 <span class="en">Proposition 8</span></h3>
+        <p><strong>設 $\alpha_1,\cdots,\alpha_s$ 與 $\beta_1,\cdots,\beta_r$ 是數域 $K$ 上線性空間 $V$ 的兩個向量組，則</strong></p>
+        <div class="eqno">$$\langle\alpha_1,\cdots,\alpha_s\rangle+\langle\beta_1,\cdots,\beta_r\rangle=\langle\alpha_1,\cdots,\alpha_s,\beta_1,\cdots,\beta_r\rangle.\qquad\blacksquare$$<span class="no"></span></div>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 維數公式 <span class="en">Dimension formula</span></h2>
+      <p>如圖 7-1 所示，$\dim V_1=\dim V_2=2$，$\dim(V_1\cap V_2)=1$，容易看出，$V_1+V_2=V$，因此 $\dim(V_1+V_2)=3$，於是有所述維數公式。對於任意 $n$ 維線性空間，上式是否成立？回答是肯定的。</p>
+      <div class="box theorem">
+        <h3>定理 9（子空間的維數公式） <span class="en">Theorem 9 (dimension formula)</span></h3>
+        <p><strong>設 $V_1,V_2$ 都是數域 $K$ 上 $n$ 維線性空間 $V$ 的子空間，則</strong></p>
+        <div class="eqno">$$\dim V_1+\dim V_2=\dim(V_1+V_2)+\dim(V_1\cap V_2).\tag{3}$$<span class="no">(3)</span></div>
+      </div>
+      <p><strong>證明：</strong>設 $V_1,V_2,V_1\cap V_2$ 的維數分別是 $n_1,n_2,m$。在 $V_1\cap V_2$ 中取一個基 $\alpha_1,\alpha_2,\cdots,\alpha_m$，由於 $V_1\cap V_2\subseteq V_i$，$i=1,2$，因此可把 $\alpha_1,\cdots,\alpha_m$ 分別扩充成 $V_1,V_2$ 的一個基：</p>
+      <div class="eqno">$$\alpha_1,\alpha_2,\cdots,\alpha_m,\beta_1,\cdots,\beta_{n_1-m};\qquad \alpha_1,\alpha_2,\cdots,\alpha_m,\gamma_1,\cdots,\gamma_{n_2-m},$$<span class="no"></span></div>
+      <p>於是</p>
+      <div class="eqno">$$V_1+V_2=\langle\alpha_1,\cdots,\alpha_m,\beta_1,\cdots,\beta_{n_1-m}\rangle+\langle\alpha_1,\cdots,\alpha_m,\gamma_1,\cdots,\gamma_{n_2-m}\rangle=\langle\alpha_1,\cdots,\alpha_m,\beta_1,\cdots,\beta_{n_1-m},\gamma_1,\cdots,\gamma_{n_2-m}\rangle.$$<span class="no"></span></div>
+      <p>如果能證明向量 $\alpha_1,\cdots,\alpha_m,\beta_1,\cdots,\beta_{n_1-m},\gamma_1,\cdots,\gamma_{n_2-m}$ 線性無關，則它是 $V_1+V_2$ 的一個基，從而得出</p>
+      <div class="eqno">$$\dim(V_1+V_2)=m+(n_1-m)+(n_2-m)=n_1+n_2-m=\dim V_1+\dim V_2-\dim(V_1\cap V_2).$$<span class="no"></span></div>
+      <p>假設有等式</p>
+      <div class="eqno">$$k_1\alpha_1+\cdots+k_m\alpha_m+p_1\beta_1+\cdots+p_{n_1-m}\beta_{n_1-m}+q_1\gamma_1+\cdots+q_{n_2-m}\gamma_{n_2-m}=0,\tag{4}$$<span class="no">(4)</span></div>
+      <p>則</p>
+      <div class="eqno">$$q_1\gamma_1+\cdots+q_{n_2-m}\gamma_{n_2-m}=-k_1\alpha_1-\cdots-k_m\alpha_m-p_1\beta_1-\cdots-p_{n_1-m}\beta_{n_1-m}.\tag{5}$$<span class="no">(5)</span></div>
+      <p>(5) 式左邊的向量屬於 $V_2$，右邊的向量屬於 $V_1$，從而左邊的向量屬於 $V_1\cap V_2$，因此它可由 $\alpha_1,\cdots,\alpha_m$ 線性表出：</p>
+      <div class="eqno">$$q_1\gamma_1+\cdots+q_{n_2-m}\gamma_{n_2-m}=l_1\alpha_1+\cdots+l_m\alpha_m.$$<span class="no"></span></div>
+      <p>移項得</p>
+      <div class="eqno">$$l_1\alpha_1+\cdots+l_m\alpha_m-q_1\gamma_1-\cdots-q_{n_2-m}\gamma_{n_2-m}=0.\tag{6}$$<span class="no">(6)</span></div>
+      <p>由於 $\alpha_1,\cdots,\alpha_m,\gamma_1,\cdots,\gamma_{n_2-m}$ 是 $V_2$ 的一個基，因此從 (6) 式得出</p>
+      <div class="eqno">$$l_1=\cdots=l_m=q_1=\cdots=q_{n_2-m}=0,$$<span class="no"></span></div>
+      <p>代入 (4) 式，得</p>
+      <div class="eqno">$$k_1\alpha_1+\cdots+k_m\alpha_m+p_1\beta_1+\cdots+p_{n_1-m}\beta_{n_1-m}=0.$$<span class="no"></span></div>
+      <p>同理可得</p>
+      <div class="eqno">$$k_1=\cdots=k_m=p_1=\cdots=p_{n_1-m}=0.$$<span class="no"></span></div>
+      <p>因此 $\alpha_1,\cdots,\alpha_m,\beta_1,\cdots,\beta_{n_1-m},\gamma_1,\cdots,\gamma_{n_2-m}$ 線性無關。$\blacksquare$</p>
+      <div class="box theorem">
+        <h3>推論 10 <span class="en">Corollary 10</span></h3>
+        <p><strong>設 $V_1,V_2$ 都是數域 $K$ 上 $n$ 維線性空間 $V$ 的子空間，則</strong></p>
+        <div class="eqno">$$\dim(V_1+V_2)=\dim V_1+\dim V_2\iff V_1\cap V_2=0.\qquad\blacksquare$$<span class="no"></span></div>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 直和 <span class="en">Direct sum</span></h2>
+      <p>幾何空間 $V$ 中，$V_1$ 是過原點的一個平面，$V_2$ 是過原點的一條直線，且 $V_2$ 不在平面 $V_1$ 上。如圖 7-2 所示，容易看出，$V_1+V_2=V$，且 $V_1+V_2$ 中每個向量 $\alpha$ 能被惟一地表成</p>
+      <div class="eqno">$$\alpha=\alpha_1+\alpha_2,\qquad \alpha_1\in V_1,\ \alpha_2\in V_2.$$<span class="no"></span></div>
+      <p>由此受到啟發，引出下述概念。</p>
+      <div class="box definition">
+        <h3>定義 2 <span class="en">Definition 2</span></h3>
+        <p>設 $V_1,V_2$ 是數域 $K$ 上線性空間 $V$ 的子空間，如果 $V_1+V_2$ 中每個向量 $\alpha$ 能惟一地表成</p>
+        <div class="eqno">$$\alpha=\alpha_1+\alpha_2,\qquad \alpha_1\in V_1,\ \alpha_2\in V_2,\tag{7}$$<span class="no">(7)</span></div>
+        <p>則稱 $V_1+V_2$ 是<strong>直和</strong> <span class="en">(direct sum)</span>，記作 $V_1\oplus V_2$。</p>
+      </div>
+      <div class="box theorem">
+        <h3>定理 11 <span class="en">Theorem 11</span></h3>
+        <p><strong>設 $V_1,V_2$ 是數域 $K$ 上 $n$ 維線性空間 $V$ 的子空間，則下列命題互相等價：</strong></p>
+        <div class="eqno">$$(\mathrm{i})\ V_1+V_2\text{ 是直和};\qquad (\mathrm{ii})\ V_1+V_2\text{ 中零向量的表法惟一};$$<span class="no"></span></div>
+        <div class="eqno">$$(\mathrm{iii})\ V_1\cap V_2=0;\qquad (\mathrm{iv})\ \dim(V_1+V_2)=\dim V_1+\dim V_2;$$<span class="no"></span></div>
+        <div class="eqno">$$(\mathrm{v})\ V_1\text{ 的一個基與 }V_2\text{ 的一個基合起來是 }V_1+V_2\text{ 的一個基。}$$<span class="no"></span></div>
+      </div>
+      <p><strong>證明：</strong>(i)$\Rightarrow$(ii) 是顯然的。</p>
+      <p>(ii)$\Rightarrow$(iii). 任取 $\alpha\in V_1\cap V_2$，於是零向量可表成</p>
+      <div class="eqno">$$0=\alpha+(-\alpha),\qquad \alpha\in V_1,\ -\alpha\in V_2.$$<span class="no"></span></div>
+      <p>由已知條件得，$\alpha=0$。因此 $V_1\cap V_2=0$。</p>
+      <p>(iii)$\Rightarrow$(i). 任取 $\alpha\in V_1+V_2$，假設 $\alpha$ 有兩種表法：</p>
+      <div class="eqno">$$\alpha=\alpha_1+\alpha_2,\ \alpha_1\in V_1,\alpha_2\in V_2,\qquad \alpha=\beta_1+\beta_2,\ \beta_1\in V_1,\beta_2\in V_2,$$<span class="no"></span></div>
+      <p>則 $\alpha_1+\alpha_2=\beta_1+\beta_2$，從而得到 $\alpha_1-\beta_1=\beta_2-\alpha_2\in V_1\cap V_2$。由於 $V_1\cap V_2=0$，因此 $\alpha_1=\beta_1,\alpha_2=\beta_2$，從而 $V_1+V_2$ 是直和。</p>
+      <p>(iii)$\iff$(iv). 這由推論 10 立即得到。</p>
+      <p>(iv)$\Rightarrow$(v). 設 $\alpha_1,\cdots,\alpha_s$ 是 $V_1$ 的一個基，$\beta_1,\cdots,\beta_r$ 是 $V_2$ 的一個基，則</p>
+      <div class="eqno">$$V_1+V_2=\langle\alpha_1,\cdots,\alpha_s\rangle+\langle\beta_1,\cdots,\beta_r\rangle=\langle\alpha_1,\cdots,\alpha_s,\beta_1,\cdots,\beta_r\rangle.$$<span class="no"></span></div>
+      <p>因為 $\dim(V_1+V_2)=\dim V_1+\dim V_2=s+r$，且 $V_1+V_2$ 的每一個向量可由 $\alpha_1,\cdots,\alpha_s,\beta_1,\cdots,\beta_r$ 線性表出，所以 $\alpha_1,\cdots,\alpha_s,\beta_1,\cdots,\beta_r$ 是 $V_1+V_2$ 的一個基（參看習題 7.1 第 10 題）。</p>
+      <p>(v)$\Rightarrow$(iv). 這是顯然的。$\blacksquare$</p>
+
+      <h2 class="sec"><span class="tag tag-dingyi">定義</span> 補空間 <span class="en">Complementary subspace</span></h2>
+      <p>設 $V_1,V_2$ 都是線性空間 $V$ 的子空間，如果它們滿足：</p>
+      <div class="eqno">$$1^\circ\ V_1+V_2=V;\qquad 2^\circ\ V_1+V_2\text{ 是直和，}$$<span class="no"></span></div>
+      <p>則稱 $V$ 是 $V_1$ 與 $V_2$ 的<strong>直和</strong> <span class="en">(direct sum)</span>，記作 $V=V_1\oplus V_2$。此時稱 $V_1$ 是 $V_2$ 的<strong>補空間</strong> <span class="en">(complementary subspace)</span>，也稱 $V_2$ 是 $V_1$ 的補空間。</p>
+      <div class="box example">
+        <h3>例 2 <span class="en">Example 2</span></h3>
+        <p>設 $V=M_n(K)$，其中 $K$ 是數域。分別用 $V_1,V_2$ 表示 $K$ 上所有 $n$ 級<strong>對稱</strong>、<strong>斜對稱</strong>矩陣組成的子空間，證明：</p>
+        <div class="eqno">$$V=V_1\oplus V_2.$$<span class="no"></span></div>
+        <p><strong>證明：</strong>第一步，證明 $V_1+V_2=V$。顯然 $V_1+V_2\subseteq V$。關鍵要證 $V\subseteq V_1+V_2$。任取 $A\in V=M_n(K)$，有</p>
+        <div class="eqno">$$A=\frac{A+A'}{2}+\frac{A-A'}{2}.\tag{8}$$<span class="no">(8)</span></div>
+        <p>容易驗證 $\frac{A+A'}{2}$ 是對稱矩陣，$\frac{A-A'}{2}$ 是斜對稱矩陣，因此從 (8) 式得，$A\in V_1+V_2$。從而 $V\subseteq V_1+V_2$。因此 $V=V_1+V_2$。</p>
+        <p>第二步，證明 $V_1+V_2$ 是直和，為此只要證 $V_1\cap V_2=0$。任取 $B\in V_1\cap V_2$，則 $B'=B$，且 $B'=-B$，於是 $B=-B$，即 $2B=0$，從而 $B=0$。因此 $V_1\cap V_2=0$。</p>
+        <p>綜上述得，$V=V_1\oplus V_2$。$\blacksquare$</p>
+      </div>
+      <p>子空間的直和的概念可以推廣到多個子空間的情形。</p>
+      <div class="box definition">
+        <h3>定義 3 <span class="en">Definition 3</span></h3>
+        <p>設 $V_1,V_2,\cdots,V_s$ 都是數域 $K$ 上線性空間的子空間，如果 $V_1+V_2+\cdots+V_s$ 中每一個向量 $\alpha$ 可惟一地表成</p>
+        <div class="eqno">$$\alpha=\alpha_1+\alpha_2+\cdots+\alpha_s,\qquad \alpha_i\in V_i,\ i=1,2,\cdots,s,\tag{9}$$<span class="no">(9)</span></div>
+        <p>則稱 $V_1+V_2+\cdots+V_s$ 是<strong>直和</strong>，記作 $V_1\oplus V_2\oplus\cdots\oplus V_s$ 或 $\bigoplus_{i=1}^{s}V_i$。</p>
+      </div>
+      <p>不難證明下述結論：</p>
+      <div class="box theorem">
+        <h3>定理 12 <span class="en">Theorem 12</span></h3>
+        <p><strong>設 $V_1,V_2,\cdots,V_s$ 都是數域 $K$ 上 $n$ 維線性空間 $V$ 的子空間，則下列命題互相等價：(i) $V_1+\cdots+V_s$ 是直和；(ii) $V_1+\cdots+V_s$ 中零向量的表法惟一；(iii) $V_i\cap\big(\sum_{j\neq i}V_j\big)=0$，$i=1,2,\cdots,s$；(iv) $\dim(V_1+\cdots+V_s)=\dim V_1+\cdots+\dim V_s$；(v) $V_i\ (i=1,\cdots,s)$ 的一個基，合起來是 $V_1+\cdots+V_s$ 的一個基。</strong></p>
+      </div>
+
+      <h2 class="sec" id="ex72">習題 7.2</h2>
+      <div class="exercise">
+        <ol>
+          <li>判斷數域 $K$ 上下列 $n$ 元方程的解集是否為 $K^n$ 的子空間：<br><span class="en-inline">Determine whether the solution sets are subspaces of $K^n$.</span><br>
+            (1) $a_1x_1+a_2x_2+\cdots+a_nx_n=0$；(2) $a_1x_1+a_2x_2+\cdots+a_nx_n=1$；(3) $x_1^2+x_2^2+\cdots+x_{n-1}^2-x_n^2=0$。</li>
+          <li>設 $A$ 是數域 $K$ 上的一個 $n$ 級矩陣。證明：數域 $K$ 上所有與 $A$ <strong>可交換</strong> <span class="en">(commute)</span>的矩陣組成的集合是 $M_n(K)$ 的一個子空間，把它記作 $C(A)$。<br><span class="en-inline">Prove: the set of matrices commuting with $A$ is a subspace $C(A)$.</span></li>
+          <li>設 $A=\mathrm{diag}\{a_1,a_2,\cdots,a_n\}$，其中 $a_1,a_2,\cdots,a_n$ 是數域 $K$ 中兩兩不同的數，求 $C(A)$ 的一個基和維數。<br><span class="en-inline">Find a basis and the dimension of $C(A)$.</span></li>
+          <li>設 $V=K^4$，$V_1=\langle\alpha_1,\alpha_2,\alpha_3\rangle$，$V_2=\langle\beta_1,\beta_2\rangle$，其中<br>
+            $\alpha_1=(1,2,1,0)'$，$\alpha_2=(-1,1,1,1)'$，$\alpha_3=(0,3,2,1)'$，$\beta_1=(2,-1,0,1)'$，$\beta_2=(1,-1,3,7)'$。<br>
+            分別求 $V_1+V_2$，$V_1\cap V_2$ 的一個基和維數。<br><span class="en-inline">Find a basis and dimension of $V_1+V_2$ and $V_1\cap V_2$.</span></li>
+          <li>設 $V=K^4$，$V_1=\langle\alpha_1,\alpha_2\rangle$，$V_2=\langle\beta_1,\beta_2\rangle$，其中<br>
+            $\alpha_1=(1,-1,0,1)'$，$\alpha_2=(-2,3,1,-3)'$，$\beta_1=(1,2,0,-2)'$，$\beta_2=(1,3,1,-3)'$。<br>
+            分別求 $V_1+V_2$，$V_1\cap V_2$ 的一個基和維數。<br><span class="en-inline">Same task for this pair of subspaces.</span></li>
+          <li>設 $V=K^n$，齊次線性方程組 $x_1+x_2+\cdots+x_n=0$ 的解空間記作 $V_1$；齊次線性方程組<br>
+            $$\begin{cases}x_1-x_2=0,\\ x_1-x_3=0,\\ \qquad\cdots\\ x_1-x_n=0\end{cases}$$
+            的解空間記作 $V_2$，證明：$V=V_1\oplus V_2$。<br><span class="en-inline">Prove: $V=V_1\oplus V_2$.</span></li>
+          <li>證明：數域 $K$ 上每一個 $n$ 維線性空間 $V$ 都可以表示成 $n$ 個一維子空間的直和。<br><span class="en-inline">Prove: every $n$-dimensional space is a direct sum of $n$ one-dimensional subspaces.</span></li>
+          <li>用 $M_n^0(K)$ 表示 $M_n(K)$ 中蹟為零的矩陣組成的集合。<br><span class="en-inline">Let $M_n^0(K)$ be the set of matrices with zero trace.</span><br>
+            (1) 證明：$M_n^0(K)$ 是線性空間 $M_n(K)$ 的一個子空間；(2) 證明：$M_n(K)=\langle I\rangle\oplus M_n^0(K)$。</li>
+          <li>*設 $A$ 是數域 $K$ 上的 $n$ 級矩陣，$\lambda_1,\lambda_2,\cdots,\lambda_s$ 是 $A$ 的全部不同的特徵值，用 $V_{\lambda_j}$ 表示 $A$ 的屬於 $\lambda_j$ 的<strong>特徵子空間</strong> <span class="en">(eigenspace)</span>。證明：$A$ 可對角化的充分必要條件是<br>
+            $$K^n=V_{\lambda_1}\oplus V_{\lambda_2}\oplus\cdots\oplus V_{\lambda_s}.$$<br><span class="en-inline">Prove: $A$ is diagonalizable iff $K^n$ is the direct sum of its eigenspaces.</span></li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch7-s1.html"><span class="dir">上一頁 previous</span>§1 線性空間的結構</a>
+        <a href="ch7-s3.html"><span class="dir">下一頁 next</span>§3 線性空間的同構</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§3 矩陣的特徵值和特徵向量 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch5.html">第五章</a>
+    <a href="ch5-s1.html">§1</a>
+    <a href="ch5-s2.html">§2</a>
+    <a href="ch5-s3.html">§3</a>
+    <a href="ch5-s4.html">§4</a>
+    <a href="ch5-s5.html">§5</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§3 特徵值和特徵向量</h2>
+    <div class="crumb">Eigenvalues and eigenvectors</div>
+    <ul>
+      <li><a href="ch5.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch5-s2.html">§2 矩陣的相似</a></li>
+      <li class="current"><a href="ch5-s3.html">§3 特徵值和特徵向量</a></li>
+      <li><a href="#ex53">習題 5.3 Exercises</a></li>
+      <li><a href="ch5-s4.html">§4 可對角化的條件</a></li>
+      <li><a href="ch5-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§3 矩陣的特徵值和特徵向量</h1>
+      <p class="page-subtitle">Eigenvalues and eigenvectors of a matrix <span class="en">（書頁 174–181）</span></p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 定義 <span class="en">Definition</span></h2>
+      <p>在幾何中，在物理學、化學、生物學等學科中，都會提出是否有向量 $\alpha$ 滿足 $A\alpha=\lambda\alpha$ 的問題。於是我們抽象出下述概念。</p>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 1</span> <span class="en">Definition 1</span></div>
+        <p>設 $A$ 是數域 $K$ 上的 $n$ 階矩陣，如果 $K^n$ 中有非零列向量 $\alpha$，使得</p>
+        $$A\alpha=\lambda_0\alpha,\qquad \lambda_0\in K,$$
+        <p>則稱 $\lambda_0$ 是 $A$ 的一個<strong>特徵值</strong> <span class="en">(eigenvalue)</span>，稱 $\alpha$ 是 $A$ 的屬於特徵值 $\lambda_0$ 的一個<strong>特徵向量</strong> <span class="en">(eigenvector)</span>。</p>
+      </div>
+      <p>例如，設 $A=\begin{bmatrix}1&1\\1&1\end{bmatrix}$，$\alpha=\begin{bmatrix}1\\1\end{bmatrix}$。由於</p>
+      $$A\alpha=\begin{bmatrix}1&1\\1&1\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}2\\2\end{bmatrix}=2\begin{bmatrix}1\\1\end{bmatrix}=2\alpha,$$
+      <p>因此，2 是 $A$ 的一個特徵值，$\alpha$ 是 $A$ 的屬於特徵值 2 的一個特徵向量。</p>
+      <p>如果 $\alpha$ 是 $A$ 的屬於特徵值 $\lambda_0$ 的一個特徵向量，則 $A\alpha=\lambda_0\alpha$，從而對於任意的 $k\in K$，有</p>
+      $$A(k\alpha)=k(A\alpha)=k(\lambda_0\alpha)=\lambda_0(k\alpha).$$
+      <p>因此 $k\alpha$ 也是 $A$ 的屬於特徵值 $\lambda_0$ 的特徵向量。</p>
+      <p>設 $\sigma$ 是平面上繞原點 $O$ 的轉角為 $\dfrac{\pi}{3}$ 的旋轉，則 $\sigma$ 可以用下述矩陣 $A$ 表示：</p>
+      $$A=\begin{bmatrix}\tfrac12&-\tfrac{\sqrt3}2\\[2pt] \tfrac{\sqrt3}2&\tfrac12\end{bmatrix}.$$
+      <p>由於平面上任一非零向量在旋轉 $\sigma$ 下都不會變成它的倍數，因此在 $\mathbb{R}^2$ 中不存在非零列向量 $\alpha$ 滿足 $A\alpha=\lambda_0\alpha$，從而 $A$ 沒有特徵值，沒有特徵向量。</p>
+
+      <h2 class="sec"><span class="tag tag-fenxi">分析</span> 特徵多項式 <span class="en">The characteristic polynomial</span></h2>
+      <p>設 $A=\begin{bmatrix}1&2\\ -1&4\end{bmatrix}$ 是數域 $K$ 上的矩陣，試問：$A$ 是否有特徵值和特徵向量？</p>
+      <p class="flow">
+      $$\lambda_0\text{ 是 }A\text{ 的特徵值}\iff A\alpha=\lambda_0\alpha,\ \alpha\neq 0\iff (\lambda_0I-A)\alpha=0,\ \alpha\neq 0$$
+      $$\iff \alpha\text{ 是齊次線性方程組 }(\lambda_0I-A)X=0\text{ 的一個非零解}\iff |\lambda_0I-A|=0.$$
+      </p>
+      <p>由於</p>
+      $$|\lambda_0I-A|=\begin{vmatrix}\lambda_0-1&-2\\ 1&\lambda_0-4\end{vmatrix}=\lambda_0^2-5\lambda_0+6,$$
+      <p>因此</p>
+      $$|\lambda_0I-A|=0\iff \lambda_0^2-5\lambda_0+6=0\iff \lambda_0\text{ 是多項式 }\lambda^2-5\lambda+6\text{ 的一個根}.$$
+      <p>我們把多項式 $\lambda^2-5\lambda+6$ 稱為矩陣 $A$ 的<strong>特徵多項式</strong> <span class="en">(characteristic polynomial)</span>。從 $|\lambda I-A|$ 受到啟發：</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 1</span> <span class="en">Theorem 1</span></div>
+        <p>設 $A$ 是數域 $K$ 上的 $n$ 階矩陣，則</p>
+        <p>（1）$\lambda_0$ 是 $A$ 的一個特徵值當且僅當 $\lambda_0$ 是 $A$ 的特徵多項式 $|\lambda I-A|$ 在 $K$ 中的一個根；</p>
+        <p>（2）$\alpha$ 是 $A$ 的屬於特徵值 $\lambda_0$ 的一個特徵向量當且僅當 $\alpha$ 是齊次線性方程組 $(\lambda_0I-A)X=0$ 的一個非零解。$\blacksquare$</p>
+      </div>
+      <p>$n$ 階矩陣 $A=(a_{ij})$ 的特徵多項式 $|\lambda I-A|$ 寫出來就是</p>
+      $$|\lambda I-A|=\begin{vmatrix}\lambda-a_{11}&-a_{12}&\cdots&-a_{1n\\ -a_{21}&\lambda-a_{22}&\cdots&-a_{2n\\ \vdots&\vdots&&\vdots\\ -a_{n1}&-a_{n2}&\cdots&\lambda-a_{nn}\end{vmatrix}}. \tag{1}$$
+      <p>求 $A$ 的全部特徵值和特徵向量的方法如下：</p>
+      <ul>
+        <li><strong>第一步：</strong>計算 $A$ 的特徵多項式 $|\lambda I-A|$。</li>
+        <li><strong>第二步：</strong>判別多項式 $|\lambda I-A|$ 在數域 $K$ 中有沒有根。如果它在 $K$ 中沒有根，則 $A$ 沒有特徵值，從而 $A$ 也沒有特徵向量；如果 $|\lambda I-A|$ 在 $K$ 中有根，則它在 $K$ 中的全部根就是 $A$ 的全部特徵值，此時接著做第三步。</li>
+        <li><strong>第三步：</strong>對於 $A$ 的每一個特徵值 $\lambda_j$，求齊次線性方程組 $(\lambda_jI-A)X=0$ 的一個基礎解系：$\eta_1,\eta_2,\cdots,\eta_{r_j}$。於是 $A$ 的屬於 $\lambda_j$ 的全部特徵向量組成的集合是 $\{k_1\eta_1+k_2\eta_2+\cdots+k_{r_j}\eta_{r_j}\mid k_1,k_2,\cdots,k_{r_j}\in K\text{，且它們不全為 }0\}$。</li>
+      </ul>
+      <p>設 $\lambda_j$ 是 $A$ 的一個特徵值，我們把齊次線性方程組 $(\lambda_jI-A)X=0$ 的解空間稱為 $A$ 的屬於 $\lambda_j$ 的<strong>特徵子空間</strong> <span class="en">(eigenspace)</span>。<strong>注意：零向量不是特徵向量。</strong></p>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> 例 1–例 3 <span class="en">Examples 1–3</span></h2>
+      <div class="box example">
+        <div class="box-title">例 1</div>
+        <p>設 $A=\begin{bmatrix}1&2\\ -1&4\end{bmatrix}$ 是數域 $K$ 上的矩陣。求 $A$ 的全部特徵值和特徵向量。</p>
+        <p><strong>解：</strong>$|\lambda I-A|=\begin{vmatrix}\lambda-1&-2\\ 1&\lambda-4\end{vmatrix}=\lambda^2-5\lambda+6=(\lambda-2)(\lambda-3)$，因此 $A$ 的全部特徵值是 2，3。</p>
+        <p>對於特徵值 2，解齊次線性方程組 $(2I-A)X=0$：$\begin{bmatrix}1&-2\\ 1&-2\end{bmatrix}\rightarrow\begin{bmatrix}1&-2\\ 0&0\end{bmatrix}$，它的一般解是 $x_1=2x_2$，其中 $x_2$ 是自由未知量。從而它的一個基礎解系是 $\alpha_1=\begin{bmatrix}2\\1\end{bmatrix}$。因此，$A$ 的屬於 2 的全部特徵向量是 $\{k_1\alpha_1\mid k_1\in K\text{ 且 }k_1\neq 0\}$。</p>
+        <p>類似地，對於特徵值 3，求出 $(3I-A)X=0$ 的一個基礎解為 $\alpha_2=\begin{bmatrix}1\\1\end{bmatrix}$。因此 $A$ 的屬於 3 的全部特徵向量是 $\{k_2\alpha_2\mid k_2\in K\text{ 且 }k_2\neq 0\}$。</p>
+      </div>
+      <div class="box example">
+        <div class="box-title">例 2</div>
+        <p>設 $A=\begin{bmatrix}2&-2&2\\ -2&-1&4\\ 2&4&-1\end{bmatrix}$ 是數域 $K$ 上的矩陣，求 $A$ 的全部特徵值和特徵向量。</p>
+        <p><strong>解：</strong>矩陣 $A$ 的特徵多項式是</p>
+        $$|\lambda I-A|=\begin{vmatrix}\lambda-2&2&-2\\ 2&\lambda+1&-4\\ -2&-4&\lambda+1\end{vmatrix}=(\lambda-3)^2(\lambda+6),$$
+        <p>因此 $A$ 的全部特徵值是 3（二重），$-6$。</p>
+        <p>對於特徵值 3，解齊次線性方程組 $(3I-A)X=0$，一般解為 $x_1=-2x_2+2x_3$，$x_2,x_3$ 是自由未知量。從而一個基礎解系是</p>
+        $$\alpha_1=\begin{bmatrix}-2\\1\\0\end{bmatrix},\qquad \alpha_2=\begin{bmatrix}2\\0\\1\end{bmatrix}.$$
+        <p>因此 $A$ 的屬於 3 的全部特徵向量是 $\{k_1\alpha_1+k_2\alpha_2\mid k_1,k_2\in K\text{，且 }k_1,k_2\text{ 不全為 }0\}$。</p>
+        <p>對於特徵值 $-6$，求出 $(-6I-A)X=0$ 的一個基礎解系為 $\alpha_3=\begin{bmatrix}1\\2\\-2\end{bmatrix}$，因此 $A$ 的屬於 $-6$ 的全部特徵向量是 $\{k_3\alpha_3\mid k_3\in K\text{ 且 }k_3\neq 0\}$。</p>
+      </div>
+      <div class="box example">
+        <div class="box-title">例 3</div>
+        <p>設 $A=\begin{bmatrix}1&-1\\1&1\end{bmatrix}$。如果把 $A$ 看成實數域 $\mathbb{R}$ 上的矩陣，$A$ 有沒有特徵值？如果把 $A$ 看成複數域 $\mathbb{C}$ 上的矩陣，求 $A$ 的全部特徵值和特徵向量。</p>
+        <p><strong>解：</strong>$|\lambda I-A|=\begin{vmatrix}\lambda-1&1\\ -1&\lambda-1\end{vmatrix}=\lambda^2-2\lambda+2$。由於判別式 $\Delta=(-2)^2-4\cdot 1\cdot 2=-4<0$，因此 $\lambda^2-2\lambda+2$ 沒有實根，從而實數域上的矩陣 $A$ 沒有特徵值。</p>
+        <p>$\lambda^2-2\lambda+2$ 的兩個虛根是 $1+i$，$1-i$，這就是複數域上矩陣 $A$ 的全部特徵值。對於特徵值 $1+i$，求出 $(\left(1+i\right)I-A)X=0$ 的一個基礎解系為 $\alpha_1=\begin{bmatrix}i\\1\end{bmatrix}$，因此 $A$ 的屬於 $1+i$ 的全部特徵向量是 $\{k_1\alpha_1\mid k_1\in\mathbb{C}\text{ 且 }k_1\neq 0\}$；$A$ 的屬於 $1-i$ 的全部特徵向量是 $\{k_2\alpha_2\mid k_2\in\mathbb{C}\text{ 且 }k_2\neq 0\}$，其中 $\alpha_2=\begin{bmatrix}-i\\1\end{bmatrix}$。</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 特徵多項式的係數規律 <span class="en">Coefficients of the characteristic polynomial</span></h2>
+      <p>例 1 中 $A$ 是 2 階矩陣，它的特徵多項式 $\lambda^2-5\lambda+6$ 是 2 次多項式，且 2 次項的係數為 1，常數項為 6，注意</p>
+      $$|A|=\begin{vmatrix}1&2\\ -1&4\end{vmatrix}=6,$$
+      <p>於是 $A$ 的特徵多項式的常數項等於 $|A|$，1 次項係數 $-5=-\mathrm{tr}(A)$。從上述例子受到啟發，猜測：$n$ 階矩陣 $A$ 的特徵多項式 $|\lambda I-A|$ 是 $\lambda$ 的 $n$ 次多項式，且 $\lambda^n$ 的係數為 1，$\lambda^{n-1}$ 的係數為 $-\mathrm{tr}(A)$，常數項等於 $(-1)^n|A|$。</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">命題 2</span> <span class="en">Proposition 2</span></div>
+        <p>設 $A$ 是數域 $K$ 上的 $n$ 階矩陣，則 $A$ 的特徵多項式 $|\lambda I-A|$ 是 $\lambda$ 的 $n$ 次多項式，且 $\lambda^n$ 的係數為 1，$\lambda^{n-1}$ 的係數等於 $-\mathrm{tr}(A)$，常數項等於 $(-1)^n|A|$。</p>
+        <p><strong>證明：</strong>由行列式的定義知道，$|\lambda I-A|$（參看 (1) 式）有如下這一項：</p>
+        $$(\lambda-a_{11})(\lambda-a_{22})\cdots(\lambda-a_{nn})=\lambda^n-(a_{11}+a_{22}+\cdots+a_{nn})\lambda^{n-1}+\cdots+(-1)^na_{11}a_{22}\cdots a_{nn}.\tag{2}$$
+        <p>現在考慮 $|\lambda I-A|$ 中與項 (2) 不同的任意一項，這樣的項至少包含一個因子 $(-a_{ij})$，從而此項不能包含 $(\lambda-a_{ii})$（因為它與 $(-a_{ij})$ 位於同一行），也不能包含 $(\lambda-a_{jj})$（因為它與 $(-a_{ij})$ 位於同一列），因此該項不含 $\lambda^n$，也不含 $\lambda^{n-1}$。於是 $|\lambda I-A|$ 的 $\lambda^n$ 的係數是 1，$\lambda^{n-1}$ 的係數是</p>
+        $$-(a_{11}+a_{22}+\cdots+a_{nn})=-\mathrm{tr}(A).$$
+        <p>從而</p>
+        $$|\lambda I-A|=\lambda^n-\mathrm{tr}(A)\lambda^{n-1}+\cdots+c_1\lambda+c_0. \tag{3}$$
+        <p>在 (3) 式兩邊用 $\lambda=0$ 代入，得</p>
+        $$c_0=|0I-A|=|-A|=(-1)^n|A|.\ \blacksquare$$
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">性質 5°、6°</span> <span class="en">Similar matrices share eigen-data</span></div>
+        <p><strong>5° 相似的矩陣有相同的特徵多項式。</strong><br>
+        <strong>證明：</strong>設 $A\sim B$，則有可逆矩陣 $U$，使得 $U^{-1}AU=B$。於是</p>
+        $$|\lambda I-B|=|\lambda I-U^{-1}AU|=|U^{-1}(\lambda I)U-U^{-1}AU|=|U^{-1}(\lambda I-A)U|=|U^{-1}||\lambda I-A||U|=|\lambda I-A|.\ \blacksquare$$
+        <p>從性質 5° 立即得出：<strong>6° 相似的矩陣有相同的特徵值（包括重數相同）。</strong></p>
+        <p><strong>注意：</strong>特徵多項式相同的兩個矩陣不一定相似，例如</p>
+        $$A=\begin{bmatrix}1&1\\0&1\end{bmatrix},\quad I=\begin{bmatrix}1&0\\0&1\end{bmatrix},$$
+        <p>$A$ 與 $I$ 的特徵多項式都是 $(\lambda-1)^2$，但是 $A$ 與 $I$ 不相似。</p>
+      </div>
+
+      <h2 class="sec" id="ex53">習題 5.3</h2>
+      <div class="exercise">
+        <ol>
+          <li>求數域 $K$ 上的矩陣 $A$ 的全部特徵值和特徵向量：<span class="en-inline">Find all eigenvalues and eigenvectors:</span>
+            <p class="flow">(1)&nbsp; $A=\begin{bmatrix}2&2&-2\\ 2&5&-4\\ -2&-4&5\end{bmatrix}$;&nbsp; (2)&nbsp; $A=\begin{bmatrix}2&3&2\\ 1&8&2\\ -2&-14&-3\end{bmatrix}$;</p>
+            <p class="flow">(3)&nbsp; $A=\begin{bmatrix}6&2&4\\ 2&3&2\\ 4&2&6\end{bmatrix}$;&nbsp; (4)&nbsp; $A=\begin{bmatrix}2&-1&2\\ 5&-3&3\\ -1&0&-2\end{bmatrix}$;</p>
+            <p class="flow">(5)&nbsp; $A=\begin{bmatrix}0&\tfrac12&\tfrac12\\ 1&-\tfrac12&\tfrac12\\ 1&-\tfrac12&\tfrac12\end{bmatrix}$.</p>
+          </li>
+          <li>求複數域上的矩陣 $A$ 的全部特徵值和特徵向量；如果把 $A$ 看成實數域上的矩陣，它有沒有特徵值？有多少個特徵值？<span class="en-inline">Find eigenvalues/eigenvectors over $\mathbb{C}$; over $\mathbb{R}$, does $A$ have any?</span>
+            <p class="flow">(1)&nbsp; $A=\begin{bmatrix}1&-\sqrt3\\ \sqrt3&1\end{bmatrix}$;&nbsp; (2)&nbsp; $A=\begin{bmatrix}3&7&-3\\ -2&-5&2\\ -4&-10&3\end{bmatrix}$.</p>
+          </li>
+          <li>設 $A$ 是實數域上的 $n$ 階矩陣，把 $A$ 看成複數域上的矩陣，如果 $\lambda_0$ 是 $A$ 的一個特徵值，$\alpha$ 是 $A$ 的屬於 $\lambda_0$ 的一個特徵向量，則 $\bar{\lambda}_0$ 也是 $A$ 的一個特徵值，$\bar{\alpha}$ 是 $A$ 的屬於 $\bar{\lambda}_0$ 的一個特徵向量，其中 $\bar{\alpha}$ 表示把 $\alpha$ 的每個分量取複數共軛得到的向量。</li>
+          <li>證明：數域 $K$ 上的 $n$ 階冪零矩陣的佔特徵值都是 0。</li>
+          <li>證明：數域 $K$ 上的 $n$ 階冪等矩陣一定有特徵值，並且它的特徵值是 1 或 0。</li>
+          <li>方陣 $A$ 如果滿足 $A^m=I$（$m$ 是某個正整數），則稱 $A$ 是<strong>周期矩陣</strong> <span class="en">(periodic matrix)</span>；使 $A^m=I$ 成立的最小正整數 $m$ 稱為 $A$ 的<strong>周期</strong>。證明：複數域上周期為 $m$ 的周期矩陣的特徵值都是 $m$ 次單位根 <span class="en">(roots of unity)</span>。</li>
+          <li>證明：方陣 $A$ 與 $A'$ 有相同的特徵多項式，從而它們有相同的特徵值。</li>
+          <li>設 $A$ 是數域 $K$ 上的一個可逆矩陣，證明：<span class="en-inline">Prove:</span>
+            <p>（1）如果 $A$ 有特徵值，則 $A$ 的特徵值不等於 0；</p>
+            <p>（2）如果 $\lambda_0$ 是 $A$ 的一個特徵值，則 $\lambda_0^{-1}$ 是 $A^{-1}$ 的一個特徵值。</p>
+          </li>
+          <li>證明：方陣 $A$ 的行列式等於零當且僅當 $A$ 有特徵值 0。</li>
+          <li>設 $A$ 是一個 $n$ 階正交矩陣，證明：<span class="en-inline">Let $A$ be an $n\times n$ orthogonal matrix. Prove:</span>
+            <p>（1）如果 $A$ 有特徵值，則 $A$ 的特徵值是 1 或 $-1$；</p>
+            <p>（2）如果 $n$ 是奇數，且 $|A|=1$，則 1 是 $A$ 的一個特徵值；</p>
+            <p>（3）如果 $|A|=-1$，則 $-1$ 是 $A$ 的一個特徵值。</p>
+          </li>
+          <li>設 $\lambda_0$ 是數域 $K$ 上 $n$ 階矩陣 $A$ 的一個特徵值，證明：<span class="en-inline">Prove:</span>
+            <p>（1）對任意 $k\in K$，有 $k\lambda_0$ 是矩陣 $kA$ 的一個特徵值；</p>
+            <p>（2）對任意正整數 $m$，有 $\lambda_0^m$ 是矩陣 $A^m$ 的一個特徵值；</p>
+            <p>（3）對於係數屬於 $K$ 的一元多項式 $f(x)=a_0+a_1x+\cdots+a_mx^m$，有 $f(\lambda_0)$ 是矩陣 $f(A)=a_0I+a_1A+\cdots+a_mA^m$ 的一個特徵值。</p>
+          </li>
+          <li>設 $A,B$ 分別是數域 $K$ 上 $s\times n$，$n\times s$ 矩陣，證明：$AB$ 與 $BA$ 有相同的非零特徵值。</li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch5-s2.html"><span class="dir">上一頁 previous</span>§2 矩陣的相似</a>
+        <a href="ch5-s4.html"><span class="dir">下一頁 next</span>§4 矩陣可對角化的條件</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

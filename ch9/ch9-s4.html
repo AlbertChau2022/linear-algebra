@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§4 酉空間 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch9.html">第九章</a>
+    <a href="ch9-s1.html">§1</a>
+    <a href="ch9-s2.html">§2</a>
+    <a href="ch9-s3.html">§3</a>
+    <a href="ch9-s4.html">§4</a>
+    <a href="ch9-s5.html">§5</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§4 酉空間</h2>
+    <div class="crumb">Unitary spaces</div>
+    <ul>
+      <li><a href="ch9.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch9-s3.html">§3 正交變換</a></li>
+      <li class="current"><a href="ch9-s4.html">§4 酉空間</a></li>
+      <li><a href="#ex94">習題 9.4 Exercises</a></li>
+      <li><a href="ch9-s5.html">§5 雙線性函數</a></li>
+      <li><a href="ch9-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§4 酉空間</h1>
+      <p class="page-subtitle">Unitary spaces <span class="en">（書頁 282–286）</span></p>
+
+      <h2 class="sec"><span class="tag tag-sikao">思考</span> 復數域上的內積：埃爾米特性 <span class="en">Inner products over $\mathbb{C}$: the Hermit property</span></h2>
+      <p>在復數域上的線性空間 $V$ 中，如何引進度量概念？關鍵是要引進內積的概念。能不能照搬實數域上線性空間的內積的定義？如果照搬，那麼對於 $\alpha\neq 0$，有</p>
+      <div class="eqno">$$(\mathrm{i}\alpha,\mathrm{i}\alpha)=\mathrm{i}^2(\alpha,\alpha)=-(\alpha,\alpha)&lt;0,\qquad (\mathrm{i}\alpha,\mathrm{i}\alpha)&gt;0,$$<span class="no"></span></div>
+      <p>這是矛盾的。修改的辦法是把對稱性用下述性質代替：</p>
+      <div class="eqno">$$(\alpha,\beta)=\overline{(\beta,\alpha)}.$$\tag{*}</div>
+      <p>這一性质称為<strong>埃爾米特特性</strong> <span class="en">(Hermitian property)</span>，於是</p>
+      <div class="eqno">$$(\mathrm{i}\alpha,\mathrm{i}\alpha)=\mathrm{i}(\alpha,\mathrm{i}\alpha)=\mathrm{i}\,\overline{(\mathrm{i}\alpha,\alpha)}=\mathrm{i}\,\overline{\mathrm{i}(\alpha,\alpha)}=\mathrm{i}\cdot(-\mathrm{i})(\alpha,\alpha)=(\alpha,\alpha)&gt;0,$$<span class="no"></span></div>
+      <p>這樣就沒有矛盾了。</p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 定義・長度・夾角 <span class="en">Definitions, length, angle</span></h2>
+      <div class="box definition">
+        <h3>定義 1 <span class="en">Definition 1</span></h3>
+        <p>復數域上行線性空間 $V$ 上的一個二元函數記作 $(\alpha,\beta)$，如果它滿足下述 4 條性質：$\forall\,\alpha,\beta,\gamma\in V$，$k\in\boldsymbol{C}$，有</p>
+        <p>$1^\circ$ $(\alpha,\beta)=\overline{(\beta,\alpha)}$（<strong>埃爾米特性</strong>）；<br>
+        $2^\circ$ $(\alpha+\gamma,\beta)=(\alpha,\beta)+(\gamma,\beta)$（線性性之一）；<br>
+        $3^\circ$ $(k\alpha,\beta)=k(\alpha,\beta)$（線性性之二）；<br>
+        $4^\circ$ $(\alpha,\alpha)$ 是非負實數，$(\alpha,\alpha)=0$ 當且僅當 $\alpha=0$（<strong>正定性</strong>），</p>
+        <p>則稱這個二元函數 $(\alpha,\beta)$ 是 $V$ 上的一個<strong>內積</strong>。復線性空間 $V$ 上如果指定了一個內積，則稱 $V$ 是<strong>酉空間</strong> <span class="en">(unitary space)</span>。</p>
+      </div>
+      <div class="box example">
+        <h3>例 1–3 <span class="en">Examples 1–3</span></h3>
+        <p><strong>例 1：</strong>$\boldsymbol{C}^n$ 中，對於任意 $X=(x_1,x_2,\cdots,x_n)$，$Y=(y_1,y_2,\cdots,y_n)$，規定</p>
+        <div class="eqno">$$(X,Y)\overset{\mathrm{def}}{=}x_1\overline{y_1}+x_2\overline{y_2}+\cdots+x_n\overline{y_n},\tag{1}$$<span class="no">(1)</span></div>
+        <p>容易驗證，$(X,Y)$ 是 $\boldsymbol{C}^n$ 上的一個內積，這個內積稱為 $\boldsymbol{C}^n$ 上的<strong>標準內積</strong> <span class="en">(standard inner product)</span>。$\boldsymbol{C}^n$ 裝備了這個標準內積，便成為一個酉空間。</p>
+        <p><strong>例 2：</strong>用 $\widetilde{C}[a,b]$ 表示區間 $[a,b]$ 上所有連續復值函數組成的線性空間，規定</p>
+        <div class="eqno">$$(f(x),g(x))\overset{\mathrm{def}}{=}\int_a^b f(x)\overline{g(x)}\mathrm{d}x,\tag{2}$$<span class="no">(2)</span></div>
+        <p>容易驗證，$(f(x),g(x))$ 是 $\widetilde{C}[a,b]$ 上的一個內積，此時 $\widetilde{C}[a,b]$ 成為一個酉空間。</p>
+        <p><strong>例 3：</strong>我們用 $A^*$ 表示矩陣 $A$ 中所有元素取共軛復數後再轉置（即 $\overline{A}'$）。在 $M_n(\boldsymbol{C})$ 中，規定</p>
+        <div class="eqno">$$(A,B)\overset{\mathrm{def}}{=}\mathrm{tr}(AB^*),\tag{3}$$<span class="no">(3)</span></div>
+        <p>容易驗證，$(A,B)$ 是 $M_n(\boldsymbol{C})$ 上的一個內積。此時 $M_n(\boldsymbol{C})$ 成為一個酉空間。</p>
+      </div>
+      <p>與實內積空間類似，酉空間 $V$ 中由於有了內積的概念，從而有長度、角度、正交、距離等度量概念。</p>
+      <div class="box definition">
+        <h3>定義 2 <span class="en">Definition 2</span></h3>
+        <p>非負實數 $\sqrt{(\alpha,\alpha)}$ 稱為向量 $\alpha$ 的<strong>長度</strong>，記作 $|\alpha|$（或者 $\|\alpha\|$）。顯然 $|0|=0$；當 $\alpha\neq 0$ 時，$|\alpha|&gt;0$。容易證明：</p>
+        <div class="eqno">$$|k\alpha|=|k||\alpha|,\qquad\forall\,\alpha\in V,\ k\in\boldsymbol{C}.\tag{4}$$<span class="no">(4)</span></div>
+      </div>
+      <div class="box theorem">
+        <h3>定理 1（Cauchy–Buniakowski 不等式） <span class="en">Theorem 1 (Cauchy–Buniakowski inequality)</span></h3>
+        <p><strong>在酉空間 $V$ 中，對於任意向量 $\alpha,\beta$，有</strong></p>
+        <div class="eqno">$$|(\alpha,\beta)|\leqslant|\alpha||\beta|,\tag{5}$$<span class="no">(5)</span></div>
+        <p><strong>等號成立當且僅當 $\alpha,\beta$ 線性相關。</strong></p>
+      </div>
+      <p><strong>證明：</strong>當 $\alpha,\beta$ 線性相關時，與實內積空間的情形一樣，可證出 $|(\alpha,\beta)|=|\alpha||\beta|$。如果 $\alpha,\beta$ 線性無關，則對任意復數 $t$，有 $\alpha+t\beta\neq 0$，從而</p>
+      <div class="eqno">$$0&lt;|\alpha+t\beta|^2=|\alpha|^2+\overline{t(\alpha,\beta)}+t(\beta,\alpha)+t\bar t|\beta|^2.\tag{6}$$<span class="no">(6)</span></div>
+      <p>特別地，取 $t=-\dfrac{(\alpha,\beta)}{|\beta|^2}$，代入 (6) 式得</p>
+      <div class="eqno">$$0&lt;|\alpha|^2-\frac{|(\alpha,\beta)|^2}{|\beta|^2}-\frac{|(\alpha,\beta)|^2}{|\beta|^2}+\frac{|(\alpha,\beta)|^2}{|\beta|^2}=|\alpha|^2-\frac{|(\alpha,\beta)|^2}{|\beta|^2},$$<span class="no"></span></div>
+      <p>由此得出，$|(\alpha,\beta)|&lt;|\alpha||\beta|$。$\blacksquare$</p>
+      <div class="box definition">
+        <h3>定義 3・4 <span class="en">Definitions 3–4</span></h3>
+        <p><strong>定義 3：</strong>酉空間 $V$ 中，兩個非零向量 $\alpha,\beta$ 的<strong>夾角</strong> $\langle\alpha,\beta\rangle$ 規定為</p>
+        <div class="eqno">$$\langle\alpha,\beta\rangle\overset{\mathrm{def}}{=}\arccos\frac{|(\alpha,\beta)|}{|\alpha||\beta|},\tag{7}$$<span class="no">(7)</span></div>
+        <p>於是 $0\leqslant\langle\alpha,\beta\rangle\leqslant\dfrac{\pi}{2}$。從 (7) 式得出，$\langle\alpha,\beta\rangle=\dfrac{\pi}{2}\iff(\alpha,\beta)=0。</p>
+        <p><strong>定義 4：</strong>在酉空間 $V$ 中，如果 $(\alpha,\beta)=0$，則稱 $\alpha$ 與 $\beta$ <strong>正交</strong>，記作 $\alpha\perp\beta$。</p>
+      </div>
+      <p>與實內積空間一樣，我們可以證明在酉空間中，有三角形不等式和勾股定理。我們可以定義兩個向量 $\alpha,\beta$ 的<strong>距離</strong> <span class="en">(distance)</span> $d(\alpha,\beta)\overset{\mathrm{def}}{=}|\alpha-\beta|$。</p>
+      <p>與實內積空間一樣，在酉空間 $V$ 中，有正交向量組的概念，並且可以證明：正交向量組一定線性無關。從而<strong>正交基</strong>、<strong>標準正交基</strong>的概念，利用施密特正交化和單位化，可以把 $V$ 的一個基變成與它等價的標準正交基。</p>
+      <p>$n$ 維酉空間 $V$ 中，向量組 $\eta_1,\eta_2,\cdots,\eta_n$ 是 $V$ 的一個標準正交基當且僅當</p>
+      <div class="eqno">$$(\eta_i,\eta_j)=\delta_{ij},\qquad i,j=1,2,\cdots,n.\tag{8}$$<span class="no">(8)</span></div>
+      <p>利用標準正交基 $\eta_1,\eta_2,\cdots,\eta_n$，容易計算向量的內積。設 $\alpha,\beta$ 在 $\eta_1,\eta_2,\cdots,\eta_n$ 下的坐標分別是 $X=(x_1,x_2,\cdots,x_n)'$，$Y=(y_1,y_2,\cdots,y_n)'$，則</p>
+      <div class="eqno">$$\begin{aligned}(\alpha,\beta)&=\Big(\sum_{i=1}^n x_i\eta_i,\ \sum_{j=1}^n y_j\eta_j\Big)=\sum_{i=1}^n\sum_{j=1}^n x_i\overline{y_j}(\eta_i,\eta_j)\\ &=\sum_{i=1}^n x_i\overline{y_i}=Y^*X.\end{aligned}\tag{9}$$<span class="no">(9)</span></div>
+      <p>利用標準正交基，向量坐標的分量可以用內積表達。設 $\alpha$ 在標準正交基 $\eta_1,\eta_2,\cdots,\eta_n$ 下的坐標是 $(x_1,x_2,\cdots,x_n)'$，則 $\alpha=\sum\limits_{i=1}^n x_i\eta_i$。兩邊用 $\eta_j$ 作內積，得</p>
+      <div class="eqno">$$(\alpha,\eta_j)=\sum_{i=1}^n x_i(\eta_i,\eta_j)=x_j,$$<span class="no"></span></div>
+      <p>因此</p>
+      <div class="eqno">$$\alpha=\sum_{i=1}^n(\alpha,\eta_i)\eta_i.\tag{10}$$<span class="no">(10)</span></div>
+      <p>(10) 式稱為 $\alpha$ 的<strong>傅立葉展開</strong>，其中每個係數 $(\alpha,\eta_i)$ 稱為 $\alpha$ 的<strong>傅立葉係數</strong>。</p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 酉矩陣・酉變換・埃爾米特矩陣 <span class="en">Unitary matrices, unitary transformations, Hermit matrices</span></h2>
+      <p>$n$ 維酉空間 $V$ 中，設 $\eta_1,\eta_2,\cdots,\eta_n$ 是 $V$ 的一個標準正交基，向量組 $\beta_1,\beta_2,\cdots,\beta_n$ 滿足</p>
+      <div class="eqno">$$(\beta_1,\beta_2,\cdots,\beta_n)=(\eta_1,\eta_2,\cdots,\eta_n)P,\tag{11}$$<span class="no">(11)</span></div>
+      <p>則 $\beta_i$ 在標準正交基下的坐標是 $P$ 的第 $i$ 列 $X_i$，$i=1,2,\cdots,n$，於是</p>
+      <div class="eqno">$$\begin{aligned}\beta_1,\beta_2,\cdots,\beta_n\ \text{是標準正交基}&\iff(\beta_i,\beta_j)=\delta_{ij}\iff X_j^*X_i=\delta_{ij}\\ &\iff\begin{bmatrix}X_1^*X_1&\cdots&X_1^*X_n\\ \vdots&&\vdots\\ X_n^*X_1&\cdots&X_n^*X_n\end{bmatrix}=I\iff P^*P=I.\end{aligned}\tag{12}$$<span class="no">(12)</span></div>
+      <div class="box definition">
+        <h3>定義 5 <span class="en">Definition 5</span></h3>
+        <p>復數域上 $n$ 級矩陣 $P$ 如果滿足</p>
+        <div class="eqno">$$P^*P=I,$$\tag{*}</div>
+        <p>則稱 $P$ 是<strong>酉矩陣</strong> <span class="en">(unitary matrix)</span>。從定義 5 得出</p>
+        <div class="eqno">$$n\ \text{級復矩陣}\ P\ \text{是酉矩陣}\iff P^*P=I\iff P\ \text{可逆且}\ P^{-1}=P^*\iff PP^*=I.$$<span class="no"></span></div>
+      </div>
+      <p>上面的討論表明，$n$ 維酉空間 $V$ 中，標準正交基到標準正交基的過渡矩陣是酉矩陣。反之，如果向量組 $\beta_1,\beta_2,\cdots,\beta_n$ 滿足 (11) 式，且 $P$ 是酉矩陣，則 $\beta_1,\beta_2,\cdots,\beta_n$ 是 $V$ 的一個標準正交基。</p>
+      <p>與實內積空間的情形一樣，酉空間有<strong>同構</strong>的概念，並且同樣可以證明：兩個有限維酉空間同構的充分必要條件是它們的維數相同。</p>
+      <p>與實內積空間的情形一樣，酉空間中有正交補的概念，並且同樣可以證明：$n$ 維酉空間 $V$ 等於它的任一子空間 $U$ 與 $U^{\perp}$ 的直和：$V=U\oplus U^{\perp}$。從而在 $n$ 維酉空間 $V$ 中，有 $V$ 在 $U$ 上的正交投影、向量 $\alpha$ 在 $U$ 上的正交投影等概念，並且同樣可以證明：$\alpha_1\in U$ 是 $\alpha$ 在 $U$ 上的正交投影當且僅當</p>
+      <div class="eqno">$$d(\alpha,\alpha_1)\leqslant d(\alpha,\gamma),\qquad\forall\,\gamma\in U.\tag{13}$$<span class="no">(13)</span></div>
+      <p>類似於實內積空間上的正交變換，在酉空間中是<strong>酉變換</strong>。</p>
+      <div class="box definition">
+        <h3>定義 6 <span class="en">Definition 6</span></h3>
+        <p>酉空間 $V$ 到自身的滿射 $A$ 如果保持內積不變，即</p>
+        <div class="eqno">$$(A\alpha,A\beta)=(\alpha,\beta),\qquad\forall\,\alpha,\beta\in V,$$<span class="no"></span></div>
+        <p>則稱 $A$ 是 $V$ 上做的一個<strong>酉變換</strong> <span class="en">(unitary transformation)</span>。</p>
+      </div>
+      <p>與正交變換的情形一樣，可以證明：</p>
+      <div class="box theorem">
+        <h3>命題 2・3 <span class="en">Propositions 2–3</span></h3>
+        <p><strong>命題 2：</strong>酉空間 $V$ 上的酉變換一定是線性變換，並且是單射，從而是可逆的。</p>
+        <p>於是，酉空間 $V$ 上的變換 $A$ 是酉變換當且僅當 $A$ 是 $V$ 到自身的一個同構映射，從而酉變換的逆變換還是酉變換；酉變換的乘積還是酉變換。</p>
+        <p><strong>命題 3：</strong>$n$ 維酉空間 $V$ 上的線性變換 $A$ 是酉變換</p>
+        <div class="eqno">$$\iff A\ \text{把}\ V\ \text{的標準正交基映成標準正交基}\iff A\ \text{在}\ V\ \text{的標準正交基下的矩陣是酉矩陣}.$$<span class="no"></span></div>
+      </div>
+      <p>與實對稱矩陣相類似，復數域上有<strong>埃爾米特矩陣</strong> <span class="en">(Hermitian matrix)</span>：滿足 $A^*=A$ 的矩陣，它的特徵值皆為實數，並且屬於不同特徵值的特徵向量兩兩正交。習題 9.4 中安排了相關練習。</p>
+
+      <h2 class="sec" id="ex94">習題 9.4</h2>
+      <div class="exercise">
+        <ol>
+          <li>在酉空間 $\boldsymbol{C}^3$（指定標準內積）中，設<br>
+            $$\alpha=(1,-1,1),\qquad \beta=(1,0,\mathrm{i}),$$<span class="en-inline">In $\boldsymbol{C}^3$ with the standard inner product let $\alpha=(1,-1,1)$, $\beta=(1,0,\mathrm{i})$.</span><br>
+            求 $|\alpha|$，$|\beta|$，$\alpha$ 與 $\beta$ 的夾角 $\langle\alpha,\beta\rangle$。<br><span class="en-inline">Compute $|\alpha|$, $|\beta|$ and the angle $\langle\alpha,\beta\rangle$.</span></li>
+          <li>在酉空間 $\boldsymbol{C}^2$（指定標準內積）中，設<br>
+            $$\alpha_1=(1,-1),\qquad \alpha_2=(1,\mathrm{i}),$$<span class="en-inline">In $\boldsymbol{C}^2$ with the standard inner product let $\alpha_1=(1,-1)$, $\alpha_2=(1,\mathrm{i})$.</span><br>
+            求與 $\alpha_1,\alpha_2$ 等價的一個標準正交基 $\eta_1,\eta_2$。<br><span class="en-inline">Find an equivalent standard orthonormal basis $\eta_1,\eta_2$.</span></li>
+          <li>在酉空間 $\boldsymbol{C}^3$（指定標準內積）中，設<br>
+            $$\alpha_1=(1,-1,1),\qquad \alpha_2=(1,0,\mathrm{i}),$$<span class="en-inline">Same vectors as above; now find an orthogonal (not orthonormal) system.</span><br>
+            求與 $\alpha_1,\alpha_2$ 等價的一個正交向量組 $\beta_1,\beta_2$。<br><span class="en-inline">Find an orthogonal vector system $\beta_1,\beta_2$ equivalent to $\alpha_1,\alpha_2$.</span></li>
+          <li>寫出 1 級酉矩陣的形式。<br><span class="en-inline">Write down the form of $1\times1$ unitary matrices.</span></li>
+          <li>證明：酉矩陣的行列式的模為 $1$。<br><span class="en-inline">Prove that the determinant of a unitary matrix has modulus $1$.</span></li>
+          <li>證明：酉變換的特徵值的模為 $1$。<br><span class="en-inline">Prove that eigenvalues of a unitary transformation have modulus $1$.</span></li>
+          <li>$n$ 級復矩陣 $A$ 如果滿足<br>
+            $$A^*=A,$$<span class="en-inline">A complex matrix with $A^*=A$.</span><br>
+            則稱 $A$ 是<strong>埃爾米特（Hermit）矩陣</strong>（或者<strong>自伴矩陣</strong> <span class="en">(self-adjoint matrix)</span>），寫出 2 級 Hermit 矩陣的形式。<br><span class="en-inline">Write down the form of $2\times2$ Hermitian matrices.</span></li>
+          <li>*酉空間 $V$ 上的線性變換 $A$ 如果滿足<br>
+            $$(A\alpha,\beta)=(\alpha,A\beta),\qquad\forall\,\alpha,\beta\in V,$$<span class="en-inline">A transformation with $(A\alpha,\beta)=(\alpha,A\beta)$ for all $\alpha,\beta$.</span><br>
+            則稱 $A$ 是<strong>埃爾米特（Hermit）變換</strong>（或者<strong>自伴變換</strong> <span class="en">(self-adjoint transformation)</span>）。證明：$n$ 維酉空間 $V$ 上的線性變換 $A$ 是 Hermit 變換當且僅當 $A$ 在 $V$ 的標準正交基下的矩陣是 Hermit 矩陣。<br><span class="en-inline">Prove: $A$ is Hermitian iff its matrix in an orthonormal basis is Hermitian.</span></li>
+          <li>*證明：酉空間 $V$ 上的 Hermit 變換 $A$ 的特徵值一定是實數。<br><span class="en-inline">Prove: eigenvalues of a Hermitian transformation are real.</span></li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch9-s3.html"><span class="dir">上一章 previous</span>§3 正交變換</a>
+        <a href="ch9-s5.html"><span class="dir">下一頁 next</span>§5 雙線性函數</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

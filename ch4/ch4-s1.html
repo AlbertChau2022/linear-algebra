@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§1 矩陣的運算 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch4.html">第四章</a>
+    <a href="ch4-s1.html">§1</a>
+    <a href="ch4-s2.html">§2</a>
+    <a href="ch4-s3.html">§3</a>
+    <a href="ch4-s4.html">§4</a>
+    <a href="ch4-s5.html">§5</a>
+    <a href="ch4-s6.html">§6</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§1 矩陣的運算</h2>
+    <div class="crumb">Matrix operations</div>
+    <ul>
+      <li><a href="ch4.html">章導讀 Chapter opening</a></li>
+      <li class="current"><a href="ch4-s1.html">§1 矩陣的運算</a></li>
+      <li><a href="#ex41">習題 4.1 Exercises</a></li>
+      <li><a href="ch4-s2.html">§2 特殊矩陣</a></li>
+      <li><a href="ch4-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§1 矩陣的運算</h1>
+      <p class="page-subtitle">Matrix operations <span class="en">（書頁 119–131）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 加法與數量乘法 <span class="en">Addition and scalar multiplication</span></h2>
+      <p>章首例 2 中，某公司三個商場 9 月份、10 月份銷售四種家用電產品的金額分別用矩陣 $A=(a_{ij})$，$B=(b_{ij})$ 表示，則這兩個月的銷售金額的和可用下述矩陣 $C$ 表示：</p>
+      <div class="eqno">
+        <div>$$C=\begin{bmatrix} a_{11}+b_{11}&a_{12}+b_{12}&a_{13}+b_{13}&a_{14}+b_{14}\\ a_{21}+b_{21}&a_{22}+b_{22}&a_{23}+b_{23}&a_{24}+b_{24}\\ a_{31}+b_{31}&a_{32}+b_{32}&a_{33}+b_{33}&a_{34}+b_{34}\end{bmatrix}.\tag{1}$$</div>
+      </div>
+      <p>從問題的實際意義很自然地定義矩陣的<strong>和</strong>。又若 11 月份的銷售金額比 9 月份同步增長 10%，則 11 月份的銷售金額可用 $1.1A$ 表示，這引出<strong>數量乘積</strong> <span class="en">(scalar product)</span>。</p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 定義與運算法則 <span class="en">Definition and the eight rules</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 1</span> <span class="en">Definition 1</span></div>
+        <p>設 $A=(a_{ij})$，$B=(b_{ij})$ 都是數域 $K$ 上 $s\times n$ 矩陣，令 $C=(a_{ij}+b_{ij})_{s\times n}$，則稱矩陣 $C$ 是矩陣 $A$ 與 $B$ 的<strong>和</strong>，記作</p>
+        $$C=A+B; \tag{2}$$
+        <p>設 $k\in K$，令 $M=(ka_{ij})_{s\times n}$，則稱矩陣 $M$ 是 $k$ 與矩陣 $A$ 的<strong>數量乘積</strong>，記作</p>
+        $$M=kA. \tag{3}$$
+      </div>
+      <p>容易直接驗證，矩陣的加法與數量乘法滿足下述 8 條運算法則：對於數域 $K$ 上任意 $s\times n$ 矩陣 $A,B,C$，以及任意 $k,l\in K$，有</p>
+      <ul>
+        <li>1° $A+B=B+A$（加法交換律）；</li>
+        <li>2° $(A+B)+C=A+(B+C)$（加法結合律）；</li>
+        <li>3° <strong>零矩陣</strong> <span class="en">(zero matrix)</span> $0$ 使得 $A+0=0+A=A$；</li>
+        <li>4° 設 $A=(a_{ij})$，矩陣 $(-a_{ij})$ 稱為 $A$ 的<strong>負矩陣</strong> <span class="en">(negative matrix)</span>，記作 $-A$，有 $A+(-A)=(-A)+A=0$；</li>
+        <li>5° $1A=A$；</li>
+        <li>6° $(kl)A=k(lA)$；</li>
+        <li>7° $(k+l)A=kA+lA$；</li>
+        <li>8° $k(A+B)=kA+kB$。</li>
+      </ul>
+      <p>利用負矩陣的概念，可以定義矩陣的<strong>減法</strong>如下：</p>
+      $$A-B\stackrel{\text{def}}{=}A+(-B). \tag{4}$$
+
+      <h2 class="sec">矩陣的乘法 <span class="en">Matrix multiplication</span></h2>
+      <p>章首例 3 中，轉角為 $\theta$ 的旋轉 $\sigma$ 用矩陣 $A=\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}$ 表示；轉角為 $\varphi$ 的旋轉 $\tau$ 用矩陣 $B$ 表示。繼相作旋轉 $\tau$ 與 $\sigma$，其總效果是作了轉角為 $\theta+\varphi$ 的旋轉，用矩陣 $C=\begin{bmatrix}\cos(\theta+\varphi)&-\sin(\theta+\varphi)\\ \sin(\theta+\varphi)&\cos(\theta+\varphi)\end{bmatrix}$ 表示。我們把 $C$ 稱為 $A$ 與 $B$ 的<strong>乘積</strong>。利用兩角和的餘弦、正弦公式比較元素，可以得到：</p>
+      <div class="eqno">
+        <div>$$\begin{aligned} C(1;1)&=A(1;1)B(1;1)+A(1;2)B(2;1),\\ C(1;2)&=A(1;1)B(1;2)+A(1;2)B(2;2),\\ C(2;1)&=A(2;1)B(1;1)+A(2;2)B(2;1),\\ C(2;2)&=A(2;1)B(1;2)+A(2;2)B(2;2),\end{aligned}\tag{5}$$</div>
+      </div>
+      <p>即 $C$ 的 $(1,1)$ 元等於 $A$ 的第 1 行與 $B$ 的第 1 列的對應元素的乘積之和，等等。從旋轉這個例子受到啟發，給出定義：</p>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 2</span> <span class="en">Definition 2</span></div>
+        <p>設 $A=(a_{ij})_{s\times n}$，$B=(b_{ij})_{n\times m}$，令 $C=(c_{ij})_{s\times m}$，其中</p>
+        $$c_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{in}b_{nj}=\sum_{k=1}^{n}a_{ik}b_{kj},\quad i=1,2,\cdots,s,\ j=1,2,\cdots,m, \tag{6}$$
+        <p>則稱矩陣 $C$ 為矩陣 $A$ 與 $B$ 的<strong>乘積</strong> <span class="en">(product)</span>，記作 $C=AB$。</p>
+      </div>
+      <p>從定義 2 看出，矩陣的乘法有以下幾個要點：</p>
+      <ul>
+        <li>1° 只有<strong>左矩陣的列數與右矩陣的行數相同</strong>的兩個矩陣才能相乘；</li>
+        <li>2° 乘積矩陣的 $(i,j)$ 元等於左矩陣的第 $i$ 行與右矩陣的第 $j$ 列的對應元素的乘積之和，即 $(AB)(i;j)=\sum_{k=1}^{n}[A(i;k)][B(k;j)]$；</li>
+        <li>3° 乘積矩陣的行數等於左矩陣的行數，乘積矩陣的列數等於右矩陣的列數。</li>
+      </ul>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> 例 1、例 2：乘法計算 <span class="en">Examples 1–2</span></h2>
+      <div class="box example">
+        <div class="box-title">例 1</div>
+        <p>設 $A=\begin{bmatrix}1&-2\\ 0&3\\ -1&2\end{bmatrix}$，$B=\begin{bmatrix}4&5\\ 6&7\end{bmatrix}$，求 $AB$。</p>
+        <p><strong>解：</strong>$AB=\begin{bmatrix} 1\times4+(-2)\times6 & 1\times5+(-2)\times7\\ 0\times4+3\times6 & 0\times5+3\times7\\ (-1)\times4+2\times6 & (-1)\times5+2\times7\end{bmatrix}=\begin{bmatrix} -8&-9\\ 18&21\\ 8&9\end{bmatrix}.$</p>
+      </div>
+      <div class="box example">
+        <div class="box-title">例 2</div>
+        <p>矩陣 $A,B$ 如同例 1 所給，設 $C=\begin{bmatrix}0&1\\ -1&0\end{bmatrix}$，求 $BC$，$A(BC)$，$(AB)C$。</p>
+        <p><strong>解：</strong>$BC=\begin{bmatrix}4&5\\ 6&7\end{bmatrix}\begin{bmatrix}0&1\\ -1&0\end{bmatrix}=\begin{bmatrix}-5&4\\ -7&6\end{bmatrix}$；</p>
+        $$A(BC)=\begin{bmatrix}1&-2\\0&3\\-1&2\end{bmatrix}\begin{bmatrix}-5&4\\-7&6\end{bmatrix}=\begin{bmatrix}9&-8\\-21&18\\-9&8\end{bmatrix};$$
+        $$(AB)C=\begin{bmatrix}-8&-9\\18&21\\8&9\end{bmatrix}\begin{bmatrix}0&1\\-1&0\end{bmatrix}=\begin{bmatrix}9&-8\\-21&18\\-9&8\end{bmatrix}.$$
+        <p>從例 2 看出，$A(BC)=(AB)C$。這對一般情形也是正確的，即<strong>結合律</strong> <span class="en">(associative law)</span>：$(AB)C=A(BC)$。</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-pingzhu">評註</span> 不適合交換律、不適合消去律 <span class="en">No commutativity, no cancellation</span></h2>
+      <p>從例 1 看到，$A$ 與 $B$ 可以做乘法，但是 $B$ 與 $A$ 不能做乘法。這說明<strong>矩陣的乘法不適合交換律</strong>。即使 $A$ 與 $B$ 可以做乘法，$B$ 與 $A$ 也可以做乘法，但是也有可能 $AB\neq BA$。例如：</p>
+      <div class="box example">
+        <div class="box-title">例 3、例 4</div>
+        <p><strong>例 3：</strong>設 $A=(1,1,1)$，$B=\begin{bmatrix}1\\1\\1\end{bmatrix}$，求 $AB$ 與 $BA$。</p>
+        <p><strong>解：</strong>$AB=(1,1,1)\begin{bmatrix}1\\1\\1\end{bmatrix}=(3)$，而 $BA=\begin{bmatrix}1\\1\\1\end{bmatrix}(1,1,1)=\begin{bmatrix}1&1&1\\1&1&1\\1&1&1\end{bmatrix}$。兩者相差甚遠！</p>
+        <p><strong>例 4：</strong>設 $A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$，$B=\begin{bmatrix}0&0\\0&1\end{bmatrix}$，求 $AB$ 與 $BA$。</p>
+        <p><strong>解：</strong>$AB=\begin{bmatrix}0&1\\0&0\end{bmatrix}\begin{bmatrix}0&0\\0&1\end{bmatrix}=\begin{bmatrix}0&1\\0&0\end{bmatrix}$，$BA=\begin{bmatrix}0&0\\0&1\end{bmatrix}\begin{bmatrix}0&1\\0&0\end{bmatrix}=\begin{bmatrix}0&0\\0&0\end{bmatrix}$。</p>
+        <p><strong>注：</strong>從例 4 還可以看到一個奇怪的現象：$B\neq 0$，$A\neq 0$，但是 $BA=0$。這說明，從 $BA=0$ <strong>不能推出</strong> $B=0$ 或 $A=0$。 likewise，從例 5（見下）看到，$AC=BC$，但是 $A\neq B$，這說明<strong>矩陣的乘法不適合消去律</strong>：從 $AC=BC$ 且 $C\neq 0$，不能推出 $A=B$。</p>
+      </div>
+      <p><strong>2° 分配律</strong> <span class="en">(distributive law)</span>：矩陣的乘法適合左分配律 $A(B+C)=AB+AC$，也適合右分配律 $(B+C)D=BD+CD$。<strong>3° 單位矩陣</strong> <span class="en">(identity matrix)</span>：主對角線上元素都是 1，其餘元素都是 0 的 $n$ 階矩陣記作 $I_n$（簡記 $I$），有</p>
+      $$I_sA_{s\times n}=A_{s\times n},\qquad A_{s\times n}I_n=A_{s\times n}. \tag{7}$$
+      <p><strong>4° 數量乘法與乘法的關係</strong>：$k(AB)=(kA)B=A(kB)$。</p>
+      <p>主對角線上元素是同一個數 $k$，其餘元素全為 0 的 $n$ 階矩陣稱為<strong>數量矩陣</strong> <span class="en">(scalar matrix)</span> $kI$，且 $(kI)(lI)=(kl)I$，$(kI)A=kA=A(kI)$。這說明：<strong>數量矩陣與任一同級矩陣可交換</strong>。</p>
+
+      <h2 class="sec">矩陣的冪、線性方程組的矩陣形式 <span class="en">Powers of a matrix; matrix form of a linear system</span></h2>
+      <p>設 $A$ 是一個 $n$ 階矩陣。因為矩陣的乘法適合結合律，所以 $\underbrace{A\cdot A\cdots A}_{m\text{個}}$ 表示惟一的一個矩陣，把它記作 $A^m$，並規定</p>
+      $$A^m\stackrel{\text{def}}{=}\underbrace{A\cdot A\cdot\cdots\cdot A}_{m\text{個}},\qquad A^0=I.$$
+      <p>$n$ 階矩陣的冪適合：$A^kA^l=A^{k+l}$，$(A^k)^l=A^{kl}$。<strong>注意：</strong>由於矩陣的乘法不適合交換律，一般 $(AB)^k\neq A^kB^k$；但是如果 $A$ 與 $B$ <strong>可交換</strong> <span class="en">(commute)</span>（即 $AB=BA$），則 $(AB)^k=A^kB^k$。</p>
+      <p>根據矩陣乘法的定義，我們可以把線性方程組</p>
+      <div class="eqno">
+        <div>$$\begin{cases} a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\ a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\ \cdots\cdots\cdots\cdots\\ a_{s1}x_1+a_{s2}x_2+\cdots+a_{sn}x_n=b_s\end{cases}\tag{8}$$</div>
+      </div>
+      <p>寫成</p>
+      <div class="eqno">
+        <div>$$\begin{bmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ a_{21}&a_{22}&\cdots&a_{2n}\\ \vdots&\vdots&&\vdots\\ a_{s1}&a_{s2}&\cdots&a_{sn}\end{bmatrix}\begin{bmatrix}x_1\\x_2\\ \vdots\\ x_n\end{bmatrix}=\begin{bmatrix}b_1\\b_2\\ \vdots\\ b_s\end{bmatrix}.\tag{9}$$</div>
+      </div>
+      <p>用 $A$ 表示係數矩陣，$X$ 表示未知量構成的列向量，$\beta$ 表示常數項構成的列向量，則 (9) 式可寫成</p>
+      $$AX=\beta.\tag{10}$$
+      <p>這表明線性方程組有非常簡潔的形式 (10)。特別地，齊次線性方程組簡潔形式為 $AX=0$。於是，列向量 $\eta$ 是齊次線性方程組 $AX=0$ 的解當且僅當 $A\eta=0$。這個結論在今後經常用到。</p>
+      <p>在第三章 §1 中我們把 $A$ 記作 $A=(\alpha_1,\alpha_2,\cdots,\alpha_n)$（列向量組），此时把 (10) 式寫成</p>
+      $$AX=x_1\alpha_1+x_2\alpha_2+\cdots+x_n\alpha_n.\tag{11}$$
+      <p>一般地，設 $s\times n$ 矩陣 $A=(a_{ij})$ 的列向量組為 $\alpha_1,\cdots,\alpha_n$，設 $n\times m$ 矩陣 $B=(b_{ij})$，則</p>
+      $$AB=(\alpha_1,\cdots,\alpha_n)\begin{bmatrix}b_{11}&b_{12}&\cdots&b_{1m}\\ b_{21}&b_{22}&\cdots&b_{2m}\\ \vdots&\vdots&&\vdots\\ b_{n1}&b_{n2}&\cdots&b_{nm}\end{bmatrix}=(b_{11}\alpha_1+\cdots+b_{n1}\alpha_n,\ \cdots,\ b_{1m}\alpha_1+\cdots+b_{nm}\alpha_n). \tag{12}$$
+      <p>(12) 式表明：做矩陣乘法時，可以把左矩陣的列向量組分別與右矩陣的各列對應元素的乘積之和作為乘積矩陣的各列。類似地，設 $B$ 的行向量組為 $\gamma_1,\cdots,\gamma_n$，則</p>
+      $$AB=\begin{bmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ \vdots&\vdots&&\vdots\\ a_{s1}&a_{s2}&\cdots&a_{sn}\end{bmatrix}\begin{bmatrix}\gamma_1\\ \gamma_2\\ \vdots\\ \gamma_n\end{bmatrix}=\begin{bmatrix}a_{11}\gamma_1+\cdots+a_{1n}\gamma_n\\ \vdots\\ a_{s1}\gamma_1+\cdots+a_{sn}\gamma_n\end{bmatrix}. \tag{13}$$
+      <p>(13) 式表明：乘積矩陣的各行是左矩陣各元素與右矩陣行向量組的線性組合。</p>
+
+      <h2 class="sec">轉置的運算法則 <span class="en">Transpose rules</span></h2>
+      <p>在例 1 中，我們計算了 $AB$。現在來計算 $(AB)'$ 以及 $B'A'$，發現它們相等！一般地，矩陣的加法、數量乘法、乘法三種運算與矩陣的<strong>轉置</strong> <span class="en">(transpose)</span>的關係如下：</p>
+      <ul>
+        <li>1° $(A+B)'=A'+B'$；</li>
+        <li>2° $(kA)'=kA'$；</li>
+        <li>3° $(AB)'=B'A'$。</li>
+      </ul>
+      <p><strong>證明（3°）：</strong>設 $A=(a_{ij})_{s\times n}$，$B=(b_{ij})_{n\times m}$。$(AB)'$ 與 $B'A'$ 都是 $m\times s$ 矩陣。由於</p>
+      $$ (AB)'(i;j)=(AB)(j;i)=\sum_{k=1}^{n}a_{jk}b_{ki}=\sum_{k=1}^{n}b_{ki}a_{jk}=\sum_{k=1}^{n}B'(i;k)A'(k;j)=(B'A')(i;j),$$
+      <p>因此 $(AB)'=B'A'$。$\blacksquare$ 顯然，$(A')'=A$。</p>
+
+      <h2 class="sec" id="ex41">習題 4.1</h2>
+      <div class="exercise">
+        <ol>
+          <li>設 $A=\begin{bmatrix}\lambda&0&0\\0&\lambda&0\\0&0&\lambda\end{bmatrix}$，$B=\begin{bmatrix}0&1&0\\0&0&1\\0&0&0\end{bmatrix}$，求 $A+B$。</li>
+          <li>設 $I=\begin{bmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{bmatrix}$，$J=\begin{bmatrix}1&1&1&1\\1&1&1&1\\1&1&1&1\\1&1&1&1\end{bmatrix}$，求 $(r-\lambda)I+\lambda J$。</li>
+          <li>設 $I$ 是 $n$ 階單位矩陣，$J$ 是元素全為 1 的 $n$ 階矩陣。設 $M=\begin{bmatrix}k&\lambda&\lambda&\cdots&\lambda\\ \lambda&k&\lambda&\cdots&\lambda\\ \vdots&\vdots&\vdots&&\vdots\\ \lambda&\lambda&\lambda&\cdots&k\end{bmatrix}_{n\times n}$，把 $M$ 表示成 $xI+yJ$ 的形式，其中 $x,y$ 是待定係數。</li>
+          <li>計算（matrix products）：
+            <p class="flow">(1)&nbsp; $\begin{bmatrix}7&-1\\-2&5\\3&-4\end{bmatrix}\begin{bmatrix}1&4\\-5&2\end{bmatrix}$;&nbsp; (2)&nbsp; $\begin{bmatrix}0&2\\0&3\end{bmatrix}\begin{bmatrix}1&1\\0&0\end{bmatrix}$;&nbsp; (3)&nbsp; $\begin{bmatrix}1&1\\0&0\end{bmatrix}\begin{bmatrix}0&2\\0&3\end{bmatrix}$;&nbsp; (4)&nbsp; $(4,7,9)\begin{bmatrix}1\\1\\1\end{bmatrix}$;</p>
+            <p class="flow">(5)&nbsp; $\begin{bmatrix}1\\1\\1\end{bmatrix}(4,7,9)$;&nbsp; (6)&nbsp; $\begin{bmatrix}a_1&a_2&a_3\\ b_1&b_2&b_3\\ c_1&c_2&c_3\end{bmatrix}\begin{bmatrix}1\\1\\1\end{bmatrix}$;&nbsp; (7)&nbsp; $(1,1,1)\begin{bmatrix}a_1&a_2&a_3\\ b_1&b_2&b_3\\ c_1&c_2&c_3\end{bmatrix}$;&nbsp; (8)&nbsp; $\begin{bmatrix}d_1&0&0\\0&d_2&0\\0&0&d_3\end{bmatrix}\begin{bmatrix}a_1&a_2&a_3\\ b_1&b_2&b_3\\ c_1&c_2&c_3\end{bmatrix}$;</p>
+            <p class="flow">(9)&nbsp; $\begin{bmatrix}a_1&a_2&a_3\\ b_1&b_2&b_3\\ c_1&c_2&c_3\end{bmatrix}\begin{bmatrix}d_1&0&0\\0&d_2&0\\0&0&d_3\end{bmatrix}$;&nbsp; (10)&nbsp; $\begin{bmatrix}1&2&3\\0&4&5\\0&0&6\end{bmatrix}\begin{bmatrix}7&8&9\\0&10&11\\0&0&12\end{bmatrix}$;</p>
+            <p class="flow">(11)&nbsp; $\begin{bmatrix}1&0&0\\ k&1&0\\ 0&0&1\end{bmatrix}\begin{bmatrix}a_1&a_2&a_3&a_4\\ b_1&b_2&b_3&b_4\\ c_1&c_2&c_3&c_4\end{bmatrix}$;&nbsp; (12)&nbsp; $\begin{bmatrix}a_1&a_2&a_3\\ b_1&b_2&b_3\\ c_1&c_2&c_3\end{bmatrix}\begin{bmatrix}1&0&0\\ k&1&0\\ 0&0&1\end{bmatrix}$;</p>
+            <p class="flow">(13)&nbsp; $\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix}\begin{bmatrix}a_1&a_2&a_3&a_4\\ b_1&b_2&b_3&b_4\\ c_1&c_2&c_3&c_4\end{bmatrix}$;&nbsp; (14)&nbsp; $\begin{bmatrix}a_1&a_2&a_3\\ b_1&b_2&b_3\\ c_1&c_2&c_3\end{bmatrix}\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix}$;&nbsp; (15)&nbsp; $\begin{bmatrix}3&4\\4&5\end{bmatrix}\begin{bmatrix}1&-1\\-1&2\end{bmatrix}$.</p>
+          </li>
+          <li>設 $A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$，$B=\begin{bmatrix}5&6\\7&8\end{bmatrix}$，求 $AB$，$BA$，$AB-BA$。</li>
+          <li>計算 <span class="en-inline">Compute</span> $(x,y,1)\begin{bmatrix}a_{11}&a_{12}&a_1\\ a_{12}&a_{22}&a_2\\ a_1&a_2&a_0\end{bmatrix}\begin{bmatrix}x\\y\\1\end{bmatrix}$。</li>
+          <li>計算下列矩陣的冪（matrix powers）：
+            <p class="flow">(1)&nbsp; $\begin{bmatrix}0&1\\1&0\end{bmatrix}^2$;&nbsp; (2)&nbsp; $\begin{bmatrix}1&-1\\1&-1\end{bmatrix}^2$;&nbsp; (3)&nbsp; $\begin{bmatrix}1&1\\0&0\end{bmatrix}^2$;&nbsp; (4)&nbsp; $\begin{bmatrix}1&1\\0&1\end{bmatrix}^n$，$n$ 是正整數;</p>
+            <p class="flow">(5)&nbsp; $\begin{bmatrix}0&1&0\\0&0&1\\0&0&0\end{bmatrix}^n$，$n$ 是正整數;&nbsp; (6)&nbsp; $\begin{bmatrix}\lambda&1&0\\0&\lambda&1\\0&0&\lambda\end{bmatrix}^n$，$n$ 是正整數;</p>
+            <p class="flow">(7)&nbsp; $\begin{bmatrix}1&1\\1&-1\end{bmatrix}^2$;&nbsp; (8)&nbsp; $\begin{bmatrix}1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{bmatrix}^2$.</p>
+          </li>
+          <li>如果 $n$ 階矩陣 $B$ 滿足 $B^3=0$，求 $(I-B)(I+B+B^2)$。</li>
+          <li>證明：若 $B_1,B_2$ 都與 $A$ 可交換，則 $B_1+B_2$，$B_1B_2$ 也都與 $A$ 可交換。</li>
+          <li>證明：如果 $A=\dfrac12(B+I)$，則 $A^2=A$ 當且僅當 $B^2=I$。</li>
+          <li>設 $A$ 是數域 $K$ 上 $s\times n$ 矩陣。證明：如果對於 $K^n$ 中任一列向量 $\eta$，都有 $A\eta=0$，則 $A=0$。</li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch4.html"><span class="dir">上一頁 previous</span>章導讀</a>
+        <a href="ch4-s2.html"><span class="dir">下一頁 next</span>§2 特殊矩陣</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

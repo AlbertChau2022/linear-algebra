@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§1 矩陣的相抵 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch5.html">第五章</a>
+    <a href="ch5-s1.html">§1</a>
+    <a href="ch5-s2.html">§2</a>
+    <a href="ch5-s3.html">§3</a>
+    <a href="ch5-s4.html">§4</a>
+    <a href="ch5-s5.html">§5</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§1 矩陣的相抵</h2>
+    <div class="crumb">Equivalence of matrices</div>
+    <ul>
+      <li><a href="ch5.html">章導讀 Chapter opening</a></li>
+      <li class="current"><a href="ch5-s1.html">§1 矩陣的相抵</a></li>
+      <li><a href="#ex51">習題 5.1 Exercises</a></li>
+      <li><a href="ch5-s2.html">§2 矩陣的相似</a></li>
+      <li><a href="ch5-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§1 矩陣的相抵</h1>
+      <p class="page-subtitle">Equivalence of matrices <span class="en">（書頁 168–170）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 一個化簡的例子 <span class="en">A simplification example</span></h2>
+      <p>下述矩陣 $A$ 經過初等行變換可化成簡化行階梯形矩陣，再經過初等列變換可進一步化成更簡單的矩陣：</p>
+      <p class="flow">
+      $$A=\begin{pmatrix}1&3&-2\\ -1&-2&1\\ 2&-4&6\end{pmatrix}\rightarrow\begin{pmatrix}1&0&1\\ 0&1&-1\\ 0&0&0\end{pmatrix}\rightarrow\begin{pmatrix}1&0&0\\ 0&1&0\\ 0&0&0\end{pmatrix}.$$
+      </p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 相抵的定義 <span class="en">Definition of equivalence</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 1</span> <span class="en">Definition 1</span></div>
+        <p>如果矩陣 $A$ 可以經過一系列<strong>初等行變換與初等列變換</strong>變成矩陣 $B$，則稱 $A$ 與 $B$ 是<strong>相抵的</strong>（或<strong>等價的</strong>）<span class="en">(equivalent)</span>，記作 $A\xlongequal{\text{相抵}}B$。</p>
+      </div>
+      <p>從定義容易看出，$s\times n$ 矩陣之間的相抵關係具有下述性質：</p>
+      <ul>
+        <li>1° <strong>反身性</strong> <span class="en">(reflexivity)</span>：任一矩陣 $A$ 與自身相抵；</li>
+        <li>2° <strong>對稱性</strong> <span class="en">(symmetry)</span>：如果 $A$ 與 $B$ 相抵，則 $B$ 與 $A$ 相抵；</li>
+        <li>3° <strong>傳遞性</strong> <span class="en">(transitivity)</span>：如果 $A$ 與 $B$ 相抵，$B$ 與 $C$ 相抵，則 $A$ 與 $C$ 相抵。</li>
+      </ul>
+      <p>由於矩陣的初等行（列）變換可以通過初等矩陣與矩陣的乘法來實現，並且一個矩陣可逆的充分必要條件是它能表示成一些初等矩陣的乘積，因此</p>
+      <p class="flow">
+      $$s\times n\text{ 矩陣 }A\text{ 與 }B\text{ 相抵}\iff A\text{ 經過初等行變換和初等列變換變成 }B$$
+      $$\iff \text{存在 }s\text{ 階初等矩陣 }P_1,\cdots,P_t\text{ 與 }n\text{ 階初等矩陣 }Q_1,\cdots,Q_m\text{ 使得 } P_1\cdots P_tAQ_1\cdots Q_m=B$$
+      $$\iff \text{存在 }s\text{ 階可逆矩陣 }P\text{ 與 }n\text{ 階可逆矩陣 }Q\text{ 使得 } PAQ=B. \tag{1}$$
+      </p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 1</span> <span class="en">Theorem 1</span></div>
+        <p>設 $s\times n$ 矩陣 $A$ 的秩為 $r$，如果 $r\neq 0$，則 $A$ 相抵於下述矩陣</p>
+        $$\begin{bmatrix}I_r&0\\ 0&0\end{bmatrix}, \tag{2}$$
+        <p>矩陣 (2) 稱為 $A$ 的<strong>相抵標準形</strong> <span class="en">(equivalence normal form)</span>；如果 $r=0$，則 $A=0$，此時稱 $A$ 的相抵標準形是零矩陣。</p>
+        <p><strong>證明：</strong>設 $r\neq 0$。則 $A$ 經過初等行變換化成的簡化行階梯形矩陣有 $r$ 個非零行，再經過一些適當的兩列互換，可以變成下述形式：</p>
+        $$J=\begin{bmatrix} 1&0&0&\cdots&0&c_{1,r+1}&\cdots&c_{1n}\\ 0&1&0&\cdots&0&c_{2,r+1}&\cdots&c_{2n}\\ \vdots&\vdots&\vdots&&\vdots&\vdots&&\vdots\\ 0&0&0&\cdots&1&c_{r,r+1}&\cdots&c_{rn}\\ 0&0&0&\cdots&0&0&\cdots&0\\ \vdots&\vdots&\vdots&&\vdots&\vdots&&\vdots\\ 0&0&0&\cdots&0&0&\cdots&0\end{bmatrix}. \tag{3}$$
+        <p>把 $J$ 的第 1 列的 $-c_{1,r+1}$ 倍加到第 $r+1$ 列，可以使所得矩陣的 $(1,r+1)$ 元為 0，而 $J$ 的其餘元素沒有變化。由此看出，只要把 $J$ 的第 $1,2,\cdots,r$ 列的適當倍數分別加到第 $r+1,r+2,\cdots,n$ 列上，就可以變成 $\begin{bmatrix}I_r&0\\0&0\end{bmatrix}$，因此 $A$ 相抵於這個矩陣。$\blacksquare$</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 2</span> <span class="en">Theorem 2</span></div>
+        <p>兩個 $s\times n$ 矩陣相抵的充分必要條件是它們的<strong>秩相等</strong>。</p>
+        <p><strong>證明：</strong>設 $A$ 與 $B$ 是兩個 $s\times n$ 矩陣。如果 $A$ 與 $B$ 相抵，由於初等行（列）變換不改變矩陣的秩，因此 $\mathrm{rank}(A)=\mathrm{rank}(B)$。反之，如果 $\mathrm{rank}(A)=\mathrm{rank}(B)=r$，且 $r\neq 0$，則 $A$ 與矩陣 (2) 相抵，$B$ 也與矩陣 (2) 相抵，由相抵關係的對稱性和傳遞性得，$A$ 與 $B$ 相抵。若 $r=0$，則 $A=B=0$，於是 $A$ 與 $B$ 相抵（根據反身性）。$\blacksquare$</p>
+        <p><strong>注：</strong>從定理 2 看出，矩陣的秩完全刻畫了矩陣的相抵關係。</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-tuilun">推論 3</span> <span class="en">Corollary 3</span></div>
+        <p>設 $s\times n$ 矩陣 $A$ 的秩為 $r\ (r\neq 0)$，則存在 $s$ 階可逆矩陣 $P$ 與 $n$ 階可逆矩陣 $Q$，使得</p>
+        $$A=P\begin{bmatrix}I_r&0\\ 0&0\end{bmatrix}Q. \tag{4}$$
+        <p><strong>證明：</strong>從定理 1 和公式 (2) 得出，存在 $s$ 階可逆矩陣 $P_0$ 和 $n$ 階可逆矩陣 $Q_0$，使得 $P_0AQ_0=\begin{bmatrix}I_r&0\\0&0\end{bmatrix}$，從而 $A=P_0^{-1}\begin{bmatrix}I_r&0\\0&0\end{bmatrix}Q_0^{-1}$。令 $P=P_0^{-1}$，$Q=Q_0^{-1}$，即得 (4) 式。$\blacksquare$</p>
+      </div>
+
+      <h2 class="sec" id="ex51">習題 5.1</h2>
+      <div class="exercise">
+        <ol>
+          <li>求下列矩陣的相抵標準形：<span class="en-inline">Find the equivalence normal form of each matrix:</span>
+            <p class="flow">(1)&nbsp; $\begin{bmatrix}1&-1&3\\ -2&3&-11\\ 4&-5&17\end{bmatrix}$;&nbsp; (2)&nbsp; $\begin{bmatrix}1&-1&3&2\\ -2&3&-11&5\\ 4&-5&17&3\end{bmatrix}$;&nbsp; (3)&nbsp; $\begin{bmatrix}1&-2\\ -3&6\\ 2&-4\end{bmatrix}$.</p>
+          </li>
+          <li>設 $s\times n$ 矩陣 $A$ 的秩為 $r\ (r\neq 0)$。證明：存在 $s\times r$ 列滿秩矩陣 $P_1$ 與 $r\times n$ 行滿秩矩陣 $Q_1$，使得 $A=P_1Q_1$。</li>
+          <li>證明：任意一個秩為 $r\ (r\neq 0)$ 的矩陣都可以表示成 $r$ 個秩為 1 的矩陣之和。</li>
+          <li>設 $A,B$ 分別是 $s\times n$，$n\times m$ 矩陣，證明：<span class="en-inline">Prove (Sylvester's rank inequality):</span> $\mathrm{rank}(AB)\geqslant\mathrm{rank}(A)+\mathrm{rank}(B)-n$。</li>
+          <li>設 $C$ 是 $s\times r$ 列滿秩矩陣，$D$ 是 $r\times m$ 行滿秩矩陣。證明：$\mathrm{rank}(CD)=r$。</li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch5.html"><span class="dir">上一頁 previous</span>章導讀</a>
+        <a href="ch5-s2.html"><span class="dir">下一頁 next</span>§2 矩陣的相似</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

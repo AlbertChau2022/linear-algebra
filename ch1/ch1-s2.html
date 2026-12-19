@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§2 線性方程組的解的情況及其判別準則 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch1.html">第一章</a>
+    <a href="ch1-s1.html">§1</a>
+    <a href="ch1-s2.html">§2</a>
+    <a href="ch1-s3.html">§3</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§2 解的情況及其判別準則</h2>
+    <div class="crumb">Solution situations and their criteria</div>
+    <ul>
+      <li><a href="ch1.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch1-s1.html">§1 解線性方程組的演算法</a></li>
+      <li><a href="ch1-s1.html#ex11">習題 1.1 Exercises</a></li>
+      <li class="current"><a href="ch1-s2.html">§2 解的情況及判別準則</a></li>
+      <li><a href="#ex12">習題 1.2 Exercises</a></li>
+      <li><a href="ch1-s3.html">§3 數域</a></li>
+      <li><a href="ch1-s3.html#ex13">習題 1.3 Exercises</a></li>
+      <li><a href="ch1-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§2 線性方程組的解的情況及其判別準則</h1>
+      <p class="page-subtitle">The situations of solutions of a linear system and their criteria <span class="en">（書頁 12–18）</span></p>
+
+      <h2 class="sec">回顧 <span class="en">Recall</span></h2>
+      <p>上一節的例 3，例 4，例 5 的線性方程組分別有惟一解，無解，有無窮多個解。例 4 的階梯形方程組出現 $0=-2$ 這個方程，從而無解。例 3 和例 5 的階梯形方程組沒有出現「$0=d$（其中 $d$ 是非零數）」這種方程，它們分別有惟一解和無窮多個解。這啟發我們猜想：線性方程組的解只有三種可能：<strong>無解，有惟一解，有無窮多個解</strong>，而且猜想階梯形方程組是否出現「$0=d$（其中 $d\neq0$）」這種方程，是線性方程組無解還有解的<strong>判別準則</strong> <span class="en">(criterion)</span>。</p>
+      <p>上一節的例 3 和例 5 的線性方程組都有解，但前者有惟一解，後者有無窮多個解。從它們的增廣矩陣經過初等行變換化成的階梯形矩陣的不同之處，我們猜想：在有解的情況下，當階梯形矩陣的非零行個數 $r$ 等於未知量個數 $n$ 時，有惟一解；而當 $r&lt;n$ 時，有無窮多個解。</p>
+      <p>上述猜想正確嗎？</p>
+
+      <h2 class="sec">論證 <span class="en">Discussion / Proof</span></h2>
+      <p>由於線性方程組與對它進行初等變換得到的階梯形方程組<strong>同解</strong> <span class="en">(have the same solutions)</span>，因此我們只要討論階梯形方程組的解有幾種可能及其判別準則。設階梯形方程組有 $n$ 個未知量。</p>
+      <p><strong>情形 1</strong> <span class="en">(Case 1)</span> 階梯形方程組中出現「$0=d$（其中 $d\neq0$）」這種方程。由於這種方程無解，從而階梯形方程組無解。</p>
+      <p><strong>情形 2</strong> <span class="en">(Case 2)</span> 階梯形方程組中不出現「$0=d$（其中 $d\neq0$）」這種方程。我們設階梯形方程組的增廣矩陣中，非零行的個數為 $r$，則主元個數為 $r$。</p>
+      <p><strong>情形 2.1</strong> <span class="en">(Case 2.1)</span> $r=n$。此時 $n$ 個未知量都是主變量 <span class="en">(leading variables)</span>。由於 $n$ 個主元應分布在不同的列，因此階梯形方程組一定是下述形式：</p>
+      <div class="eqno">
+        <div>
+        $$\begin{cases}
+        c_{11}x_1+c_{12}x_2+\cdots+c_{1n}x_n=d_1,\\
+        c_{22}x_2+\cdots+c_{2n}x_n=d_2,\\
+        \qquad\qquad\qquad\cdots\cdots\cdots\\
+        c_{nn}x_n=d_n,\\
+        0=0,\\
+        \qquad\cdots\cdots\\
+        0=0,
+        \end{cases}$$
+        </div>
+        <span class="no">(1)</span>
+      </div>
+      <p>其中 $c_{11},c_{22},\cdots,c_{nn}$ 都不為零。對於 (1) 的增廣矩陣施行初等行變換化成的簡化行階梯形矩陣一定形如</p>
+      <p class="flow">
+        $$\begin{bmatrix}
+        1&0&0&\cdots&0&0&d_1'\\
+        0&1&0&\cdots&0&0&d_2'\\
+        \vdots&\vdots&\vdots&&\vdots&\vdots&\vdots\\
+        0&0&0&\cdots&0&1&d_n'\\
+        0&0&0&\cdots&0&0&0\\
+        \vdots&\vdots&\vdots&&\vdots&\vdots&\vdots\\
+        0&0&0&\cdots&0&0&0
+        \end{bmatrix},\qquad(2)$$
+      </p>
+      <p>從而階梯形方程組有惟一解：$(d_1',d_2',\cdots,d_n')$。</p>
+      <p><strong>情形 2.2</strong> <span class="en">(Case 2.2)</span> $r&lt;n$。此時階梯形方程組形如</p>
+      <div class="eqno">
+        <div>
+        $$\begin{cases}
+        c_{11}x_1+c_{12}x_2+\cdots\cdots+c_{1n}x_n=d_1,\\
+        c_{2j_2}x_{j_2}+\cdots+c_{2n}x_n=d_2,\\
+        \qquad\qquad\cdots\cdots\cdots\\
+        c_{rj_r}x_{j_r}+\cdots+c_{rn}x_n=d_r,\\
+        0=0,\\
+        \qquad\cdots\cdots\\
+        0=0,
+        \end{cases}$$
+        </div>
+        <span class="no">(3)</span>
+      </div>
+      <p>其中 $c_{11},c_{2j_2},\cdots,c_{rj_r}$ 都不為 0。這時 $x_1,x_{j_2},\cdots,x_{j_r}$ 是主變量，其餘 $n-r$ 個未知量是<strong>自由未知量</strong> <span class="en">(free unknowns)</span>。方程組 (3) 中，至少有一個自由未知量的係數不全為 0，否則這個未知量在方程組中沒有出現，可以去掉。任意給 $n-r$ 個自由未知量一組值，則方程組 (3) 的第 $r$ 個方程變成 $x_{j_r}$ 的一元一次方程，可解出 $x_{j_r}$；將 $x_{j_r}$ 的值代入前 $r-1$ 個方程中，從第 $r-1$ 個方程可解出 $x_{j_{r-1}}$；依次往上代入，可解出 $x_{j_{r-2}},\cdots,x_{j_2},x_1$。從而得到方程組的一個解。由於這 $n-r$ 個自由未知量可以取無窮多組值，因此方程組 (3) 有無窮多個解。這無窮多個解可以用一般解表示：</p>
+      <div class="eqno">
+        <div>
+        $$\begin{cases}
+        x_1=c_{1k}'x_k+\cdots+c_{1l}'x_l+d_1',\\
+        x_{j_2}=c_{2k}'x_k+\cdots+c_{2l}'x_l+d_2',\\
+        \qquad\cdots\cdots\cdots\\
+        x_{j_r}=c_{rk}'x_k+\cdots+c_{rl}'x_l+d_r',
+        \end{cases}$$
+        </div>
+        <span class="no">(4)</span>
+      </div>
+      <p>其中 $x_k,\cdots,x_l$ 是自由未知量。</p>
+      <p><strong>情形 2.3</strong> <span class="en">(Case 2.3)</span> $r&gt;n$。<i>n</i> 元階梯形方程組的增廣矩陣共有 $n+1$ 列，由於 $r$ 個主元應分布在不同的列，因此 $r\leqslant n+1$。於是 $r=n+1$。這里有 $n+1$ 個主元，分別位於第 $1,2,\cdots,n+1$ 列。於是第 $n+1$ 行的主元 $c_{n+1}$ 位於第 $n+1$ 列。從而第 $n+1$ 個方程為 $0=c_{n+1}$，這與情形 2 的已知條件矛盾。因此 $r&gt;n$ 是不可能的。</p>
+      <p>綜上述，我們得到下面的結論：</p>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 1</span> <span class="en">Theorem 1</span></div>
+        <p><i>n</i> 元線性方程組的解的情況只有三種可能：<strong>無解，有惟一解，有無窮多個解</strong>。</p>
+        <p><span class="en">A system of linear equations in <i>n</i> unknowns has exactly one of the following: no solution, a unique solution, or infinitely many solutions.</span></p>
+        <p>把 <i>n</i> 元線性方程組的增廣矩陣經過初等行變換化成階梯形矩陣，如果相應的階梯形方程組出現「$0=d$（其中 $d$ 是非零數）」這樣的方程，則原方程組無解；否則，有解。當有解時，如果階梯形矩陣的非零行個數 $r$ 等於未知量個數 $n$，則原方程組有惟一解；如果非零行個數 $r&lt;n$，則原方程組有無窮多個解。</p>
+      </div>
+
+      <p>如果一個線性方程組有解，則稱它是<strong>相容的</strong> <span class="en">(consistent)</span>；否則，稱它是<strong>不相容的</strong> <span class="en">(inconsistent)</span>。</p>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> <span class="en">Demonstration</span></h2>
+      <div class="box example">
+        <div class="box-title">例 1 <span class="en">Example 1</span></div>
+        <p>$a$ 為何值時，線性方程組</p>
+        <div class="eqno">
+        <div>
+        $$\begin{cases}
+        3x_1+\ x_2-\ x_3-2x_4=2,\\
+        x_1-\ 5x_2+2x_3+\ x_4=-1,\\
+        2x_1+6x_2-3x_3-3x_4=a+1,\\
+        -x_1-11x_2+5x_3+4x_4=-4
+        \end{cases}$$
+        </div>
+        <span class="no">(5)</span>
+        </div>
+        <p>有解？當有解時，求出它的所有解。<br>
+        <span class="en">For what values of $a$ does the system have a solution? When solvable, find all solutions.</span></p>
+        <p><strong>解 Solution.</strong></p>
+        <p class="flow">
+        $$\begin{bmatrix}3&1&-1&-2&2\\ 1&-5&2&1&-1\\ 2&6&-3&-3&a+1\\ -1&-11&5&4&-4\end{bmatrix}
+        \xrightarrow{(①,②)}
+        \begin{bmatrix}1&-5&2&1&-1\\ 3&1&-1&-2&2\\ 2&6&-3&-3&a+1\\ -1&-11&5&4&-4\end{bmatrix}$$
+        </p>
+        <p class="flow">
+        $$\xrightarrow[\;④＋①\;]{\;②＋①\cdot(-3),\;③＋①\cdot(-2)\;}
+        \begin{bmatrix}1&-5&2&1&-1\\ 0&16&-7&-5&5\\ 0&16&-7&-5&a+3\\ 0&-16&7&5&-5\end{bmatrix}
+        \xrightarrow[\;④＋②\;]{\;③＋②\cdot(-1)\;}
+        \begin{bmatrix}1&-5&2&1&-1\\ 0&16&-7&-5&5\\ 0&0&0&0&a-2\\ 0&0&0&0&0\end{bmatrix}.$$
+        </p>
+        <p>原線性方程組有解當且僅當 $a-2=0$，即 $a=2$。此時再施行初等行變換化成簡化行階梯形：</p>
+        <p class="flow">
+        $$\begin{bmatrix}1&-5&2&1&-1\\ 0&16&-7&-5&5\\ 0&0&0&0&0\\ 0&0&0&0&0\end{bmatrix}
+        \rightarrow
+        \begin{bmatrix}1&0&-\frac{3}{16}&-\frac{9}{16}&\frac{9}{16}\\ 0&1&-\frac{7}{16}&-\frac{5}{16}&\frac{5}{16}\\ 0&0&0&0&0\\ 0&0&0&0&0\end{bmatrix}.$$
+        </p>
+        <p>因此原方程組的一般解是</p>
+        <p>$$\begin{cases}x_1=\dfrac{3}{16}x_3+\dfrac{9}{16}x_4+\dfrac{9}{16},\\[2mm] x_2=\dfrac{7}{16}x_3+\dfrac{5}{16}x_4+\dfrac{5}{16},\end{cases}$$</p>
+        <p>其中 $x_3,x_4$ 是自由未知量 <span class="en">(free unknowns)</span>。</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 齊次線性方程組 <span class="en">Homogeneous systems</span></h2>
+      <p>線性方程組</p>
+      <div class="eqno">
+        <div>
+        $$\begin{cases}
+        x_1+3x_2-4x_3+2x_4=0,\\
+        3x_1-\ x_2+2x_3-\ x_4=0,\\
+        -2x_1+4x_2-\ x_3+3x_4=0,\\
+        3x_1+9x_2-7x_3+6x_4=0
+        \end{cases}$$
+        </div>
+        <span class="no">(6)</span>
+      </div>
+      <p>有什麼特點？它是否一定有解？<br>
+      <span class="en">What is special about this system? Does it necessarily have a solution?</span></p>
+      <p><strong>評註 Remarks [1]：</strong>線性方程組 (6) 的每個方程的常數項都為 0。常數項全為 0 的線性方程組稱為<strong>齊次線性方程組</strong> <span class="en">(homogeneous system of linear equations)</span>。顯然，$(0,0,0,0)$ 是齊次線性方程組 (6) 的一個解，這個解稱為<strong>零解</strong> <span class="en">(zero / trivial solution)</span>。任何一個齊次線性方程組都有零解。如果一個齊次線性方程組除了零解外，還有其他的解，則稱其他的解為<strong>非零解</strong> <span class="en">(nonzero / nontrivial solution)</span>。根據定理 1 的前半部分得出，如果一個齊次線性方程組有非零解，那麼它就有無窮多個解。</p>
+      <p><strong>評註 Remarks [2]：</strong>如何判斷一個齊次線性方程組有沒有非零解？運用定理 1 便得出：</p>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-tuilun">推論 2</span> <span class="en">Corollary 2</span></div>
+        <p><i>n</i> 元齊次線性方程組有非零解的充分必要條件是：它的係數矩陣經過初等行變換化成的階梯形矩陣中，非零行的個數 $r&lt;n$。</p>
+        <p><span class="en">A homogeneous system in <i>n</i> unknowns has a nonzero solution if and only if the number of nonzero rows <i>r</i> of its echelon-form coefficient matrix satisfies <i>r</i> &lt; <i>n</i>.</span></p>
+      </div>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-tuilun">推論 3</span> <span class="en">Corollary 3</span></div>
+        <p><i>n</i> 元齊次線性方程組如果方程的個數 $s&lt;n$，那麼它一定有非零解。</p>
+        <p><span class="en">A homogeneous system in <i>n</i> unknowns with fewer than <i>n</i> equations (<i>s</i> &lt; <i>n</i>) always has a nonzero solution.</span></p>
+        <p><strong>證明 Proof.</strong> 把齊次線性方程組的係數矩陣經過初等行變換化成階梯形矩陣，它的非零行的個數 $r\leqslant s&lt;n$，因此齊次線性方程組有非零解。</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> <span class="en">Demonstration</span></h2>
+      <div class="box example">
+        <div class="box-title">例 2 <span class="en">Example 2</span></div>
+        <p>判斷齊次線性方程組 (6) 有無非零解。如果有非零解，求出它的一般解。<br>
+        <span class="en">Determine whether the homogeneous system (6) has a nonzero solution; if so, find its general solution.</span></p>
+        <p><strong>解 Solution.</strong> 齊次線性方程組的增廣矩陣的最後一列元素全為 0，在對它作初等行變換時，所得到的矩陣的最後一列元素也總是全為 0。因此我們只要對係數矩陣進行初等行變換化成階梯形矩陣。</p>
+        <p class="flow">
+        $$\begin{bmatrix}1&3&-4&2\\ 3&-1&2&-1\\ -2&4&-1&3\\ 3&9&-7&6\end{bmatrix}
+        \xrightarrow{\text{初等行變換}}
+        \begin{bmatrix}1&3&-4&2\\ 0&-10&14&-7\\ 0&0&5&0\\ 0&0&0&0\end{bmatrix}.$$
+        </p>
+        <p>階梯形矩陣的非零行個數為 3，它小於未知量個數 4，因此原齊次線性方程組有非零解。由於經過初等行變換有</p>
+        <p class="flow">
+        $$\begin{bmatrix}1&3&-4&2\\ 0&-10&14&-7\\ 0&0&5&0\\ 0&0&0&0\end{bmatrix}
+        \rightarrow
+        \begin{bmatrix}1&0&0&-\frac{1}{10}\\ 0&1&0&\frac{7}{10}\\ 0&0&1&0\\ 0&0&0&0\end{bmatrix},$$
+        </p>
+        <p>因此原齊次線性方程組的一般解是</p>
+        <p>$$\begin{cases}x_1=\dfrac{1}{10}x_4,\\[1mm] x_2=-\dfrac{7}{10}x_4,\\[1mm] x_3=0,\end{cases}$$</p>
+        <p>其中 $x_4$ 是自由未知量 <span class="en">(free unknown)</span>。</p>
+      </div>
+
+      <h2 class="sec" id="ex12">習題 1.2 <span class="en">Exercises 1.2</span></h2>
+      <div class="exercises">
+        <div class="exercise">
+          <p><span class="ex-no">1.</span> $a$ 為何值時，下述線性方程組有解？當有解時，求出它的所有解。<br>
+          <span class="en">For what values of <i>a</i> does the system have a solution? Find all solutions when solvable.</span></p>
+          <p>$$\begin{cases}x_1-\ 4x_2+2x_3=-1,\\ -x_1+11x_2-\ x_3=3,\\ 3x_1-\ 5x_2+7x_3=a.\end{cases}$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">2.</span> $a$ 為何值時，下述線性方程組有惟一解？$a$ 為何值時，此方程組無解？<br>
+          <span class="en">For what <i>a</i> does the system have a unique solution? For what <i>a</i> is it inconsistent (no solution)?</span></p>
+          <p>$$\begin{cases}x_1+\ x_2+\ x_3=3,\\ x_1+2x_2-ax_3=9,\\ 2x_1-\ x_2+3x_3=6.\end{cases}$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">3.（1）</span> 下述線性方程組有無解？有多少個解？<br>
+          <span class="en">Does the system have a solution? How many solutions?</span></p>
+          <p>$$\begin{cases}x+\ y=1,\\ x-3y=-1,\\ 10x-4y=3;\end{cases}
+          \quad
+          (2)\ \text{改變第 (1) 小題中方程組的一個方程的某一個係數，使得新的方程組沒有解；}\\
+          \text{Change one coefficient in one equation of part (1) so that the new system has no solution.}\\
+          (3)\ \text{在平面直角坐標系 }Oxy\text{ 裡，畫出第 (1) 小題中各個方程表示的圖形。}\\
+          \text{Sketch, in the plane }Oxy\text{, the graphs of the equations in part (1).}$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">4.</span> $a$ 為何值時，下述線性方程組有解？當有解時，求它的所有解。<br>
+          <span class="en">For what <i>a</i> is the system solvable? Find all solutions then.</span></p>
+          <p>$$\begin{cases}x_1+\ x_2+\ x_3+\ x_4=-7,\\ x_1\qquad\ \ +3x_3-\ x_4=8,\\ x_1+2x_2-\ x_3+\ x_4=2a+2,\\ 3x_1+3x_2+3x_3+2x_4=-11,\\ 2x_1+2x_2+2x_3+\ x_4-2a.\end{cases}$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">*5.</span> 當 $c$ 與 $d$ 取什麼值時，下述線性方程組有解？當有解時，求它的所有解。<br>
+          <span class="en">For what values of <i>c</i> and <i>d</i> is the system solvable? Find all solutions then.</span></p>
+          <p>$$\begin{cases}x_1+\ x_2+\ x_3+\ x_4+\ x_5=1,\\ 3x_1+2x_2+\ x_3+\ x_4-3x_5=c,\\ \qquad x_2+2x_3+2x_4+6x_5=3,\\ 5x_1+4x_2+3x_3+3x_4-\ x_5=d.\end{cases}$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">*6.</span> 是否存在 2 次多項式 $f(x)=ax^2+bx+c$，其圖象經過下述 4 個點：$P(1,2),Q(-1,3),M(-4,5),N(0,2)$？<br>
+          <span class="en">Does there exist a quadratic polynomial <i>f(x)</i> = <i>ax</i>² + <i>bx</i> + <i>c</i> whose graph passes through the four points <i>P</i>(1,2), <i>Q</i>(−1,3), <i>M</i>(−4,5), <i>N</i>(0,2)?</span></p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">7.</span> 下列齊次線性方程組有無非零解？若有非零解，求出它的一般解。<br>
+          <span class="en">Do the following homogeneous systems have nonzero solutions? If so, find the general solution.</span></p>
+          <p>$(1)\ \begin{cases}3x_1-\ 5x_2+\ x_3-2x_4=0,\\ 2x_1+\ 3x_2-5x_3+\ x_4=0,\\ -x_1+\ 7x_2-4x_3+3x_4=0,\\ 4x_1+15x_2-7x_3+9x_4=0;\end{cases}\qquad
+          (2)\ \begin{cases}5x_1-2x_2+4x_3-3x_4=0,\\ -3x_1+5x_2-\ x_3+2x_4=0,\\ x_1-3x_2+2x_3+\ x_4=0.\end{cases}$</p>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="ch1-s1.html"><span class="dir">上一頁 previous</span>§1 解線性方程組的演算法</a>
+        <a href="ch1-s3.html"><span class="dir">下一頁 next</span>§3 數域</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

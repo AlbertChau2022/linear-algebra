@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§2 正交補・正交投影 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch9.html">第九章</a>
+    <a href="ch9-s1.html">§1</a>
+    <a href="ch9-s2.html">§2</a>
+    <a href="ch9-s3.html">§3</a>
+    <a href="ch9-s4.html">§4</a>
+    <a href="ch9-s5.html">§5</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§2 正交補・正交投影</h2>
+    <div class="crumb">Orthogonal complement &amp; orthogonal projection</div>
+    <ul>
+      <li><a href="ch9.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch9-s1.html">§1 歐幾里得空間的結構</a></li>
+      <li class="current"><a href="ch9-s2.html">§2 正交補・正交投影</a></li>
+      <li><a href="#ex92">習題 9.2 Exercises</a></li>
+      <li><a href="ch9-s3.html">§3 正交變換</a></li>
+      <li><a href="ch9-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§2 正交補・正交投影</h1>
+      <p class="page-subtitle">Orthogonal complement &amp; orthogonal projection <span class="en">（書頁 275–278）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 從幾何直观到抽象定義 <span class="en">From geometry to the abstract definition</span></h2>
+      <p>幾何空間中，設 $U$ 是過原點 $O$ 的一個平面，$l$ 是過原點 $O$ 且與平面 $U$ 垂直的直線，則 $l$ 的每一個向量與平面 $U$ 的每一個向量都正交，我們稱 $l$ 是 $U$ 的<strong>正交補</strong>。一般的歐幾里得空間 $V$ 中，它的任一子空間 $U$ 有沒有正交補的概念？它有什麼性質？本節就討論這一問題。</p>
+      <p>設 $V$ 是一個實內積空間，$V_1$ 是 $V$ 的任一線性子空間。顯然 $V_1$ 中的每兩個向量有內積（按照 $V$ 上指定的內積進行計算），因此 $V_1$ 也成為實內積空間，稱 $V_1$ 是實內積空間 $V$ 的一個<strong>子空間</strong> <span class="en">(subspace)</span>。</p>
+      <div class="box definition">
+        <h3>定義 1 <span class="en">Definition 1</span></h3>
+        <p>設 $V$ 是實內積空間，$S$ 是 $V$ 的一個非空子集。我們把 $V$ 中與 $S$ 的每一個向量都正交的所有向量組成的集合叫做 $S$ 的<strong>正交補</strong> <span class="en">(orthogonal complement)</span>，記作 $S^{\perp}$，即</p>
+        <div class="eqno">$$S^{\perp}\overset{\mathrm{def}}{=}\{\alpha\in V\mid(\alpha,\beta)=0,\ \forall\,\beta\in S\}.\tag{1}$$<span class="no">(1)</span></div>
+        <p>容易驗證，$S^{\perp}$ 是 $V$ 的一個子空間。</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-dingli">定理</span> 直分解定理與正交投影 <span class="en">Direct-sum decomposition and orthogonal projection</span></h2>
+      <div class="box theorem">
+        <h3>定理 1 <span class="en">Theorem 1</span></h3>
+        <p><strong>設 $U$ 是 $n$ 維歐幾里得空間 $V$ 的一個子空間，則</strong></p>
+        <div class="eqno">$$V=U\oplus U^{\perp}.\tag{2}$$<span class="no">(2)</span></div>
+      </div>
+      <p><strong>證明：</strong>在 $U$ 中取一個標準正交基 $\eta_1,\cdots,\eta_m$，可以把它擴充成 $V$ 的一個標準正交基 $\eta_1,\cdots,\eta_m,\eta_{m+1},\cdots,\eta_n$（先將 $\eta_1,\cdots,\eta_m$ 擴充成 $V$ 的一個基，然後進行施密特正交化和單位化）。於是</p>
+      <div class="eqno">$$\begin{aligned}V&=\langle\eta_1,\eta_2,\cdots,\eta_m,\eta_{m+1},\cdots,\eta_n\rangle\\ &=\langle\eta_1,\eta_2,\cdots,\eta_m\rangle+\langle\eta_{m+1},\cdots,\eta_n\rangle\\ &=U+\langle\eta_{m+1},\cdots,\eta_n\rangle,\end{aligned}$$<span class="no"></span></div>
+      <p>顯然 $\langle\eta_{m+1},\cdots,\eta_n\rangle$ 中每個向量都與 $U$ 中每個向量正交，因此 $\langle\eta_{m+1},\cdots,\eta_n\rangle\subseteq U^{\perp}$。反之，任取 $U^{\perp}$ 中一個向量 $\beta$，設</p>
+      <div class="eqno">$$\beta=b_1\eta_1+b_2\eta_2+\cdots+b_m\eta_m+b_{m+1}\eta_{m+1}+\cdots+b_n\eta_n.$$<span class="no"></span></div>
+      <p>由於 $(\beta,\eta_j)=0$，$j=1,2,\cdots,m$，因此 $b_j=0$，$j=1,2,\cdots,m$。從而 $\beta=b_{m+1}\eta_{m+1}+\cdots+b_n\eta_n\in\langle\eta_{m+1},\cdots,\eta_n\rangle$。於是 $U^{\perp}=\langle\eta_{m+1},\cdots,\eta_n\rangle$，因此 $V=U+U^{\perp}$。</p>
+      <p>任取 $\alpha\in U\cap U^{\perp}$。由於 $\alpha\in U^{\perp}$，因此 $\alpha$ 與 $U$ 中每個向量正交；又由於 $\alpha\in U$，因此 $(\alpha,\alpha)=0$。由內積的正定性得 $\alpha=0$。因此 $U\cap U^{\perp}=0$，從而 $V=U\oplus U^{\perp}$。$\blacksquare$</p>
+      <div class="box pingzhu">
+        <p>定理 1 從子空間的角度揭示了歐幾里得空間 $V$ 的結構：$V$ 是它的任一子空間 $U$ 與 $U^{\perp}$ 的<strong>直和</strong> <span class="en">(direct sum)</span>，於是 $V$ 中每個向量 $\alpha$ 可以惟一地和分解成</p>
+        <div class="eqno">$$\alpha=\alpha_1+\alpha_2,\qquad \alpha_1\in U,\ \alpha_2\in U^{\perp},\tag{3}$$<span class="no">(3)</span></div>
+        <p>從而定義了 $V$ 上的線性變換 $P_U:\alpha\mapsto\alpha_1$。我們把 $P_U$ 稱為 $V$ 在 $U$ 上的<strong>正交投影</strong> <span class="en">(orthogonal projection)</span>，把 $\alpha_1$ 稱為 $\alpha$ 在 $U$ 上的<strong>正交投影</strong>。從 (3) 式得出，$\alpha_1\in U$ 是 $\alpha$ 在 $U$ 上的正交投影當且僅當 $\alpha-\alpha_1\in U^{\perp}$。</p>
+      </div>
+      <div class="box theorem">
+        <h3>定理 2 <span class="en">Theorem 2</span></h3>
+        <p><strong>設 $U$ 是歐幾里得空間 $V$ 的一個子空間，對於 $\alpha\in V$，$\alpha_1\in U$ 是 $\alpha$ 在 $U$ 上的正交投影當且僅當</strong></p>
+        <div class="eqno">$$d(\alpha,\alpha_1)\leqslant d(\alpha,\gamma),\qquad\forall\,\gamma\in U.\tag{4}$$<span class="no">(4)</span></div>
+        <p><strong>（即正交投影給出離 $\alpha$ 最近的 $U$ 中的向量。）</strong></p>
+      </div>
+      <p><strong>證明：</strong>必要性 設 $\alpha_1\in U$ 是 $\alpha$ 在 $U$ 上的正交投影，則 $\alpha-\alpha_1\in U^{\perp}$。從而 $\forall\,\gamma\in U$，有 $(\alpha-\alpha_1)\perp(\alpha_1-\gamma)$。由勾股定理得</p>
+      <div class="eqno">$$|\alpha-\alpha_1|^2+|\alpha_1-\gamma|^2=|(\alpha-\alpha_1)+(\alpha_1-\gamma)|^2=|\alpha-\gamma|^2,$$<span class="no"></span></div>
+      <p>由此得出 $|\alpha-\alpha_1|\leqslant|\alpha-\gamma|$，即 $d(\alpha,\alpha_1)\leqslant d(\alpha,\gamma)$。</p>
+      <p>充分性 設 (4) 式成立。假設 $\delta$ 是 $\alpha$ 在 $U$ 上的正交投影，據必要性得 $d(\alpha,\delta)\leqslant d(\alpha,\alpha_1)$。結合 (4) 式得 $d(\alpha,\delta)=d(\alpha,\alpha_1)$。由於 $(\alpha-\delta)\in U^{\perp}$，$(\delta-\alpha_1)\in U$，因此</p>
+      <div class="eqno">$$|\alpha-\alpha_1|^2=|(\alpha-\delta)+(\delta-\alpha_1)|^2=|\alpha-\delta|^2+|\delta-\alpha_1|^2.$$<span class="no"></span></div>
+      <p>由此得出 $|\delta-\alpha_1|^2=0$。因此 $\delta=\alpha_1$。$\blacksquare$</p>
+
+      <h2 class="sec"><span class="tag tag-fenxi">分析</span> 最小二乘解 <span class="en">Least squares solutions</span></h2>
+      <p>正交投影有重要的應用。實際問題中從觀測數據列出的線性方程組 $AX=\beta$ 可能無解，其中 $A=(a_{ij})_{s\times n}$，$\beta=(b_1,\cdots,b_s)'$。把 $A$ 的行向量組記作 $\gamma_1,\gamma_2,\cdots,\gamma_s$。當 $AX=\beta$ 無解時，由於實際問題的需要，我們想找一個列向量 $\alpha=(c_1,c_2,\cdots,c_n)'$，使得當 $x_1=c_1,x_2=c_2,\cdots,x_n=c_n$ 時，下述式子</p>
+      <div class="eqno">$$\sum_{i=1}^{s}\big[(a_{i1}c_1+a_{i2}c_2+\cdots+a_{in}c_n)-b_i\big]^2\tag{5}$$<span class="no">(5)</span></div>
+      <p>達到最小值，這個列向量 $\alpha$ 稱為線性方程組的<strong>最小二乘解</strong> <span class="en">(least squares solution)</span>。如何求 $AX=\beta$ 的最小二乘解？</p>
+      <p>(5) 式是平方和的形式，這使人聯想到它是歐幾里得空間 $\boldsymbol{R}^s$（指定標準內積）中某個向量的長度的平方。這個向量的第 $i$ 個分量是</p>
+      <div class="eqno">$$(a_{i1}c_1+a_{i2}c_2+\cdots+a_{in}c_n)-b_i=\gamma_i\alpha-b_i,\qquad i=1,2,\cdots,s,$$<span class="no"></span></div>
+      <p>因此這個向量是</p>
+      <div class="eqno">$$\begin{bmatrix}\gamma_1\alpha-b_1\\ \gamma_2\alpha-b_2\\ \vdots\\ \gamma_s\alpha-b_s\end{bmatrix}=\begin{bmatrix}\gamma_1\alpha\\ \gamma_2\alpha\\ \vdots\\ \gamma_s\alpha\end{bmatrix}-\begin{bmatrix}b_1\\ b_2\\ \vdots\\ b_s\end{bmatrix}=A\alpha-\beta,\tag{6}$$<span class="no">(6)</span></div>
+      <p>於是 $\alpha$ 是 $AX=\beta$ 的最小二乘解當且僅當 $A\alpha-\beta$ 的長度 $|A\alpha-\beta|$ 最小，即對任意 $X\in\boldsymbol{R}^n$，有 $|A\alpha-\beta|\leqslant|A\alpha-\beta|$。</p>
+      <p>設 $A$ 的列向量組是 $\alpha_1,\alpha_2,\cdots,\alpha_n$，則 $X\in\boldsymbol{R}^n$ 當且僅當 $AX=x_1\alpha_1+x_2\alpha_2+\cdots+x_n\alpha_n\in\langle\alpha_1,\alpha_2,\cdots,\alpha_n\rangle$。把 $A$ 的<strong>列空間</strong> <span class="en">(column space)</span> $\langle\alpha_1,\alpha_2,\cdots,\alpha_n\rangle$ 記作 $U$，於是</p>
+      <div class="box pingzhu">
+        <p>$\alpha$ 是 $AX=\beta$ 的最小二乘解</p>
+        <p>$\iff$ $|A\alpha-\beta|\leqslant|A\alpha-\beta|$，$\forall\,X\in\boldsymbol{R}^n$ $\iff$ $|A\alpha-\beta|\leqslant|\gamma-\beta|$，$\forall\,\gamma\in U$ $\iff$ $d(A\alpha,\beta)\leqslant d(\gamma,\beta)$，$\forall\,\gamma\in U$</p>
+        <p>$\iff$ $A\alpha$ 是 $\beta$ 在 $U$ 上的正交投影 $\iff$ $\beta-A\alpha\in U^{\perp}$</p>
+        <p>$\iff$ $(\beta-A\alpha,\alpha_j)=0$，$j=1,2,\cdots,n$ $\iff$ $\alpha_j'(\beta-A\alpha)=0$，$j=1,2,\cdots,n$</p>
+        <p>$\iff$ $A'(\beta-A\alpha)=0$ $\iff$ $A'A\alpha=A'\beta$。</p>
+      </div>
+      <p>由於</p>
+      <div class="eqno">$$\mathrm{rank}(A'A,A'\beta)=\mathrm{rank}(A'(A,\beta))\leqslant\mathrm{rank}(A')=\mathrm{rank}(A'A),\qquad \mathrm{rank}(A'A,A'\beta)\geqslant\mathrm{rank}(A'A),$$<span class="no"></span></div>
+      <p>因此 $\mathrm{rank}(A'A,A'\beta)=\mathrm{rank}(A'A)$，從而線性方程 $(A'A)X=A'\beta$ 一定有解。<strong>正規方程組</strong> <span class="en">(normal equations)</span>：</p>
+      <div class="eqno">$$(A'A)X=A'\beta.$$<span class="no"></span></div>
+      <p>這样我們把求線性方程組 $AX=\beta$ 的最小二乘解的問題歸結為求線性方程組 $(A'A)X=A'\beta$ 的解。</p>
+
+      <h2 class="sec" id="ex92">習題 9.2</h2>
+      <div class="exercise">
+        <ol>
+          <li>設 $U$ 是歐幾里得空間 $\boldsymbol{R}^4$（指定標準內積）的一個子空間，$U=\langle\alpha_1,\alpha_2\rangle$，其中<br>
+            $$\alpha_1=(1,1,2,1),\qquad \alpha_2=(1,0,0,-2).$$<span class="en-inline">Let $U=\langle\alpha_1,\alpha_2\rangle$ with $\alpha_1=(1,1,2,1)$, $\alpha_2=(1,0,0,-2)$ in $\boldsymbol{R}^4$.</span><br>
+            求 $U^{\perp}$ 的維數和一個正交基。<br><span class="en-inline">Find the dimension of $U^{\perp}$ and an orthogonal basis of $U^{\perp}$.</span></li>
+          <li>設 $V$ 是一個 $n$ 維歐幾里得空間，$\alpha\in V$ 且 $\alpha\neq 0$，求 $\langle\alpha\rangle^{\perp}$ 的維數。<br><span class="en-inline">For $\alpha\neq0$ in an $n$-dimensional Euclidean space $V$, find $\dim\langle\alpha\rangle^{\perp}$.</span></li>
+          <li>設 $U$ 是 $n$ 維歐幾里得空間 $V$ 的一個子空間，證明：$(U^{\perp})^{\perp}=U$。<br><span class="en-inline">Prove $(U^{\perp})^{\perp}=U$ for a subspace $U$ of a finite-dimensional Euclidean space.</span></li>
+          <li>證明：歐幾里得空間 $\boldsymbol{R}^n$（指定標準內積）的任一子空間 $U$ 是一個歐幾里得空間（用 $U$ 中誘導的內積），並且 $U$ 中的一個向量組是 $U$ 的標準正交基當且僅當它是 $V$ 的正交向量組。<br><span class="en-inline">Show any subspace $U$ of $\boldsymbol{R}^n$ with the induced inner product is itself a Euclidean space, and characterise orthonormal systems therein.</span></li>
+          <li>設 $U$ 是 $n$ 維歐幾里得空間 $V$ 的一個子空間，在 $U$ 中取一個標準正交基 $\eta_1,\eta_2,\cdots,\eta_m$，則 $\alpha$ 在 $U$ 上的正交投影 $\alpha_1$ 為<br>
+            $$\alpha_1=\sum_{i=1}^{m}(\alpha,\eta_i)\eta_i.$$<span class="en-inline">With an orthonormal basis $\eta_1,\dots,\eta_m$ of $U$, the orthogonal projection is $\alpha_1=\sum_{i=1}^m(\alpha,\eta_i)\eta_i$.</span><br>
+            利用此公式求例題中向量在 $U$ 上的正交投影。<br><span class="en-inline">Use the formula to compute an orthogonal projection onto $U$.</span></li>
+          <li>在歐幾里得空間 $\boldsymbol{R}^3$（指定標準內積）中，設 $U=\langle\gamma_1,\gamma_2\rangle$，其中 $\gamma_1=(1,2,1)$，$\gamma_2=(1,0,-2)$。求 $\alpha=(1,-3,0)$ 在 $U$ 上的正交投影 $\alpha_1$。<br><span class="en-inline">In $\boldsymbol{R}^3$ let $U=\langle\gamma_1,\gamma_2\rangle$, $\gamma_1=(1,2,1)$, $\gamma_2=(1,0,-2)$; find the orthogonal projection of $\alpha=(1,-3,0)$ onto $U$.</span></li>
+          <li>*設 $U$ 是歐幾里得空間 $V$ 的一個子空間，$P$ 是 $V$ 在 $U$ 上的正交投影，證明：$P$ 具有下述性質：<br>
+            $$(P\alpha,\beta)=(\alpha,P\beta),\qquad\forall\,\alpha,\beta\in V.$$<span class="en-inline">Prove the orthogonal projection $P$ is self-adjoint in the sense $(P\alpha,\beta)=(\alpha,P\beta)$ for all $\alpha,\beta\in V$.</span></li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch9-s1.html"><span class="dir">上一章 previous</span>§1 歐幾里得空間的結構</a>
+        <a href="ch9-s3.html"><span class="dir">下一頁 next</span>§3 正交變換</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

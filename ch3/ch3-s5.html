@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§5 線性方程組有解的充分必要條件 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch3.html">第三章</a>
+    <a href="ch3-s1.html">§1</a>
+    <a href="ch3-s2.html">§2</a>
+    <a href="ch3-s3.html">§3</a>
+    <a href="ch3-s4.html">§4</a>
+    <a href="ch3-s5.html">§5</a>
+    <a href="ch3-s6.html">§6</a>
+    <a href="ch3-s7.html">§7</a>
+    <a href="ch3-s8.html">§8</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§5 有解的充分必要條件</h2>
+    <div class="crumb">Necessary and sufficient conditions for solvability</div>
+    <ul>
+      <li><a href="ch3.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch3-s4.html">§4 矩陣的秩</a></li>
+      <li class="current"><a href="ch3-s5.html">§5 有解的判別</a></li>
+      <li><a href="#ex35">習題 3.5 Exercises</a></li>
+      <li><a href="ch3-s6.html">§6 齊次方程組解集的結構</a></li>
+      <li><a href="ch3-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§5 線性方程組有解的充分必要條件</h1>
+      <p class="page-subtitle">Necessary and sufficient conditions for a linear system to be solvable <span class="en">（書頁 96–99）</span></p>
+
+      <p>現在我們可以用<strong>線性方程組的係數</strong>和<strong>常數項</strong>直接判斷方程組有沒有解、有多少解的問題。</p>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 1（線性方程組有解判別定理）</span> <span class="en">Theorem 1 (criterion for solvability)</span></div>
+        <p>線性方程組</p>
+        $$x_1\alpha_1+x_2\alpha_2+\cdots+x_n\alpha_n=\beta \tag{1}$$
+        <p>有解的充分必要條件是：它的<strong>係數矩陣</strong> <span class="en">(coefficient matrix)</span> $A$ 與<strong>增廣矩陣</strong> <span class="en">(augmented matrix)</span> $\tilde{A}$ 有相同的秩，這裡 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 是線性方程組係數矩陣 $A$ 的列向量組。</p>
+        <p><strong>證明：</strong></p>
+        <p><strong>必要性</strong> <span class="en">(necessity)</span>：設方程組 (1) 有解，則 $\beta$ 可以由向量組 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 線性表出。從而向量組 $\alpha_1,\cdots,\alpha_n,\beta$ 與向量組 $\alpha_1,\cdots,\alpha_n$ 等價，因此</p>
+        $$\mathrm{rank}\{\alpha_1,\cdots,\alpha_n,\beta\}=\mathrm{rank}\{\alpha_1,\cdots,\alpha_n\},$$
+        <p>即 $\mathrm{rank}(\tilde{A})=\mathrm{rank}(A)$。</p>
+        <p><strong>充分性</strong> <span class="en">(sufficiency)</span>：設 $\mathrm{rank}(\tilde{A})=\mathrm{rank}(A)=r$。設 $\alpha_{i_1},\alpha_{i_2},\cdots,\alpha_{i_r}$ 是向量組 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 的一個極大線性無關組。由於向量組 $\alpha_{i_1},\cdots,\alpha_{i_r},\beta$ 可以由向量組 $\alpha_1,\cdots,\alpha_n,\beta$ 線性表出，因此</p>
+        $$\mathrm{rank}\{\alpha_{i_1},\cdots,\alpha_{i_r},\beta\}\leqslant\mathrm{rank}\{\alpha_1,\cdots,\alpha_n,\beta\}=r<r+1.$$
+        <p>由此得出，向量組 $\alpha_{i_1},\cdots,\alpha_{i_r},\beta$ 線性相關。由於 $\alpha_{i_1},\cdots,\alpha_{i_r}$ 線性無關，因此 $\beta$ 可以由 $\alpha_{i_1},\cdots,\alpha_{i_r}$ 線性表出，從而 $\beta$ 可以由 $\alpha_1,\cdots,\alpha_n$ 線性表出，故方程組 (1) 有解。$\blacksquare$</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-pingzhu">評註</span> 兩點說明 <span class="en">Remarks</span></h2>
+      <p><strong>[1]</strong> 從定理 1 看出，判斷線性方程組有沒有解，只要去比較它的係數矩陣與增廣矩陣的秩是否相等。這比第一章給出的判別方法要優越得多。首先，求矩陣的秩有多種方法，不一定非要化成階梯形矩陣。其次，有時不用求出係數矩陣和增廣矩陣的秩的具體數值，也能比較它們的秩是否相等。</p>
+      <p><strong>[2]</strong> 對於線性方程組 (1)，由於向量組 $\alpha_1,\cdots,\alpha_n$ 可以由向量組 $\alpha_1,\cdots,\alpha_n,\beta$ 線性表出，因此</p>
+      $$\mathrm{rank}\{\alpha_1,\cdots,\alpha_n\}\leqslant\mathrm{rank}\{\alpha_1,\cdots,\alpha_n,\beta\},$$
+      <p>即</p>
+      $$\mathrm{rank}(A)\leqslant\mathrm{rank}(\tilde{A}).\tag{2}$$
+      <p>這表明，線性方程組的係數矩陣的秩不會超過增廣矩陣的秩。</p>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> 例 1：複數域上的方程組 <span class="en">Example 1: a system over the complex field</span></h2>
+      <div class="box example">
+        <div class="box-title">例 1</div>
+        <p>判斷下述複數域上的線性方程組有沒有解？</p>
+        <div class="eqno">
+          <div>
+          $$\begin{cases} x_1+\omega^m x_2 & +\omega^{2m}x_3 & +\omega^{3m}x_4 &= b_1,\\ x_1+\omega^{m+1}x_2 & +\omega^{2(m+1)}x_3 & +\omega^{3(m+1)}x_4 &= b_2,\\ x_1+\omega^{m+2}x_2 & +\omega^{2(m+2)}x_3 & +\omega^{3(m+2)}x_4 &= b_3,\end{cases}$$
+          </div>
+          <span class="no">(3)</span>
+        </div>
+        <p>其中 $\omega=\dfrac{-1+\sqrt{3}i}{2}$，$m$ 是正整數。</p>
+        <p><strong>解：</strong>線性方程組 (3) 的增廣矩陣 $\tilde{A}$ 的前 3 列組成的 3 階子式為范德蒙行列式：</p>
+        $$\begin{vmatrix} 1 & \omega^m & \omega^{2m}\\ 1 & \omega^{m+1} & \omega^{2(m+1)}\\ 1 & \omega^{m+2} & \omega^{2(m+2)}\end{vmatrix}.$$
+        <p>容易看出，$\omega^m,\omega^{m+1},\omega^{m+2}$ 兩兩不同，從而上述行列式不等於 0。因此，$\mathrm{rank}(\tilde{A})\geqslant 3$。又 $\tilde{A}$ 只有 3 行，因此 $\mathrm{rank}(\tilde{A})\leqslant 3$。從而 $\mathrm{rank}(\tilde{A})=3$。上述行列式也是方程組 (3) 的係數矩陣 $A$ 的一個 3 階子式，因此 $\mathrm{rank}(A)\geqslant 3$。從而 $\mathrm{rank}(A)=3=\mathrm{rank}(\tilde{A})$。於是線性方程組 (3) 有解。</p>
+      </div>
+
+      <h2 class="sec">有解時，解的個數如何判斷？ <span class="en">Counting solutions when the system is solvable</span></h2>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 2</span> <span class="en">Theorem 2</span></div>
+        <p>線性方程組 (1) 有解時，如果它的係數矩陣 $A$ 的秩等於未知量的個數 $n$，則方程組 (1) 有惟一解；如果 $A$ 的秩小於 $n$，則方程組 (1) 有無窮多個解。</p>
+        <p><strong>證明：</strong>把方程組 (1) 的增廣矩陣 $\tilde{A}$ 經過初等行變換化成階梯形矩陣 $\tilde{J}$，此時係數矩陣 $A$ 化成了階梯形矩陣 $J$，它比 $\tilde{J}$ 少最後一列。由於方程組 (1) 有解，因此此階梯形方程組不會出現「$0=d$（其中 $d\neq 0$）」這種方程。從而 $J$ 與 $\tilde{J}$ 的非零行個數一樣。而 $J$ 的非零行個數等於 $A$ 的秩。於是當 $A$ 的秩（即 $\tilde{J}$ 的非零行個數）等於未知量個數 $n$ 時，方程組 (1) 有惟一解；當 $A$ 的秩小於 $n$ 時，方程組 (1) 有無窮多個解。$\blacksquare$</p>
+      </div>
+      <p>把定理 2 應用到齊次方程組上，便得出：</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-tuilun">推論 3</span> <span class="en">Corollary 3</span></div>
+        <p>齊次線性方程組有非零解的充分必要條件是：它的係數矩陣的秩小於未知量的個數。$\blacksquare$</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> 例 2、例 3 <span class="en">Examples 2 and 3</span></h2>
+      <div class="box example">
+        <div class="box-title">例 2</div>
+        <p>在例 1 中給出的線性方程組 (3) 有多少解？</p>
+        <p><strong>解：</strong>例 1 中已指出方程組 (3) 有解。由於方程組 (3) 的係數矩陣 $A$ 的秩是 3，它小於未知量個數 4，因此方程組 (3) 有無窮多個解。</p>
+      </div>
+      <div class="box example">
+        <div class="box-title">例 3</div>
+        <p>判斷下述齊次線性方程組有沒有非零解？</p>
+        <div class="eqno">
+          <div>
+          $$\begin{cases} x_1+x_2+x_3=0,\\ ax_1+bx_2+cx_3=0,\\ a^2x_1+b^2x_2+c^2x_3=0,\\ a^3x_1+b^3x_2+c^3x_3=0,\end{cases}$$
+          </div>
+          <span class="no">(4)</span>
+        </div>
+        <p>其中 $a,b,c$ 兩兩不同。</p>
+        <p><strong>解：</strong>齊次線性方程組 (4) 的係數矩陣 $A$ 的前 3 行組成的 3 階子式為范德蒙行列式：</p>
+        $$\begin{vmatrix} 1&1&1\\ a&b&c\\ a^2&b^2&c^2\end{vmatrix}.$$
+        <p>由於 $a,b,c$ 兩兩不同，因此這個行列式不等於零。從而 $\mathrm{rank}(A)\geqslant 3$。又由於 $A$ 只有 3 列，因此 $\mathrm{rank}(A)\leqslant 3$。由此得出，$\mathrm{rank}(A)=3$，它等於未知量的個數。因此齊次線性方程組 (4) 只有零解。</p>
+      </div>
+
+      <h2 class="sec" id="ex35">習題 3.5</h2>
+      <div class="exercise">
+        <ol>
+          <li>判斷複數域上的下述線性方程組有沒有解？有多少解？<span class="en-inline">Determine whether the following system over the complex field is solvable; if so, how many solutions does it have?</span>
+            $$\begin{cases} x_1+i^m x_2 & +i^{2m}x_3 & +i^{3m}x_4 &= b_1,\\ x_1+i^{m+1}x_2 & +i^{2(m+1)}x_3 & +i^{3(m+1)}x_4 &= b_2,\\ x_1+i^{m+2}x_2 & +i^{2(m+2)}x_3 & +i^{3(m+2)}x_4 &= b_3,\\ x_1+i^{m+3}x_2 & +i^{2(m+3)}x_3 & +i^{3(m+3)}x_4 &= b_4,\end{cases}$$
+            <p>其中 $i=\sqrt{-1}$，$m$ 是正整數。<span class="en-inline">where $i=\sqrt{-1}$ and $m$ is a positive integer.</span></p>
+          </li>
+          <li>判斷下述線性方程組有沒有解？有多少解？<span class="en-inline">Determine solvability and the number of solutions:</span>
+            $$\begin{cases} x_1+ax_2+a^2x_3+\cdots+a^{n-1}x_n &= b_1,\\ x_1+a^2x_2+a^4x_3+\cdots+a^{2(n-1)}x_n &= b_2,\\ \cdots\cdots\cdots\cdots \\ x_1+a^sx_2+a^{2s}x_3+\cdots+a^{s(n-1)}x_n &= b_s,\end{cases}$$
+            <p>其中 $s<n$，且當 $0<r<s$ 時，$a^r\neq 1$。<span class="en-inline">where $s<n$ and $a^r\neq 1$ whenever $0<r<s$.</span></p>
+          </li>
+          <li>判斷下述線性方程組有沒有解？<span class="en-inline">Determine whether the following system is solvable:</span>
+            $$\begin{cases} x_1+x_2+x_3=1,\\ ax_1+bx_2+cx_3=d,\\ a^2x_1+b^2x_2+c^2x_3=d^2,\\ a^3x_1+b^3x_2+c^3x_3=d^3,\end{cases}$$
+            <p>其中 $a,b,c,d$ 兩兩不同。<span class="en-inline">where $a,b,c,d$ are pairwise distinct.</span></p>
+          </li>
+          <li>已知線性方程組<span class="en-inline">Given the linear system</span>
+            $$\begin{cases} a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\ a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\ \cdots\cdots\cdots\cdots\\ a_{n1}x_1+a_{n2}x_2+\cdots+a_{nn}x_n=b_n\end{cases}$$
+            <p>的係數矩陣 $A$ 的秩等於下述矩陣 $B$ 的秩：<span class="en-inline">has coefficient matrix $A$ whose rank equals that of the matrix</span></p>
+            $$B=\begin{bmatrix} a_{11}&a_{12}&\cdots&a_{1n}&b_1\\ a_{21}&a_{22}&\cdots&a_{2n}&b_2\\ \cdots\cdots\cdots\cdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}&b_n\\ b_1&b_2&\cdots&b_n&0\end{bmatrix},$$
+            <p>證明上述線性方程組有解。<span class="en-inline">prove that the above linear system is solvable.</span></p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch3-s4.html"><span class="dir">上一頁 previous</span>§4 矩陣的秩</a>
+        <a href="ch3-s6.html"><span class="dir">下一頁 next</span>§6 齊次線性方程組的解集的結構</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§4 矩陣可對角化的條件 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch5.html">第五章</a>
+    <a href="ch5-s1.html">§1</a>
+    <a href="ch5-s2.html">§2</a>
+    <a href="ch5-s3.html">§3</a>
+    <a href="ch5-s4.html">§4</a>
+    <a href="ch5-s5.html">§5</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§4 可對角化的條件</h2>
+    <div class="crumb">Conditions for diagonalizability</div>
+    <ul>
+      <li><a href="ch5.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch5-s3.html">§3 特徵值和特徵向量</a></li>
+      <li class="current"><a href="ch5-s4.html">§4 可對角化的條件</a></li>
+      <li><a href="#ex54">習題 5.4 Exercises</a></li>
+      <li><a href="ch5-s5.html">§5 實對稱矩陣的對角化</a></li>
+      <li><a href="ch5-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§4 矩陣可對角化的條件</h1>
+      <p class="page-subtitle">Conditions for a matrix to be diagonalizable <span class="en">（書頁 182–185）</span></p>
+
+      <h2 class="sec"><span class="tag tag-dingli">回顧</span> 從 §2 的定理到特徵語言 <span class="en">Recall: the eigenvalue formulation</span></h2>
+      <p>本章 §2 的定理 2 給出了數域 $K$ 上 $n$ 階矩陣 $A$ 能夠相似於對角矩陣的充分必要條件：$K^n$ 中有 $n$ 個線性無關的列向量 $\alpha_1,\alpha_2,\cdots,\alpha_n$，以及 $K$ 中有 $n$ 個數 $\lambda_1,\lambda_2,\cdots,\lambda_n$，使得</p>
+      $$A\alpha_1=\lambda_1\alpha_1,\quad A\alpha_2=\lambda_2\alpha_2,\quad\cdots,\quad A\alpha_n=\lambda_n\alpha_n,$$
+      <p>這時，令 $U=(\alpha_1,\alpha_2,\cdots,\alpha_n)$，則 $U^{-1}AU=\mathrm{diag}\{\lambda_1,\lambda_2,\cdots,\lambda_n\}$。</p>
+      <p>現在用特徵值和特徵向量的術語可以把這個結論寫成：</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 1</span> <span class="en">Theorem 1</span></div>
+        <p>數域 $K$ 上 $n$ 階矩陣 $A$ 可對角化的充分必要條件是 $A$ 有 $n$ 個線性無關的特徵向量 $\alpha_1,\alpha_2,\cdots,\alpha_n$。此時令</p>
+        $$U=(\alpha_1,\alpha_2,\cdots,\alpha_n),$$
+        <p>則</p>
+        $$U^{-1}AU=\mathrm{diag}\{\lambda_1,\lambda_2,\cdots,\lambda_n\},$$
+        <p>其中 $\lambda_i$ 是 $\alpha_i$ 所屬的特徵值，$i=1,2,\cdots,n$。此時稱上述對角矩陣為 $A$ 的<strong>相似標準形</strong>。除了主對角線上元素的排列次序外，$A$ 的相似標準形是被 $A$ 惟一決定的。$\blacksquare$</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-sikao">思考</span> 如何判斷有 $n$ 個線性無關的特徵向量？ <span class="en">How to test for $n$ independent eigenvectors?</span></h2>
+      <p>首先求出 $n$ 階矩陣 $A$ 的全部特徵值，設 $A$ 的所有不同的特徵值是 $\lambda_1,\lambda_2,\cdots,\lambda_m$。然後對於每個特徵值 $\lambda_j$，求出齊次線性方程組 $(\lambda_jI-A)X=0$ 的一個基礎解系：$\alpha_{j1},\alpha_{j2},\cdots,\alpha_{jr_j}$，它們是 $A$ 的線性無關的特徵向量。自然會想：把這 $m$ 組向量合在一起是否仍線性無關？我們來探討這個問題。</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 2</span> <span class="en">Theorem 2</span></div>
+        <p>設 $\lambda_1,\lambda_2$ 是數域 $K$ 上 $n$ 階矩陣 $A$ 的不同的特徵值，$\alpha_1,\alpha_2,\cdots,\alpha_s$ 與 $\beta_1,\beta_2,\cdots,\beta_r$ 分別為 $A$ 的屬於 $\lambda_1,\lambda_2$ 的線性無關的特徵向量，則 $\alpha_1,\cdots,\alpha_s,\beta_1,\cdots,\beta_r$ 線性無關。</p>
+        <p><strong>證明：</strong>設</p>
+        $$k_1\alpha_1+k_2\alpha_2+\cdots+k_s\alpha_s+l_1\beta_1+l_2\beta_2+\cdots+l_r\beta_r=0. \tag{1}$$
+        <p>(1) 式兩邊左乘 $A$，得</p>
+        $$k_1A\alpha_1+k_2A\alpha_2+\cdots+k_sA\alpha_s+l_1A\beta_1+l_2A\beta_2+\cdots+l_rA\beta_r=0,$$
+        <p>從而有</p>
+        $$k_1\lambda_1\alpha_1+k_2\lambda_1\alpha_2+\cdots+k_s\lambda_1\alpha_s+l_1\lambda_2\beta_1+l_2\lambda_2\beta_2+\cdots+l_r\lambda_2\beta_r=0. \tag{2}$$
+        <p>由於 $\lambda_1\neq\lambda_2$，因此 $\lambda_1,\lambda_2$ 不全為 0。不妨設 $\lambda_2\neq 0$。在 (1) 式兩邊乘以 $\lambda_2$，得</p>
+        $$k_1\lambda_2\alpha_1+k_2\lambda_2\alpha_2+\cdots+k_s\lambda_2\alpha_s+l_1\lambda_2\beta_1+l_2\lambda_2\beta_2+\cdots+l_r\lambda_2\beta_r=0. \tag{3}$$
+        <p>(2) 式減去 (3) 式，得</p>
+        $$k_1(\lambda_1-\lambda_2)\alpha_1+k_2(\lambda_1-\lambda_2)\alpha_2+\cdots+k_s(\lambda_1-\lambda_2)\alpha_s=0.$$
+        <p>由於 $\lambda_1\neq\lambda_2$，因此從上式得</p>
+        $$k_1\alpha_1+k_2\alpha_2+\cdots+k_s\alpha_s=0. \tag{4}$$
+        <p>由於 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 線性無關，因此從 (4) 式得 $k_1=k_2=\cdots=k_s=0$。把它們代入 (1) 式，得</p>
+        $$l_1\beta_1+l_2\beta_2+\cdots+l_r\beta_r=0. \tag{5}$$
+        <p>由於 $\beta_1,\beta_2,\cdots,\beta_r$ 線性無關，因此從 (5) 式得 $l_1=l_2=\cdots=l_r=0$。從而 $\alpha_1,\alpha_2,\cdots,\alpha_s,\beta_1,\beta_2,\cdots,\beta_r$ 線性無關。$\blacksquare$</p>
+      </div>
+      <p>對於 $A$ 的不同特徵值的個數作數學歸納法，可得到：</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 3</span> <span class="en">Theorem 3</span></div>
+        <p>設 $\lambda_1,\lambda_2,\cdots,\lambda_m$ 是數域 $K$ 上 $n$ 階矩陣 $A$ 的不同的特徵值，$\alpha_{j1},\cdots,\alpha_{jr_j}$ 是 $A$ 的屬於 $\lambda_j$ 的線性無關的特徵向量，$j=1,2,\cdots,m$，則向量組</p>
+        $$\alpha_{11},\cdots,\alpha_{1r_1},\ \cdots,\ \alpha_{m1},\cdots,\alpha_{mr_m}$$
+        <p>是線性無關的。$\blacksquare$</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-tuilun">推論 4</span> <span class="en">Corollary 4</span></div>
+        <p>$n$ 階矩陣 $A$ 的屬於不同特徵值的特徵向量是線性無關的。$\blacksquare$</p>
+      </div>
+      <p>從定理 3 得出，設 $\lambda_1,\lambda_2,\cdots,\lambda_m$ 是數域 $K$ 上 $n$ 階矩陣 $A$ 的所有不同的特徵值，$\alpha_{j1},\cdots,\alpha_{jr_j}$ 是齊次線性方程組 $(\lambda_jI-A)X=0$ 的一個基礎解系，$j=1,2,\cdots,m$，則 $A$ 的特徵向量組</p>
+      $$\alpha_{11},\cdots,\alpha_{1r_1},\cdots,\alpha_{m1},\cdots,\alpha_{mr_m}$$
+      <p>一定線性無關。如果 $r_1+r_2+\cdots+r_m=n$，則 $A$ 有 $n$ 個線性無關的特徵向量，從而 $A$ 可對角化。如果 $r_1+r_2+\cdots+r_m<n$，則 $A$ 沒有 $n$ 個線性無關的特徵向量，從而 $A$ 不可以對角化。從上面的議論得到：</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 5</span> <span class="en">Theorem 5</span></div>
+        <p>數域 $K$ 上 $n$ 階矩陣 $A$ 可對角化的充分必要條件是：$A$ 的屬於不同特徵值的特徵子空間的維數之和等於 $n$。$\blacksquare$</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-tuilun">推論 6</span> <span class="en">Corollary 6</span></div>
+        <p>數域 $K$ 上 $n$ 階矩陣 $A$ 如果有 $n$ 個不同的特徵值，則 $A$ 可對角化。$\blacksquare$</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> 例 <span class="en">Examples</span></h2>
+      <div class="box example">
+        <div class="box-title">例</div>
+        <p>本章 §3 的例 1 中，2 階矩陣 $A$ 有兩個不同的特徵值，因此 $A$ 可對角化。</p>
+        <p>§3 的例 2 中，3 階矩陣 $A$ 有 3 個線性無關的特徵向量：$\alpha_1,\alpha_2,\alpha_3$，因此 $A$ 可對角化。令</p>
+        $$U=\begin{bmatrix}-2&2&1\\ 1&0&2\\ 0&1&-2\end{bmatrix},\quad\text{則 }U^{-1}AU=\begin{bmatrix}3&0&0\\ 0&3&0\\ 0&0&-6\end{bmatrix}.$$
+        <p>§3 的例 3 中，2 階矩陣 $A$ 看成實數域上的矩陣，它沒有特徵值，從而它沒有特徵向量，因此它不能對角化。$A$ 看成複數域上矩陣，它有两個不同的特徵值，因此它可對角化。</p>
+      </div>
+
+      <h2 class="sec" id="ex54">習題 5.4</h2>
+      <div class="exercise">
+        <ol>
+          <li>習題 5.3 的第 1，2 題中，哪些矩陣可對角化？哪些矩陣不能對角化？對於可對角化的矩陣 $A$，求可逆矩陣 $U$，使得 $U^{-1}AU$ 為對角矩陣，並且寫出這個對角矩陣。</li>
+          <li>設 $A=\begin{bmatrix}a_{11}&a_{12}&a_{13}&a_{14\\ 0&a_{22}&a_{23}&a_{24\\ 0&0&a_{33}&a_{34\\ 0&0&0&a_{44}\end{bmatrix}$，其中 $a_{11},a_{22},a_{33},a_{44}$ 兩兩不同，判斷 $A$ 是否可對角化。</li>
+          <li>設 $A=\begin{bmatrix}1&2\\ -1&4\end{bmatrix}$，求 $A^m$（$m$ 是任一正整數）。</li>
+          <li>證明：如果 $\alpha$ 與 $\beta$ 是數域 $K$ 上 $n$ 階矩陣 $A$ 的屬於不同特徵值的特徵向量，則 $\alpha+\beta$ 不是 $A$ 的特徵向量。</li>
+          <li>設 $A$ 是數域 $K$ 上的 $n$ 階矩陣。證明：如果 $K^n$ 中任意非零向量都是 $A$ 的特徵向量，則 $A$ 一定是數量矩陣。</li>
+          <li>證明：不為零矩陣的冪零矩陣不能對角化。</li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch5-s3.html"><span class="dir">上一頁 previous</span>§3 特徵值和特徵向量</a>
+        <a href="ch5-s5.html"><span class="dir">下一頁 next</span>§5 實對稱矩陣的對角化</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

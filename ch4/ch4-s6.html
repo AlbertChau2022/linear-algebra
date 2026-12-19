@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§6 正交矩陣 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch4.html">第四章</a>
+    <a href="ch4-s1.html">§1</a>
+    <a href="ch4-s2.html">§2</a>
+    <a href="ch4-s3.html">§3</a>
+    <a href="ch4-s4.html">§4</a>
+    <a href="ch4-s5.html">§5</a>
+    <a href="ch4-s6.html">§6</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§6 正交矩陣</h2>
+    <div class="crumb">Orthogonal matrices</div>
+    <ul>
+      <li><a href="ch4.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch4-s5.html">§5 矩陣的分塊</a></li>
+      <li class="current"><a href="ch4-s6.html">§6 正交矩陣</a></li>
+      <li><a href="#ex46">習題 4.6 Exercises</a></li>
+      <li><a href="ch4-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§6 正交矩陣</h1>
+      <p class="page-subtitle">Orthogonal matrices <span class="en">（書頁 158–167）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 從幾何條件到定義 <span class="en">From geometry to the definition</span></h2>
+      <p>在平面上取一個直角坐標系 $Oxy$，設向量 $\alpha,\beta$ 的坐標分別是 $(a_1,a_2)$，$(b_1,b_2)$。如果 $\alpha,\beta$ 都是單位向量，並且互相垂直，則它們的坐標滿足：</p>
+      <div class="eqno">
+        <div>$$a_1^2+a_2^2=1,\quad a_1b_1+a_2b_2=0,\quad b_1^2+b_2^2=1,\quad b_1a_1+b_2a_2=0.\tag{1}$$</div>
+      </div>
+      <p>上述 4 個等式可以寫成一個矩陣等式：</p>
+      <div class="eqno">
+        <div>$$\begin{bmatrix}a_1&a_2\\ b_1&b_2\end{bmatrix}\begin{bmatrix}a_1&b_1\\ a_2&b_2\end{bmatrix}=\begin{bmatrix}1&0\\ 0&1\end{bmatrix},\tag{2}$$</div>
+      </div>
+      <p>設矩陣 $A$ 的第 1，2 行分別為 $\alpha,\beta$ 的坐標，則由 (2) 式得 $AA'=I$。根據 $\alpha,\beta$ 的幾何意義，我們很自然地把這個矩陣 $A$ 稱為<strong>正交矩陣</strong> <span class="en">(orthogonal matrix)</span>。這一節我們來研究正交矩陣的性質，尤其是它的行（列）向量組的特性。</p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 定義與等價刻畫 <span class="en">Definition and equivalent characterizations</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 1</span> <span class="en">Definition 1</span></div>
+        <p>實數域上的方陣 $A$ 如果滿足</p>
+        $$AA'=I, \tag{3}$$
+        <p>則稱 $A$ 是<strong>正交矩陣</strong>。</p>
+        <p>從定義 1 得出：</p>
+        $$\text{實數域上的方陣 }A\text{ 是正交矩陣}\iff AA'=I\iff A\text{ 可逆，並且 }A^{-1}=A'\iff A'A=I. \tag{4,5}$$
+      </div>
+      <div class="box example">
+        <div class="box-title">例 1</div>
+        <p>判斷下述矩陣是否正交矩陣：$A=\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}$。由於 $AA'=I$，它是正交矩陣。</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-fenxi">論證</span> 行（列）向量組的性質 <span class="en">Properties of the row (column) systems</span></h2>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 1</span> <span class="en">Theorem 1</span></div>
+        <p>設實數域上 $n$ 階矩陣 $A$ 的行向量組為 $\gamma_1,\gamma_2,\cdots,\gamma_n$；列向量組為 $\alpha_1,\alpha_2,\cdots,\alpha_n$，則</p>
+        <p>（1）$A$ 為正交矩陣當且僅當 $A$ 的行向量組滿足</p>
+        $$\gamma_i\gamma_j'=\begin{cases}1, & \text{當 }i=j,\\ 0, & \text{當 }i\neq j;\end{cases} \tag{6}$$
+        <p>（2）$A$ 為正交矩陣當且僅當 $A$ 的列向量組滿足</p>
+        $$\alpha_i'\alpha_j=\begin{cases}1, & \text{當 }i=j,\\ 0, & \text{當 }i\neq j.\end{cases} \tag{7}$$
+        <p><strong>證明：</strong>（1）$A$ 為正交矩陣 $\iff AA'=I$ $\iff \begin{bmatrix}\gamma_1\\ \gamma_2\\ \vdots\\ \gamma_n\end{bmatrix}(\gamma_1',\gamma_2',\cdots,\gamma_n')=\begin{bmatrix}1&0&\cdots&0\\ 0&1&\cdots&0\\ \vdots&\vdots&&\vdots\\ 0&0&\cdots&1\end{bmatrix}$ $\iff \gamma_i\gamma_j'=\delta_{ij}$。（2）類似可證。$\blacksquare$</p>
+      </div>
+      <p>我們引進一個符號 $\delta_{ij}$，它的含意是</p>
+      $$\delta_{ij}=\begin{cases}1, & \text{當 }i=j,\\ 0, & \text{當 }i\neq j.\end{cases}$$
+      <p>$\delta_{ij}$ 稱為 <strong>Kronecker（克羅內克）記號</strong>。採用這個符號，(6) 式和 (7) 式分別寫成：$\gamma_i\gamma_j'=\delta_{ij}$，$1\leqslant i,j\leqslant n$；$\alpha_i'\alpha_j=\delta_{ij}$，$1\leqslant i,j\leqslant n$。</p>
+
+      <h2 class="sec">內積與正交向量組 <span class="en">Inner product and orthogonal systems</span></h2>
+      <p>定理 1 告訴我們，正交矩陣的行向量組滿足 (6) 式，列向量組滿足 (7) 式。這兩組式子的左端都是兩個 $n$ 元有序數組的對應元素的乘積之和，與幾何空間中兩個向量的內積在直角坐標系中的計算公式相像。由此類比，我們可以在實數域上的 $n$ 維向量空間 $\mathbb{R}^n$ 中也引進內積的概念。</p>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 2</span> <span class="en">Definition 2</span></div>
+        <p>在 $\mathbb{R}^n$ 中，任給 $\alpha=(a_1,a_2,\cdots,a_n)$，$\beta=(b_1,b_2,\cdots,b_n)$，規定</p>
+        $$(\alpha,\beta)\stackrel{\text{def}}{=}a_1b_1+a_2b_2+\cdots+a_nb_n, \tag{8}$$
+        <p>這個二元實值函數 $(\alpha,\beta)$ 稱為 $\mathbb{R}^n$ 的一個<strong>內積</strong> <span class="en">(inner product)</span>，通常稱這個內積為 $\mathbb{R}^n$ 的<strong>標準內積</strong>。(8) 式也可寫成 $(\alpha,\beta)=\alpha\beta'$。如果 $\alpha,\beta$ 是列向量，則 $(\alpha,\beta)=\alpha'\beta$。</p>
+      </div>
+      <p>容易直接按照定義驗證 $\mathbb{R}^n$ 的標準內積具有下列基本性質：對一切 $\alpha,\beta,\gamma\in\mathbb{R}^n$，$k\in\mathbb{R}$，有</p>
+      <ul>
+        <li>1° $(\alpha,\beta)=(\beta,\alpha)$（對稱性）；</li>
+        <li>2° $(\alpha+\gamma,\beta)=(\alpha,\beta)+(\gamma,\beta)$（線性性之一）；</li>
+        <li>3° $(k\alpha,\beta)=k(\alpha,\beta)$（線性性之二）；</li>
+        <li>4° $(\alpha,\alpha)\geqslant 0$，等號成立當且僅當 $\alpha=0$（正定性）。</li>
+      </ul>
+      <p>$n$ 維向量空間 $\mathbb{R}^n$ 有了標準內積後，就稱 $\mathbb{R}^n$ 為一個<strong>歐幾里得空間</strong> <span class="en">(Euclidean space)</span>。在歐幾里得空間 $\mathbb{R}^n$ 中，向量 $\alpha$ 的<strong>長度</strong> <span class="en">(length)</span> $|\alpha|$ 規定為</p>
+      $$|\alpha|\stackrel{\text{def}}{=}\sqrt{(\alpha,\alpha)}. \tag{9}$$
+      <p>長度為 1 的向量稱為<strong>單位向量</strong> <span class="en">(unit vector)</span>。顯然，$\alpha$ 是單位向量的充分必要條件為 $(\alpha,\alpha)=1$。容易驗證：$|k\alpha|=|k||\alpha|$。於是對於 $\alpha\neq 0$，有 $|\alpha|^{-1}\alpha$ 一定是單位向量。把非零向量 $\alpha$ 乘以 $|\alpha|^{-1}$，稱為把 $\alpha$ <strong>單位化</strong> <span class="en">(normalize)</span>。</p>
+      <p>在歐幾里得空間 $\mathbb{R}^n$ 中，如果 $(\alpha,\beta)=0$，則稱 $\alpha$ 與 $\beta$ 是<strong>正交的</strong> <span class="en">(orthogonal)</span>，記作 $\alpha\perp\beta$。顯然，零向量與任何向量都正交。歐幾里得空間 $\mathbb{R}^n$ 中，由非零向量組成的向量組如果其中每兩個不同的向量都正交（即它們兩兩正交），則稱它們是<strong>正交向量組</strong> <span class="en">(orthogonal vector system)</span>。如果正交向量組的每個向量都是單位向量，則稱它為<strong>正交單位向量組</strong> <span class="en">(orthonormal vector system)</span>。</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">命題 2</span> <span class="en">Proposition 2</span></div>
+        <p>歐幾里得空間 $\mathbb{R}^n$ 中，正交向量組一定是線性無關的。</p>
+        <p><strong>證明：</strong>設 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 是正交向量組。設</p>
+        $$k_1\alpha_1+k_2\alpha_2+\cdots+k_s\alpha_s=0. \tag{10}$$
+        <p>把 (10) 式兩端的向量都與 $\alpha_i\ (1\leqslant i\leqslant s)$ 作內積，得</p>
+        $$(k_1\alpha_1+k_2\alpha_2+\cdots+k_s\alpha_s,\alpha_i)=(0,\alpha_i).$$
+        <p>由於 $(\alpha_j,\alpha_i)=0$，當 $j\neq i$ 時，因此由上式得</p>
+        $$k_i(\alpha_i,\alpha_i)=0.$$
+        <p>由於 $\alpha_i\neq 0$，因此 $(\alpha_i,\alpha_i)\neq 0$。從而由上式得 $k_i=0$，其中 $i=1,2,\cdots,s$。於是 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 線性無關。$\blacksquare$</p>
+        <p><strong>注：</strong>據命題 2 得，歐幾里得空間 $\mathbb{R}^n$ 中，$n$ 個向量組成的正交向量組一定是 $\mathbb{R}^n$ 的一個基，稱它為<strong>正交基</strong> <span class="en">(orthogonal basis)</span>。$n$ 個單位向量組成的正交向量組稱為 $\mathbb{R}^n$ 的一個<strong>標準正交基</strong> <span class="en">(standard orthonormal basis)</span>。例如，容易看出，$\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n$ 是兩兩正交的，並且每個都是單位向量，因此它們是 $\mathbb{R}^n$ 的一個標準正交基。</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">命題 3</span> <span class="en">Proposition 3</span></div>
+        <p>實數域上 $n$ 階矩陣 $A$ 是正交矩陣的充分必要條件為：$A$ 的行（列）向量組是歐幾里得空間 $\mathbb{R}^n$ 的一個標準正交基。</p>
+        <p><strong>證明：</strong>設 $A$ 的行向量組為 $\gamma_1,\gamma_2,\cdots,\gamma_n$，則</p>
+        <p class="flow">
+        $$A\text{ 是正交矩陣}\iff \gamma_i\gamma_j'=\delta_{ij}\iff (\gamma_i,\gamma_j)=\delta_{ij}\iff \gamma_1,\gamma_2,\cdots,\gamma_n\text{ 是標準正交基}.$$
+        </p>
+        <p>同理可證，$A$ 的列向量組是 $\mathbb{R}^n$ 的一個標準正交基。$\blacksquare$</p>
+        <p><strong>注：</strong>命題 3 告訴我們，構造正交矩陣等價於求標準正交基。許多實際問題需要構造正交矩陣，於是我們要設法求標準正交基。</p>
+      </div>
+
+      <h2 class="sec">施密特（Schmidt）正交化過程 <span class="en">The Schmidt orthonormalization process</span></h2>
+      <p>平面上給定了兩個不共線向量 $\alpha_1,\alpha_2$，我們很容易找到一個正交向量組 $\beta_1,\beta_2$（見圖 4-2）：</p>
+      $$\beta_1=\alpha_1,\qquad \beta_2=\alpha_2+k\alpha_1.$$
+      <p>為了求待定係數 $k$，在上式兩邊用 $\alpha_1$ 去作內積，得 $(\beta_2,\alpha_1)=(\alpha_2+k\alpha_1,\alpha_1)$，從而</p>
+      $$0=(\alpha_2,\alpha_1)+k(\alpha_1,\alpha_1),\qquad k=-\frac{(\alpha_2,\alpha_1)}{(\alpha_1,\alpha_1)},$$
+      <p>於是</p>
+      $$\beta_2=\alpha_2-\frac{(\alpha_2,\alpha_1)}{(\alpha_1,\alpha_1)}\alpha_1=\alpha_2-\frac{(\alpha_2,\beta_1)}{(\beta_1,\beta_1)}\beta_1. \tag{11}$$
+      <p>從幾何上的這個例子受到啟發，對於歐幾里得空間 $\mathbb{R}^n$，我們可以做一個線性無關的向量組出發，構造一個正交向量組。</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 4</span> <span class="en">Theorem 4</span></div>
+        <p>設 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 是歐幾里得空間 $\mathbb{R}^n$ 的一個線性無關的向量組，令</p>
+        $$\beta_1=\alpha_1,\qquad \beta_2=\alpha_2-\frac{(\alpha_2,\beta_1)}{(\beta_1,\beta_1)}\beta_1,\qquad\cdots,\qquad \beta_s=\alpha_s-\sum_{j=1}^{s-1}\frac{(\alpha_s,\beta_j)}{(\beta_j,\beta_j)}\beta_j, \tag{12}$$
+        <p>則 $\beta_1,\beta_2,\cdots,\beta_s$ 是正交向量組，並且 $\beta_1,\beta_2,\cdots,\beta_s$ 與 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 等價。</p>
+        <p><strong>證明：</strong>對線性無關的向量組所含向量的個數 $s$ 作數學歸納法。$s=1$ 時顯然。假設 $s=k$ 時命題為真，即 $\beta_1,\cdots,\beta_k$ 是正交向量組，且它與 $\alpha_1,\cdots,\alpha_k$ 等價。現在看 $s=k+1$ 的情形。由於</p>
+        $$\beta_{k+1}=\alpha_{k+1}-\sum_{j=1}^{k}\frac{(\alpha_{k+1},\beta_j)}{(\beta_j,\beta_j)}\beta_j, \tag{13}$$
+        <p>因此當 $1\leqslant i\leqslant k$ 時，</p>
+        $$(\beta_{k+1},\beta_i)=(\alpha_{k+1},\beta_i)-\sum_{j=1}^{k}\frac{(\alpha_{k+1},\beta_j)}{(\beta_j,\beta_j)}(\beta_j,\beta_i)=(\alpha_{k+1},\beta_i)-\frac{(\alpha_{k+1},\beta_i)}{(\beta_i,\beta_i)}(\beta_i,\beta_i)=0.$$
+        <p>這表明 $\beta_{k+1}$ 與 $\beta_i$ 正交（$i=1,2,\cdots,k$）。從 (13) 式以及歸納假设可以看出，$\beta_{k+1}$ 可以由 $\alpha_1,\cdots,\alpha_{k+1}$ 線性表出，並且表出式中 $\alpha_{k+1}$ 的係數為 1，因此 $\beta_{k+1}\neq 0$。於是 $\beta_1,\beta_2,\cdots,\beta_{k+1}$ 是正交向量組，且它與 $\alpha_1,\cdots,\alpha_{k+1}$ 等價。據數學歸納法原理，命題為真。$\blacksquare$</p>
+      </div>
+      <p>定理 4 給出了由歐幾里得空間 $\mathbb{R}^n$ 中一個線性無關的向量組出發，構造出與它等價的一個正交向量組的方法，這種方法稱為<strong>施密特（Schmidt）正交化過程</strong> <span class="en">(Schmidt orthonormalization process)</span>。只要再將 $\beta_1,\beta_2,\cdots,\beta_s$ 中每個向量單位化，即令</p>
+      $$\eta_i=\frac{1}{|\beta_i|}\beta_i,\quad i=1,2,\cdots,s, \tag{14}$$
+      <p>則 $\eta_1,\eta_2,\cdots,\eta_s$ 是與 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 等價的正交單位向量組。</p>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> 例 2 <span class="en">Example 2</span></h2>
+      <div class="box example">
+        <div class="box-title">例 2</div>
+        <p>在歐幾里得空間 $\mathbb{R}^3$ 中，設向量組</p>
+        $$\alpha_1=\begin{bmatrix}2\\ -1\\ 0\end{bmatrix},\quad \alpha_2=\begin{bmatrix}2\\ 0\\ 1\end{bmatrix},$$
+        <p>求與 $\alpha_1,\alpha_2$ 等價的正交單位向量組。</p>
+        <p><strong>解：</strong>首先正交化：令</p>
+        $$\beta_1=\alpha_1,\qquad \beta_2=\alpha_2-\frac{(\alpha_2,\beta_1)}{(\beta_1,\beta_1)}\beta_1=\begin{bmatrix}2\\0\\1\end{bmatrix}-\frac45\begin{bmatrix}2\\-1\\0\end{bmatrix}=\begin{bmatrix}\tfrac25\\ \tfrac45\\ 1\end{bmatrix}.$$
+        <p>然後單位化：令</p>
+        $$\eta_1=\frac{1}{|\beta_1|}\beta_1=\frac{1}{\sqrt5}\begin{bmatrix}2\\-1\\0\end{bmatrix}=\begin{bmatrix}\tfrac{2}{5}\sqrt5\\[2pt] -\tfrac15\sqrt5\\[2pt] 0\end{bmatrix},\qquad \eta_2=\frac{1}{|\beta_2|}\beta_2=\frac{1}{\sqrt{\tfrac95}}\begin{bmatrix}\tfrac25\\ \tfrac45\\ 1\end{bmatrix}=\begin{bmatrix}\tfrac{2}{15}\sqrt5\\[2pt] \tfrac{4}{15}\sqrt5\\[2pt] \tfrac13\sqrt5\end{bmatrix}.$$
+        <p>則 $\eta_1,\eta_2$ 是與 $\alpha_1,\alpha_2$ 等價的正交單位向量組。</p>
+      </div>
+
+      <h2 class="sec" id="ex46">習題 4.6</h2>
+      <div class="exercise">
+        <ol>
+          <li>判斷下列矩陣是否是正交矩陣：<span class="en-inline">Determine whether the following matrices are orthogonal:</span>
+            <p class="flow">(1)&nbsp; $\begin{bmatrix}\\tfrac{\sqrt3}{2}&-\tfrac12\\ \tfrac12&\\tfrac{\sqrt3}{2}\end{bmatrix}$;&nbsp; (2)&nbsp; $\begin{bmatrix}\\tfrac{\sqrt2}{2}&-\\tfrac{\sqrt2}{2}\\ \\tfrac{\sqrt2}{2}&\\tfrac{\sqrt2}{2}\end{bmatrix}$;</p>
+            <p class="flow">(3)&nbsp; $\begin{bmatrix}\\tfrac{\sqrt3}{2}&\tfrac12\\ \tfrac12&-\\tfrac{\sqrt3}{2}\end{bmatrix}$;&nbsp; (4)&nbsp; $\begin{bmatrix}\\tfrac{\sqrt2}{2}&\\tfrac{\sqrt2}{2}\\ \\tfrac{\sqrt2}{2}&-\\tfrac{\sqrt2}{2}\end{bmatrix}$;</p>
+            <p class="flow">(5)&nbsp; $\begin{bmatrix}-\tfrac12&-\\tfrac{\sqrt3}{2}\\ \\tfrac{\sqrt3}{2}&-\tfrac12\end{bmatrix}$;&nbsp; (6)&nbsp; $\begin{bmatrix}-\tfrac12&\\tfrac{\sqrt3}{2}\\ \\tfrac{\sqrt3}{2}&\tfrac12\end{bmatrix}$;</p>
+            <p class="flow">(7)&nbsp; $\begin{bmatrix}1&0\\0&-1\end{bmatrix}$;&nbsp; (8)&nbsp; $\begin{bmatrix}1&1\\1&-1\end{bmatrix}$.</p>
+          </li>
+          <li>求第 1 題中各個矩陣的行列式。</li>
+          <li>證明：如果 $A$ 是實數域上 $n$ 階對稱矩陣，$T$ 是 $n$ 階正交矩陣，則 $T^{-1}AT$ 是對稱矩陣。</li>
+          <li>證明：實數域上的 $n$ 階矩陣 $A$ 如果具有下列三個性質中的任意兩個性質，則必有第三個性質：正交矩陣，對稱矩陣，對合矩陣。</li>
+          <li>證明：如果正交矩陣 $A$ 是上三角矩陣，則 $A$ 一定是對角矩陣，並且其主對角元是 1 或 $-1$。</li>
+          <li>在歐幾里得空間 $\mathbb{R}^4$ 中，計算 $(\alpha,\beta)$：<span class="en-inline">Compute the inner product:</span>
+            <p class="flow">(1)&nbsp; $\alpha=(-1,0,3,-5)$，$\beta=(4,-2,0,1)$;&nbsp; (2)&nbsp; $\alpha=\left(\\tfrac{\sqrt3}{2},-\tfrac13,\\tfrac{\sqrt3}{4},-1\right)$，$\beta=\left(-\\tfrac{\sqrt3}{2},-2,\sqrt3,\tfrac23\right)$.</p>
+          </li>
+          <li>在歐幾里得空間 $\mathbb{R}^4$ 中，把下列向量單位化：<span class="en-inline">Normalize the following vectors:</span>
+            <p class="flow">(1)&nbsp; $\alpha=(3,0,-1,4)$;&nbsp; (2)&nbsp; $\alpha=(5,1,-2,0)$.</p>
+          </li>
+          <li>證明：在歐幾里得空間 $\mathbb{R}^n$ 中，如果 $\alpha$ 與 $\beta$ 正交，則對任意實數 $k,l$，有 $k\alpha$ 與 $l\beta$ 也正交。</li>
+          <li>證明：在歐幾里得空間 $\mathbb{R}^n$ 中，如果 $\beta$ 與 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 都正交，則 $\beta$ 與 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 的任一線性組合也正交。</li>
+          <li>證明：在歐幾里得空間 $\mathbb{R}^n$ 中，如果 $\alpha$ 與任意向量都正交，則 $\alpha=0$。</li>
+          <li>在歐幾里得空間 $\mathbb{R}^3$ 中，設向量組 <span class="en-inline">In $\mathbb{R}^3$, given the vector system</span> $\alpha_1=\begin{bmatrix}1\\-2\\0\end{bmatrix}$，$\alpha_2=\begin{bmatrix}1\\0\\-1\end{bmatrix}$，$\alpha_3=\begin{bmatrix}1\\0\\0\end{bmatrix}$，求與 $\alpha_1,\alpha_2$ 等價的正交單位向量組。</li>
+          <li>在歐幾里得空間 $\mathbb{R}^4$ 中，設向量組 $\alpha_1=\begin{bmatrix}1\\1\\0\\0\end{bmatrix}$，$\alpha_2=\begin{bmatrix}1\\0\\1\\0\end{bmatrix}$，$\alpha_3=\begin{bmatrix}1\\0\\0\\-1\end{bmatrix}$，求與 $\alpha_1,\alpha_2,\alpha_3$ 等價的正交單位向量組。</li>
+          <li>設 $A$ 是 $n$ 階正交矩陣，證明：對於歐幾里得空間 $\mathbb{R}^n$ 中任一列向量 $\alpha$，都有 $|A\alpha|=|\alpha|$。</li>
+          <li>設 $A$ 是實數域上的 $n$ 階可逆矩陣，證明：$A$ 可以分解成 <span class="en-inline">Prove: $A$ can be factored as</span> $A=TB$，其中 $T$ 是正交矩陣，$B$ 是上三角矩陣，並且 $B$ 的主對角元都為正數；證明這種分解是惟一的。（此即 <strong>QR 分解</strong> <span class="en-inline">(QR decomposition)</span>。）</li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch4-s5.html"><span class="dir">上一頁 previous</span>§5 矩陣的分塊</a>
+        <a href="ch4-glossary.html"><span class="dir">下一頁 next</span>第四章 術語中英對照</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

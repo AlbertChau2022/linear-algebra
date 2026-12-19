@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§6 齊次線性方程組的解集的結構 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch3.html">第三章</a>
+    <a href="ch3-s1.html">§1</a>
+    <a href="ch3-s2.html">§2</a>
+    <a href="ch3-s3.html">§3</a>
+    <a href="ch3-s4.html">§4</a>
+    <a href="ch3-s5.html">§5</a>
+    <a href="ch3-s6.html">§6</a>
+    <a href="ch3-s7.html">§7</a>
+    <a href="ch3-s8.html">§8</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§6 齊次方程組解集的結構</h2>
+    <div class="crumb">Structure of the solution set of a homogeneous system</div>
+    <ul>
+      <li><a href="ch3.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch3-s5.html">§5 有解的判別</a></li>
+      <li class="current"><a href="ch3-s6.html">§6 齊次方程組解集的結構</a></li>
+      <li><a href="#ex36">習題 3.6 Exercises</a></li>
+      <li><a href="ch3-s7.html">§7 非齊次方程組解集的結構</a></li>
+      <li><a href="ch3-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§6 齊次線性方程組的解集的結構</h1>
+      <p class="page-subtitle">Structure of the solution set of a homogeneous linear system <span class="en">（書頁 100–106）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 解空間從哪裡來？ <span class="en">Where the solution space comes from</span></h2>
+      <p>數域 $K$ 上 $n$ 元齊次線性方程組</p>
+      <div class="eqno">
+        <div>$$x_1\alpha_1+x_2\alpha_2+\cdots+x_n\alpha_n=0 \tag{1}$$</div>
+      </div>
+      <p>的一個解是數域 $K$ 上的一個 $n$ 元有序數組，從而被視為 $K^n$ 中的一個向量，稱它為方程組 (1) 的一個<strong>解向量</strong> <span class="en">(solution vector)</span>。因此，齊次線性方程組 (1) 的解集 $W$ 是 $K^n$ 的一個非空子集。當方程組 (1) 有非零解時，它就有無窮多個解，這無窮多個解之間有什麼關係呢？即方程組 (1) 的解集 $W$ 的結構如何？這就是本節要討論的問題。</p>
+      <p>讓我們從幾何空間中受到啟發。實數域 $\mathbb{R}$ 上做一個 3 元齊次線性方程表示過原點的一個平面，因此 3 元齊次線性方程組的解集 $W$ 或者是過原點的一條直線，或者是過原點的一個平面，或者是原點（即零向量）。如果 $W$ 是過原點的一條直線 $l$，則 $W$ 中每個向量可以由 $l$ 的一個方向向量線性表出。如果 $W$ 是過原點的一個平面 $\pi$，則 $W$ 中每個向量可以由平面 $\pi$ 上不共線的兩個向量線性表出。這表明解集 $W$ 中無窮多個向量可以用 $W$ 中一個或兩個向量線性表出。</p>
+      <p>一般地，當數域 $K$ 上 $n$ 元齊次線性方程組有非零解時，它的解集 $W$ 中無窮多個向量能不能用 $W$ 中有限多個向量線性表出？這首先需要研究齊次線性方程組的解的性質。</p>
+
+      <h2 class="sec"><span class="tag tag-fenxi">分析</span> 解的封閉性 <span class="en">Closure properties of solutions</span></h2>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">性質 1</span> <span class="en">Property 1</span></div>
+        <p>齊次線性方程組 (1) 的任意兩個解的和還是方程組 (1) 的解。即，如果 $\gamma,\delta\in W$，則 $\gamma+\delta\in W$。</p>
+        <p><strong>證明：</strong>任取方程組 (1) 的兩個解 $\gamma=(c_1,c_2,\cdots,c_n)'$，$\delta=(d_1,d_2,\cdots,d_n)'$，則</p>
+        $$c_1\alpha_1+c_2\alpha_2+\cdots+c_n\alpha_n=0,\qquad d_1\alpha_1+d_2\alpha_2+\cdots+d_n\alpha_n=0.$$
+        <p>將上面兩個式子相加得 $(c_1+d_1)\alpha_1+(c_2+d_2)\alpha_2+\cdots+(c_n+d_n)\alpha_n=0$，這表明 $\gamma+\delta=(c_1+d_1,\cdots,c_n+d_n)'$ 是方程組 (1) 的一個解。$\blacksquare$</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">性質 2</span> <span class="en">Property 2</span></div>
+        <p>齊次線性方程組 (1) 的任意一個解的倍數還是方程組 (1) 的一個解。即，如果 $\gamma\in W$，$k\in K$，則 $k\gamma\in W$。</p>
+        <p><strong>證明：</strong>設 $\gamma\in W$，則 $c_1\alpha_1+\cdots+c_n\alpha_n=0$，從而 $(kc_1)\alpha_1+(kc_2)\alpha_2+\cdots+(kc_n)\alpha_n=0$，因此 $k\gamma\in W$。$\blacksquare$</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 線性子空間 <span class="en">Linear subspace</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 1</span> <span class="en">Definition 1</span></div>
+        <p>$K^n$ 的一個非空子集 $U$ 如果滿足條件：</p>
+        <p>1° $\gamma,\delta\in U\Rightarrow\gamma+\delta\in U$；<br>
+        2° $\gamma\in U,\ k\in K\Rightarrow k\gamma\in U$，</p>
+        <p>則稱 $U$ 是 $K^n$ 的一個<strong>線性子空間</strong> <span class="en">(linear subspace)</span>，簡稱為<strong>子空間</strong>。條件 1° 稱為 $U$ 對於 $K^n$ 的<strong>加法封閉</strong> <span class="en">(closed under addition)</span>，條件 2° 稱為 $U$ 對於 $K^n$ 的<strong>數量乘法封閉</strong> <span class="en">(closed under scalar multiplication)</span>。</p>
+      </div>
+      <p>於是從性質 1 和性質 2 看出，齊次線性方程組 (1) 的解集 $W$ 是 $K^n$ 的一個子空間，稱為方程組 (1) 的<strong>解空間</strong> <span class="en">(solution space)</span>。</p>
+      <p>$\{0\}$ 是 $K^n$ 的一個子空間，稱為<strong>零子空間</strong> <span class="en">(zero subspace)</span>。$K^n$ 本身也是 $K^n$ 的一個子空間。$\{0\}$ 和 $K^n$ 稱為<strong>平凡的子空間</strong> <span class="en">(trivial subspace)</span>，其餘的子空間稱為<strong>非平凡的</strong> <span class="en">(nontrivial)</span>。</p>
+      <p>如果齊次線性方程組 (1) 只有零解，則它的解空間是零子空間。如果方程組 (1) 有非零解，則它的解空間是非零子空間。</p>
+
+      <h2 class="sec">基礎解系 <span class="en">Fundamental system of solutions</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 2</span> <span class="en">Definition 2</span></div>
+        <p>齊次線性方程組 (1) 有非零解時，如果它有有限多個解 $\eta_1,\eta_2,\cdots,\eta_t$ 滿足：</p>
+        <p>1° $\eta_1,\eta_2,\cdots,\eta_t$ 線性無關；<br>
+        2° 方程組 (1) 的每一個解都可以由 $\eta_1,\eta_2,\cdots,\eta_t$ 線性表出，</p>
+        <p>則稱 $\eta_1,\eta_2,\cdots,\eta_t$ 是齊次線性方程組 (1) 的一個<strong>基礎解系</strong> <span class="en">(fundamental system of solutions)</span>。</p>
+        <p>如果方程組 (1) 有一個基礎解系 $\eta_1,\eta_2,\cdots,\eta_t$，那麼它的解集 $W$ 為</p>
+        $$W=\{k_1\eta_1+k_2\eta_2+\cdots+k_t\eta_t\mid k_i\in K,\ i=1,2,\cdots,t\}.$$
+        <p>解集 $W$ 的代表元素 $k_1\eta_1+k_2\eta_2+\cdots+k_t\eta_t$（其中 $k_1,k_2,\cdots,k_t\in K$）稱為齊次線性方程組 (1) 的<strong>通解</strong> <span class="en">(general solution)</span>。</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 1</span> <span class="en">Theorem 1</span></div>
+        <p>數域 $K$ 上 $n$ 元齊次線性方程組 (1) 的係數矩陣 $A$ 的秩小於未知量個數 $n$ 時，它一定有基礎解系；並且它的每一個基礎解系所含解向量的個數等於 $n-\mathrm{rank}(A)$。</p>
+        <p><strong>證明：</strong>設方程組 (1) 的係數矩陣 $A$ 的秩為 $r$。把 $A$ 經過初等行變換化成<strong>簡化行階梯形矩陣</strong> <span class="en">(reduced row echelon form)</span> $J$。由於 $\mathrm{rank}(A)=r$，所以 $J$ 有 $r$ 個非零行，從而 $J$ 有 $r$ 個主元。不妨設它們分別在第 $1,2,\cdots,r$ 列，即 $J$ 形如</p>
+        $$J=\begin{bmatrix} 1&0&0&\cdots&0&0&b_{1,r+1}&\cdots&b_{1n}\\ 0&1&0&\cdots&0&0&b_{2,r+1}&\cdots&b_{2n}\\ \vdots&\vdots&\vdots&&\vdots&\vdots&\vdots&&\vdots\\ 0&0&0&\cdots&0&1&b_{r,r+1}&\cdots&b_{rn}\\ 0&0&0&\cdots&0&0&0&\cdots&0\\ \vdots&\vdots&\vdots&&\vdots&\vdots&\vdots&&\vdots\\ 0&0&0&\cdots&0&0&0&\cdots&0\end{bmatrix}.$$
+        <p>於是立即得到方程組 (1) 的一般解為</p>
+        <div class="eqno">
+          <div>
+          $$\begin{cases} x_1=-b_{1,r+1}x_{r+1}-\cdots-b_{1n}x_n,\\ x_2=-b_{2,r+1}x_{r+1}-\cdots-b_{2n}x_n,\\ \cdots\cdots\cdots\cdots\\ x_r=-b_{r,r+1}x_{r+1}-\cdots-b_{rn}x_n,\\ x_{r+1}=x_{r+1},\\ \cdots\\ x_n=x_n,\end{cases}$$
+          </div>
+          <span class="no">(2)</span>
+        </div>
+        <p>其中 $x_{r+1},\cdots,x_n$ 是<strong>自由未知量</strong> <span class="en">(free unknowns)</span>。讓自由未知量分別取下面 $n-r$ 組值：</p>
+        <p class="flow">
+        $$\begin{bmatrix}1\\0\\\vdots\\0\\0\end{bmatrix},\quad \begin{bmatrix}0\\1\\\vdots\\0\\0\end{bmatrix},\quad\cdots,\quad \begin{bmatrix}0\\0\\\vdots\\0\\1\end{bmatrix},\tag{3}$$
+        </p>
+        <p>則得到方程組 (1) 的 $n-r$ 個解：</p>
+        $$\eta_1=\begin{bmatrix}-b_{1,r+1}\\ \vdots\\ -b_{r,r+1}\\ 1\\ 0\\ \vdots\\ 0\end{bmatrix},\quad \eta_2=\begin{bmatrix}-b_{1,r+2}\\ \vdots\\ -b_{r,r+2}\\ 0\\ 1\\ \vdots\\ 0\end{bmatrix},\quad\cdots,\quad \eta_{n-r}=\begin{bmatrix}-b_{1n}\\ \vdots\\ -b_{rn}\\ 0\\ 0\\ \vdots\\ 1\end{bmatrix}.\tag{4}$$
+        <p>因為 (3) 式中的 $n-r$ 個向量線性無關，所以它們的延伸組 $\eta_1,\eta_2,\cdots,\eta_{n-r}$ 也線性無關。任取方程組 (1) 的一個解 $\eta=(c_1,\cdots,c_n)'$，則 $\eta$ 滿足一般解公式 (2)，從而解向量 $\eta$ 可以寫成</p>
+        $$\eta=c_{r+1}\eta_1+\cdots+c_n\eta_{n-r}.\tag{5}$$
+        <p>因此方程組 (1) 的每一個解都可以由 $\eta_1,\cdots,\eta_{n-r}$ 線性表出，從而它們是方程組 (1) 的一個基礎解系，它包含的解向量的個數為 $n-\mathrm{rank}(A)$。</p>
+        <p>任取方程組 (1) 的一個基礎解系 $\delta_1,\delta_2,\cdots,\delta_m$。由基礎解系的定義得出，$\eta_1,\cdots,\eta_{n-r}$ 與 $\delta_1,\cdots,\delta_m$ 等價，又它們都線性無關。據本章 §3 的推論 4 得，$m=n-r$。因此每一個基礎解系所含向量的個數都等於 $n-\mathrm{rank}(A)$。$\blacksquare$</p>
+      </div>
+      <p>定理 1 的證明過程給出了求齊次線性方程組 (1) 的基礎解系的方法，即：</p>
+      <ul>
+        <li><strong>第一步：</strong>把方程組 (1) 的係數矩陣 $A$ 經過初等行變換化成簡化行階梯形矩陣 $J$；</li>
+        <li><strong>第二步：</strong>從 $J$ 直接寫出方程組 (1) 的一般解公式；</li>
+        <li><strong>第三步：</strong>在一般解公式中，每一次讓一個自由未知量取值 1，其餘自由未知量取值 0，求出方程組 (1) 的一個解向量。這樣得到的 $n-r$ 個解向量就構成方程組 (1) 的一個基礎解系，其中 $r=\mathrm{rank}(A)$。</li>
+      </ul>
+      <p>在定理 1 的證明過程中，我們讓自由未知量 $x_{r+1},\cdots,x_n$ 分別取 (3) 式中的 $n-r$ 組值；也可以讓它們取下面 $n-r$ 組值：</p>
+      <p class="flow">
+      $$\begin{bmatrix}d_1\\0\\\vdots\\0\\0\end{bmatrix},\quad \begin{bmatrix}0\\d_2\\\vdots\\0\\0\end{bmatrix},\quad\cdots,\quad \begin{bmatrix}0\\0\\\vdots\\0\\d_{n-r}\end{bmatrix},\tag{6}$$
+      </p>
+      <p>其中 $d_1d_2\cdots d_{n-r}\neq 0$。顯然 (6) 式中的 $n-r$ 個向量線性無關。把它們代入一般解公式中，所得到的 $n-r$ 個解向量是它們的延伸組，從而也線性無關，構成方程組 (1) 的又一基礎解系。</p>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> 例 1 <span class="en">Example 1</span></h2>
+      <div class="box example">
+        <div class="box-title">例 1</div>
+        <p>求數域 $K$ 上下述齊次線性方程組的一個基礎解系，並且寫出它的解集：</p>
+        <div class="eqno">
+          <div>
+          $$\begin{cases} x_1-3x_2+5x_3-2x_4=0,\\ -2x_1+x_2-3x_3+x_4=0,\\ -x_1-7x_2+9x_3-4x_4=0,\end{cases}$$
+          </div>
+          <span class="no">(7)</span>
+        </div>
+        <p><strong>解：</strong>對齊次線性方程組的係數矩陣進行初等行變換：</p>
+        <p class="flow">
+        $$\begin{bmatrix} 1&-3&5&-2\\ -2&1&-3&1\\ -1&-7&9&-4\end{bmatrix}\rightarrow\begin{bmatrix} 1&0&\tfrac45&-\tfrac15\\ 0&1&-\tfrac75&\tfrac35\\ 0&0&0&0\end{bmatrix}.$$
+        </p>
+        <p>於是方程組 (7) 的一般解為</p>
+        <div class="eqno">
+          <div>
+          $$\begin{cases} x_1=-\dfrac45 x_3+\dfrac15 x_4,\\[2pt] x_2=\dfrac75 x_3-\dfrac35 x_4,\end{cases}$$
+          </div>
+          <span class="no">(8)</span>
+        </div>
+        <p>其中 $x_3,x_4$ 是自由未知量。因此方程組 (7) 的一個基礎解系為</p>
+        $$\eta_1=\begin{bmatrix}-4\\7\\5\\0\end{bmatrix},\qquad \eta_2=\begin{bmatrix}1\\-3\\0\\5\end{bmatrix}.$$
+        <p>從而方程組 (7) 的解集 $W$ 為</p>
+        $$W=\{k_1\eta_1+k_2\eta_2\mid k_1,k_2\in K\}.$$
+      </div>
+
+      <h2 class="sec" id="ex36">習題 3.6</h2>
+      <div class="exercise">
+        <ol>
+          <li>求數域 $K$ 上下列齊次線性方程組的一個基礎解系，並且寫出它的解集：<span class="en-inline">Find a fundamental system of solutions of each homogeneous system and describe its solution set:</span>
+            <p class="flow">
+            (1)&nbsp; $\begin{cases} x_1-3x_2+x_3-2x_4=0,\\ -5x_1+x_2-2x_3+3x_4=0,\\ -x_1-11x_2+2x_3-5x_4=0,\\ 3x_1+5x_2+x_4=0;\end{cases}$
+            </p>
+            <p class="flow">
+            (2)&nbsp; $\begin{cases} 3x_1-x_2+2x_3+x_4=0,\\ x_1+3x_2-x_3+2x_4=0,\\ -2x_1+5x_2+x_3-x_4=0,\\ 3x_1+10x_2+x_3+4x_4=0,\\ -2x_1+15x_2-4x_3+4x_4=0;\end{cases}$
+            </p>
+            <p class="flow">
+            (3)&nbsp; $\begin{cases} 2x_1-5x_2+x_3-3x_4=0,\\ -3x_1+4x_2-2x_3+x_4=0,\\ x_1+2x_2-x_3+3x_4=0,\\ -2x_1+15x_2-6x_3+13x_4=0;\end{cases}$
+            </p>
+            <p class="flow">
+            (4)&nbsp; $\begin{cases} x_1-3x_2+x_3-2x_4-x_5=0,\\ -3x_1+9x_2-3x_3+6x_4+3x_5=0,\\ 2x_1-6x_2+2x_3-4x_4-2x_5=0,\\ 5x_1-15x_2+5x_3-10x_4-5x_5=0.\end{cases}$
+            </p>
+          </li>
+          <li>證明：設 $\eta_1,\eta_2,\cdots,\eta_t$ 是齊次線性方程組 (1) 的一個基礎解系，則與 $\eta_1,\eta_2,\cdots,\eta_t$ 等價的線性無關的向量組也是方程組 (1) 的基礎解系。<span class="en-inline">Prove: if $\eta_1,\dots,\eta_t$ is a fundamental system of solutions of the homogeneous system (1), then any linearly independent system equivalent to it is also a fundamental system of solutions.</span></li>
+          <li>證明：設 $n$ 元齊次線性方程組 (1) 的係數矩陣的秩為 $r\ (<n)$，則方程組 (1) 的任意 $n-r$ 個線性無關的解向量都是它的一個基礎解系。<span class="en-inline">Prove: if the coefficient matrix of the homogeneous system (1) has rank $r<n$, then any $n-r$ linearly independent solution vectors form a fundamental system of solutions.</span></li>
+          <li>證明：設 $n$ 元齊次線性方程組 (1) 的係數矩陣的秩為 $r\ (<n)$，$\delta_1,\delta_2,\cdots,\delta_m$ 是方程組 (1) 的解向量，則 <span class="en-inline">Prove:</span> $\mathrm{rank}\{\delta_1,\delta_2,\cdots,\delta_m\}\leqslant n-r$。</li>
+          <li>設 $n$ 個方程的 $n$ 元齊次線性方程組的係數矩陣 $A$ 的行列式等於零，並且 $A$ 的 $(k,l)$ 元的<strong>代數餘子式</strong> <span class="en">(algebraic cofactor)</span> $A_{kl}\neq 0$。證明：$\eta_1=(A_{k1},A_{k2},\cdots,A_{kn})'$ 是這個齊次線性方程組的一個基礎解系。<span class="en-inline">Suppose the coefficient matrix $A$ of an $n$-equation homogeneous system has determinant zero and an algebraic cofactor $A_{kl}\neq 0$. Prove that $\eta_1=(A_{k1},\dots,A_{kn})'$ is a fundamental system of solutions (consisting of one solution vector).</span></li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch3-s5.html"><span class="dir">上一頁 previous</span>§5 線性方程組有解的充分必要條件</a>
+        <a href="ch3-s7.html"><span class="dir">下一頁 next</span>§7 非齊次線性方程組的解集的結構</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

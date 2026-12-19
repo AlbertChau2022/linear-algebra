@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§2 矩陣的相似 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch5.html">第五章</a>
+    <a href="ch5-s1.html">§1</a>
+    <a href="ch5-s2.html">§2</a>
+    <a href="ch5-s3.html">§3</a>
+    <a href="ch5-s4.html">§4</a>
+    <a href="ch5-s5.html">§5</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§2 矩陣的相似</h2>
+    <div class="crumb">Similarity of matrices</div>
+    <ul>
+      <li><a href="ch5.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch5-s1.html">§1 矩陣的相抵</a></li>
+      <li class="current"><a href="ch5-s2.html">§2 矩陣的相似</a></li>
+      <li><a href="#ex52">習題 5.2 Exercises</a></li>
+      <li><a href="ch5-s3.html">§3 特徵值和特徵向量</a></li>
+      <li><a href="ch5-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§2 矩陣的相似</h1>
+      <p class="page-subtitle">Similarity of matrices <span class="en">（書頁 171–173）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 為什麼要研究相似？ <span class="en">Why study similarity?</span></h2>
+      <p>設 $A$ 是方陣，你能求出 $A^m$ 嗎？如果有可逆矩陣 $U$，使得 $U^{-1}AU=D$，並且 $D^m$ 容易計算，那麼</p>
+      $$A^m=(UDU^{-1})^m=(UDU^{-1})(UDU^{-1})\cdots(UDU^{-1})=UD^mU^{-1}.$$
+      <p>於是 $A^m$ 就比較容易計算了。為了尋找較簡單的矩陣 $D$（$D^m$ 容易計算），就需要研究形如 $U^{-1}AU$ 這樣的矩陣。為此我們引出下述概念。</p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 相似的定義與性質 <span class="en">Definition and properties</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 1</span> <span class="en">Definition 1</span></div>
+        <p>設 $A$ 與 $B$ 都是數域 $K$ 上 $n$ 階矩陣，如果存在數域 $K$ 上的一個 $n$ 階可逆矩陣 $U$，使得</p>
+        $$U^{-1}AU=B, \tag{1}$$
+        <p>則稱 $A$ 與 $B$ 是<strong>相似的</strong> <span class="en">(similar)</span>，記作 $A\sim B$。</p>
+      </div>
+      <p>從定義容易得出，數域 $K$ 上 $n$ 階矩陣之間的相似關係具有下列性質：</p>
+      <ul>
+        <li>1° 反身性：任一 $n$ 階矩陣 $A$ 與自身相似；</li>
+        <li>2° 對稱性：如果 $A\sim B$，則 $B\sim A$；</li>
+        <li>3° 傳遞性：如果 $A\sim B$，$B\sim C$，則 $A\sim C$。</li>
+      </ul>
+      <p>矩陣的相似對於矩陣的運算具有下面的性質：</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">命題 1</span> <span class="en">Proposition 1</span></div>
+        <p>如果 $B_1=U^{-1}A_1U$，$B_2=U^{-1}A_2U$，則</p>
+        $$B_1+B_2=U^{-1}(A_1+A_2)U,\qquad B_1B_2=U^{-1}(A_1A_2)U,\qquad B_1^m=U^{-1}A_1^mU,$$
+        <p>其中 $m$ 是正整數。<strong>證明：</strong>直接計算可得結論。$\blacksquare$</p>
+      </div>
+      <p>相似的矩陣有許多共同的性質：</p>
+      <ul>
+        <li><strong>1° 相似的矩陣其行列式的值相同。</strong><br>
+        <strong>證明：</strong>設 $A\sim B$，則存在可逆矩陣 $U$，使得 $U^{-1}AU=B$。從而 $|B|=|U^{-1}AU|=|U^{-1}||A||U|=|U|^{-1}|A||U|=|A|$。$\blacksquare$</li>
+        <li><strong>2° 相似的矩陣或者都可逆，或者都不可逆；並且當它們可逆時，它們的逆矩陣也相似。</strong><br>
+        <strong>證明：</strong>由性質 1° 即得結論的前半部分。現在設 $A\sim B$，且 $A$ 可逆，則有可逆矩陣 $U$，使得 $U^{-1}AU=B$，從而 $B^{-1}=(U^{-1}AU)^{-1}=U^{-1}A^{-1}U$，因此 $A^{-1}\sim B^{-1}$。$\blacksquare$</li>
+        <li><strong>3° 相似的矩陣有相同的秩。</strong><br>
+        <strong>證明：</strong>設 $A\sim B$，則有可逆矩陣 $U$，使得 $U^{-1}AU=B$，從而 $A$ 與 $B$ 相抵，因此 $A$ 與 $B$ 的秩相等。$\blacksquare$</li>
+      </ul>
+      <p>$n$ 階矩陣 $A$ 的主對角線上元素的和稱為 $A$ 的<strong>蹟</strong> <span class="en">(trace)</span>，記作 $\mathrm{tr}(A)$。矩陣的蹟具有下列性質：</p>
+      <div class="eqno">
+        <div>$$\mathrm{tr}(A+B)=\mathrm{tr}(A)+\mathrm{tr}(B);\qquad \mathrm{tr}(kA)=k\,\mathrm{tr}(A);\qquad \mathrm{tr}(AB)=\mathrm{tr}(BA). \tag{2,3,4}$$</div>
+      </div>
+      <p>(2)，(3) 式是顯然的。(4) 式的證明如下：設 $A=(a_{ij})$，$B=(b_{ij})$，則</p>
+      $$\mathrm{tr}(AB)=\sum_{i=1}^{n}(AB)(i;i)=\sum_{i=1}^{n}\Big(\sum_{k=1}^{n}a_{ik}b_{ki}\Big),\qquad \mathrm{tr}(BA)=\sum_{k=1}^{n}\Big(\sum_{i=1}^{n}b_{ki}a_{ik}\Big)=\sum_{i=1}^{n}\Big(\sum_{k=1}^{n}a_{ik}b_{ki}\Big),$$
+      <p>因此 $\mathrm{tr}(AB)=\mathrm{tr}(BA)$。$\blacksquare$</p>
+      <ul>
+        <li><strong>4° 相似的矩陣有相同的蹟。</strong><br>
+        <strong>證明：</strong>設 $A\sim B$，則有可逆矩陣 $U$，使得 $U^{-1}AU=B$。於是 $\mathrm{tr}(B)=\mathrm{tr}(U^{-1}(AU))=\mathrm{tr}((AU)U^{-1})=\mathrm{tr}(A)$。$\blacksquare$</li>
+      </ul>
+
+      <h2 class="sec"><span class="tag tag-sikao">思考</span> 對角化的線索 <span class="en">The clue to diagonalization</span></h2>
+      <p>如果 $A$ 相似於一個對角矩陣 $D$，則 $D^m$ 容易計算，從而 $A^m$ 也就比較容易計算。是不是任何一個方陣都能相似於一個對角矩陣？當能夠相似於對角矩陣時，如何找可逆矩陣 $U$？</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 2</span> <span class="en">Theorem 2</span></div>
+        <p>數域 $K$ 上的 $n$ 階矩陣 $A$ 能夠相似於對角矩陣的充分必要條件是：$K^n$ 中有 $n$ 個線性無關的列向量 $\alpha_1,\alpha_2,\cdots,\alpha_n$，以及 $K$ 中有 $n$ 個數 $\lambda_1,\lambda_2,\cdots,\lambda_n$，使得</p>
+        $$A\alpha_1=\lambda_1\alpha_1,\quad A\alpha_2=\lambda_2\alpha_2,\quad\cdots,\quad A\alpha_n=\lambda_n\alpha_n. \tag{5}$$
+        <p>這時，令 $U=(\alpha_1,\alpha_2,\cdots,\alpha_n)$，則 $U^{-1}AU=\mathrm{diag}\{\lambda_1,\lambda_2,\cdots,\lambda_n\}$。$\blacksquare$</p>
+        <p><strong>注：</strong>如果一個 $n$ 階矩陣 $A$ 能夠相似於對角矩陣 $D$，則稱 $A$ <strong>可對角化</strong> <span class="en">(diagonalizable)</span>，把對角矩陣 $D$ 稱為 $A$ 的<strong>相似標準形</strong> <span class="en">(similarity normal form)</span>。下一節我們將介紹如何求這些向量。</p>
+      </div>
+
+      <h2 class="sec" id="ex52">習題 5.2</h2>
+      <div class="exercise">
+        <ol>
+          <li>證明：如果 $A\sim B$，則 $kA\sim kB$，$A'\sim B'$。</li>
+          <li>證明：如果 $A$ 可逆，則 $AB\sim BA$。</li>
+          <li>證明：如果 $A_1\sim B_1$，$A_2\sim B_2$，則 $\begin{bmatrix}A_1&0\\ 0&A_2\end{bmatrix}\sim\begin{bmatrix}B_1&0\\ 0&B_2\end{bmatrix}$。</li>
+          <li>證明：如果 $A$ 與 $B$ 可交換，則 $U^{-1}AU$ 與 $U^{-1}BU$ 也可交換。</li>
+          <li>設 $f(x)=a_0+a_1x+\cdots+a_mx^m$ 是數域 $K$ 上的一個一元多項式，設 $A$ 是數域 $K$ 上的 $n$ 階矩陣，定義 $f(A)=a_0I+a_1A+\cdots+a_mA^m$，稱 $f(A)$ 是<strong>矩陣 $A$ 的多項式</strong> <span class="en">(polynomial of a matrix)</span>。證明：如果 $A\sim B$，則 $f(A)\sim f(B)$。</li>
+          <li>證明：如果 $A$ 可對角化，則 $A\sim A'$。</li>
+          <li>證明：如果數域 $K$ 上的 $n$ 階矩陣 $A,B$ 滿足 $AB-BA=A$，則 $A$ 不可逆。</li>
+          <li>證明：與冪等矩陣相似的矩陣仍是冪等矩陣。</li>
+          <li>證明：與對合矩陣相似的矩陣仍是對合矩陣。</li>
+          <li>方陣 $A$ 稱為<strong>冪零矩陣</strong> <span class="en">(nilpotent matrix)</span>，如果 $A$ 的某個正整數冪等於零矩陣。使 $A^l=0$ 成立的最小正整數 $l$ 稱為 $A$ 的<strong>冪零指數</strong> <span class="en">(index of nilpotency)</span>。證明：與冪零矩陣相似的矩陣仍是冪零矩陣，並且其冪零指數相同。</li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch5-s1.html"><span class="dir">上一頁 previous</span>§1 矩陣的相抵</a>
+        <a href="ch5-s3.html"><span class="dir">下一頁 next</span>§3 特徵值和特徵向量</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

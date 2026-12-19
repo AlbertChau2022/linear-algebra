@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三章 線性方程組的進一步理論 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch3.html">第三章</a>
+    <a href="ch3-s1.html">§1</a>
+    <a href="ch3-s2.html">§2</a>
+    <a href="ch3-s3.html">§3</a>
+    <a href="ch3-s4.html">§4</a>
+    <a href="ch3-s5.html">§5</a>
+    <a href="ch3-s6.html">§6</a>
+    <a href="ch3-s7.html">§7</a>
+    <a href="ch3-s8.html">§8</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>第三章 線性方程組的進一步理論</h2>
+    <div class="crumb">Further theory of linear systems</div>
+    <ul>
+      <li class="current"><a href="ch3.html">章導讀 Chapter opening</a></li>
+      <li class="section-label">§1</li>
+      <li><a href="ch3-s1.html"><i>n</i> 維向量空間 <i>K</i><sup><i>n</i></sup></a></li>
+      <li class="section-label">§2</li>
+      <li><a href="ch3-s2.html">線性相關與線性無關</a></li>
+      <li><a href="ch3-s2.html#ex32">習題 3.2 Exercises</a></li>
+      <li class="section-label">§3</li>
+      <li><a href="ch3-s3.html">向量組的秩 Rank of a vector system</a></li>
+      <li><a href="ch3-s3.html#ex33">習題 3.3 Exercises</a></li>
+      <li class="section-label">§4</li>
+      <li><a href="ch3-s4.html">矩陣的秩 Rank of a matrix</a></li>
+      <li><a href="ch3-s4.html#ex34">習題 3.4 Exercises</a></li>
+      <li class="section-label">§5</li>
+      <li><a href="ch3-s5.html">有解的充分必要條件 Solvability</a></li>
+      <li><a href="ch3-s5.html#ex35">習題 3.5 Exercises</a></li>
+      <li class="section-label">§6</li>
+      <li><a href="ch3-s6.html">齊次方程組解集的結構 Homogeneous</a></li>
+      <li><a href="ch3-s6.html#ex36">習題 3.6 Exercises</a></li>
+      <li class="section-label">§7</li>
+      <li><a href="ch3-s7.html">非齊次方程組解集的結構 Non-homogeneous</a></li>
+      <li><a href="ch3-s7.html#ex37">習題 3.7 Exercises</a></li>
+      <li class="section-label">§8</li>
+      <li><a href="ch3-s8.html">基·維數 Basis and dimension</a></li>
+      <li><a href="ch3-s8.html#ex38">習題 3.8 Exercises</a></li>
+      <li class="section-label">附錄</li>
+      <li><a href="ch3-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">第三章 線性方程組的進一步理論</h1>
+      <p class="page-subtitle">Chapter 3 Further theory of linear systems <span class="en">（書頁 65–116）</span></p>
+
+      <h2 class="sec"><span class="tag tag-sikao">思考</span> 為什麼需要進一步理論？ <span class="en">Why further theory</span></h2>
+      <p>第二章 gave us the coefficient determinant criterion for an $n$-equation, $n$-unknown system: it has a unique solution iff $|A|\neq0$。但這個判別方法只適用於方程個數與未知量個數相等的方程組；而且當行列式等於零時，只能得出「無解或有無窮多個解」，沒有區分出何時無解、何時有無窮多個解。能不能對於<strong>任意的</strong>線性方程組，直接從它的係數和常數項判斷有沒有解、有多少解？為此需要建立線性方程組的進一步理論；這套理論還能讓我們弄清楚方程組有無窮多個解時，<strong>解集的結構</strong>。</p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 一個例子 <span class="en">A motivating example</span></h2>
+      <p>判斷下述線性方程組有沒有解？有多少解？</p>
+      <div class="eqno">
+        <div>
+        $$\begin{cases}
+        x_1-x_2=-2,\\
+        x_1-2x_2=-5,\\
+        3x_1-4x_2=-9,
+        \end{cases}$$
+        </div>
+        <span class="no">(1)</span>
+      </div>
+      <p>按第一章的方法，把增廣矩陣經初等行變換化成階梯形矩陣：</p>
+      <p class="flow">
+      $$\begin{bmatrix}1&-1&-2\\ 1&-2&-5\\ 3&-4&-9\end{bmatrix}\rightarrow\begin{bmatrix}1&-1&-2\\ 0&-1&-3\\ 0&-1&-3\end{bmatrix}\rightarrow\begin{bmatrix}1&-1&-2\\ 0&-1&-3\\ 0&0&0\end{bmatrix},$$
+      </p>
+      <p>由此看出，方程組 (1) 有解，並且有無窮多個解（$x_2$ 是自由未知量）。注意化簡過程中出現的「把一行的倍數加到另一行」：例如把第 1 行的 $(-3)$ 倍加到第 3 行，$(-3)(1,-1,-2)=(-3,3,6)$，$(-3,3,6)+(3,-4,-9)=(0,-1,-3)$。<strong>對數組作這種「倍乘再加」的運算，正是本章要抽象出來的線性運算。</strong></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 本章路線圖 <span class="en">Roadmap</span></h2>
+      <p>本章借助<strong>向量</strong> <span class="en">(vector)</span>與<strong>秩</strong> <span class="en">(rank)</span>的語言，回答四個核心問題：</p>
+      <ul>
+        <li>齊次線性方程組的解集如何描述？<span class="en-inline">（解集的結構 structure of the solution set）</span></li>
+        <li>何時有解？何時無解？何時有無窮多個解？<span class="en-inline">（有解的判別 solvability criteria）</span></li>
+        <li>向量組與矩陣的「大小」如何度量？<span class="en-inline">（秩 rank）</span></li>
+        <li>什麼是<strong>基</strong>與<strong>維數</strong>？<span class="en-inline">（基 basis 與維數 dimension）</span></li>
+      </ul>
+      <p>本章路線：§1 引入向量空間 $K^n$；§2 線性相關與線性無關；§3 向量組的秩；§4 矩陣的秩；§5 有解的充分必要條件；§6–§7 齊次／非齊次方程組解集的結構；§8 基·維數。</p>
+
+      <h2 class="sec"><span class="tag tag-xiaojie">本章總結</span> Chapter summary <span class="en">總結</span></h2>
+      <ul>
+        <li><strong>§2 線性相關與線性無關：</strong>向量組的線性相關性定義；基本性質（含零向量必相關、部分組相關則全組相關等）。</li>
+        <li><strong>§3 向量組的秩：</strong>極大線性無關組；秩的計算；初等行變換保持秩與線性相關性。</li>
+        <li><strong>§4 矩陣的秩：</strong>$\mathrm{rank}(A)=$ 行秩 $=$ 列秩；初等變換不改變秩。</li>
+        <li><strong>§5 有解的充分必要條件：</strong>線性方程組有解 $\iff \mathrm{rank}(	ext{係數矩陣})=\mathrm{rank}(	ext{增廣矩陣})$；唯一解、無窮多解的判別。</li>
+        <li><strong>§6 齊次方程組解集的結構：</strong>解空間；基礎解系；解空間的維數 $=n-\mathrm{rank}(A)$；通解 $=$ 線性組合。</li>
+        <li><strong>§7 非齊次方程組解集的結構：</strong>通解 $=$ 一個特解 $+$ 導出組通解。</li>
+        <li><strong>§8 基・維數：</strong>基、維數、坐標；同態（同構）概念萌芽；過渡矩陣初步。</li>
+      </ul>
+
+      <div class="pager">
+        <a href="../ch2/ch2-glossary.html"><span class="dir">上一章 previous</span>第二章 術語表</a>
+        <a href="ch3-s1.html"><span class="dir">下一頁 next</span>§1 <i>n</i> 維向量空間</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

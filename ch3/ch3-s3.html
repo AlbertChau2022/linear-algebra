@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§3 向量組的秩 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch3.html">第三章</a>
+    <a href="ch3-s1.html">§1</a>
+    <a href="ch3-s2.html">§2</a>
+    <a href="ch3-s3.html">§3</a>
+    <a href="ch3-s4.html">§4</a>
+    <a href="ch3-s5.html">§5</a>
+    <a href="ch3-s6.html">§6</a>
+    <a href="ch3-s7.html">§7</a>
+    <a href="ch3-s8.html">§8</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§3 向量組的秩</h2>
+    <div class="crumb">Rank of a vector system</div>
+    <ul>
+      <li><a href="ch3.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch3-s2.html">§2 線性相關與線性無關</a></li>
+      <li class="current"><a href="ch3-s3.html">§3 向量組的秩</a></li>
+      <li><a href="#ex33">習題 3.3 Exercises</a></li>
+      <li><a href="ch3-s4.html">§4 矩陣的秩</a></li>
+      <li><a href="ch3-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§3 向量組的秩</h1>
+      <p class="page-subtitle">Rank of a vector system <span class="en">（書頁 82–88）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 從幾何空間受到啟發 <span class="en">Geometric motivation</span></h2>
+      <p>在上一節最後，我們指出還需要研究：當向量組 $\alpha_1,\cdots,\alpha_s$ <strong>線性相關</strong>時，向量 $\beta$ 能不能由它線性表出。讓我們仍從幾何空間中受到啟發。</p>
+      <p>幾何空間中，設 $\alpha_1,\alpha_2,\alpha_3$ 共面，並且兩兩不共線（見書中圖 3-2）。這時 $\alpha_1,\alpha_2,\alpha_3$ 線性相關。它的一個部分組 $\alpha_1,\alpha_2$ 線性無關；部分組 $\alpha_1$ 也線性無關。但部分組 $\alpha_1,\alpha_2$ 與部分組 $\alpha_1$ 雖然都線性無關，卻有區別：對部分組 $\alpha_1$ 來說，添上 $\alpha_3$ 後得到的 $\alpha_1,\alpha_3$ 仍線性無關；而部分組 $\alpha_1,\alpha_2$ 添上 $\alpha_3$ 後卻線性相關。由此受到啟發，我們引出下述概念。</p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 極大線性無關組 <span class="en">Maximal linearly independent subset</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 1</span> <span class="en">Definition 1</span></div>
+        <p>$K^n$ 中向量組的一個<strong>部分組</strong> <span class="en">(partial system)</span>稱為一個<strong>極大線性無關組</strong> <span class="en">(maximal linearly independent subset)</span>，如果這個部分組本身是線性無關的，但是從這個向量組的其餘向量（如果有的話）中任取一個添進去，得到的新的部分組都線性相關。</p>
+      </div>
+      <p>在上面幾何空間的例子中，$\alpha_1,\alpha_2$ 是向量組 $\alpha_1,\alpha_2,\alpha_3$ 的一個極大線性無關組；而 $\alpha_1$ 不是。容易看出，$\alpha_2,\alpha_3$ 以及 $\alpha_1,\alpha_3$ 也是向量組 $\alpha_1,\alpha_2,\alpha_3$ 的極大線性無關組。由此看到，這些極大線性無關組所含向量的個數都是 2。對於 $K^n$ 中的任意向量組是否也有類似的結論？即：向量組的任意兩個極大線性無關組所含向量的個數是否一定相等？為了研究這個問題，就要討論向量組的任意兩個極大線性無關組之間的關係。為此我們先一般地討論兩個向量組之間的關係。</p>
+
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 2</span> <span class="en">Definition 2 — 向量組的等價</span></div>
+        <p>如果向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 的每一個向量都可以由向量組 $\beta_1,\beta_2,\cdots,\beta_r$ 線性表出，則稱向量組 $\alpha_1,\cdots,\alpha_s$ 可以由 $\beta_1,\cdots,\beta_r$ <strong>線性表出</strong> <span class="en">(be linearly representable by)</span>。如果兩個向量組可以<strong>互相</strong>線性表出，則稱它們<strong>等價</strong> <span class="en">(equivalent)</span>，記作</p>
+        $$\{\alpha_1,\alpha_2,\cdots,\alpha_s\}\cong\{\beta_1,\beta_2,\cdots,\beta_r\}.$$
+      </div>
+      <p>向量組的等價是向量組之間的一種關係，容易看出，這種關係具有三條性質：</p>
+      <ul>
+        <li>1° <strong>反身性</strong> <span class="en">(reflexivity)</span>：任何一個向量組都與自身等價；</li>
+        <li>2° <strong>對稱性</strong> <span class="en">(symmetry)</span>：如果 $\{\alpha_1,\cdots,\alpha_s\}\cong\{\beta_1,\cdots,\beta_r\}$，則 $\{\beta_1,\cdots,\beta_r\}\cong\{\alpha_1,\cdots,\alpha_s\}$；</li>
+        <li>3° <strong>传递性</strong> <span class="en">(transitivity)</span>：如果 $\{\alpha_1,\cdots,\alpha_s\}\cong\{\beta_1,\cdots,\beta_r\}$，並且 $\{\beta_1,\cdots,\beta_r\}\cong\{\gamma_1,\cdots,\gamma_t\}$，則 $\{\alpha_1,\cdots,\alpha_s\}\cong\{\gamma_1,\cdots,\gamma_t\}$。</li>
+      </ul>
+      <p><strong>注：</strong>容易證明線性表出有傳遞性，從而等價有傳遞性。</p>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">命題 1</span> <span class="en">Proposition 1</span></div>
+        <p>向量組與它的極大線性無關組等價。</p>
+        <p><strong>證明：</strong>設向量組 $\alpha_1,\cdots,\alpha_m,\alpha_{m+1},\cdots,\alpha_s$，不妨設它的一個極大線性無關組是 $\alpha_1,\cdots,\alpha_m$。對於 $i\in\{1,2,\cdots,s\}$，有</p>
+        $$\alpha_i=0\alpha_1+\cdots+0\alpha_{i-1}+1\alpha_i+0\alpha_{i+1}+\cdots+0\alpha_s,$$
+        <p>因此 $\alpha_1,\cdots,\alpha_m$ 可以由 $\alpha_1,\cdots,\alpha_s$ 線性表出。同理，極大線性無關組中每一個向量也可以由原向量組線性表出（它們本身就是原向量組的向量）。故兩組等價。$\blacksquare$</p>
+      </div>
+
+      <h2 class="sec">引理與主要結論 <span class="en">Lemma and the main results</span></h2>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">引理 1</span> <span class="en">Lemma 1</span></div>
+        <p>設向量組 $\beta_1,\beta_2,\cdots,\beta_r$ 可以由向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 線性表出，並且 $r>s$。則 $\beta_1,\beta_2,\cdots,\beta_r$ 線性相關。</p>
+        <p><strong>證明：</strong>設</p>
+        $$\beta_j=c_{j1}\alpha_1+c_{j2}\alpha_2+\cdots+c_{js}\alpha_s,\qquad j=1,2,\cdots,r.$$
+        <p>考慮齊次線性方程組（$s$ 個方程，$r$ 個未知量）</p>
+        $$x_1\beta_1+x_2\beta_2+\cdots+x_r\beta_r=0,$$
+        <p>代入後整理成關於 $\alpha_1,\cdots,\alpha_s$ 的係數為零的方程組。由於方程個數 $s$ 小於未知量個數 $r$，這個齊次方程組必有非零解 $(k_1,\cdots,k_r)$。取它的一個非零解，從向量方程組得</p>
+        $$k_1\beta_1+k_2\beta_2+\cdots+k_r\beta_r=0\alpha_1+0\alpha_2+\cdots+0\alpha_s=0,$$
+        <p>因此 $\beta_1,\cdots,\beta_r$ 線性相關。$\blacksquare$</p>
+      </div>
+      <p>由引理 1 立即得出：</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-tuilun">推論 3</span> <span class="en">Corollary 3</span></div>
+        <p>設向量組 $\beta_1,\cdots,\beta_r$ 可以由向量組 $\alpha_1,\cdots,\alpha_s$ 線性表出。如果 $\beta_1,\cdots,\beta_r$ 線性無關，則 $r\leq s$。</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-tuilun">推論 4</span> <span class="en">Corollary 4</span></div>
+        <p>等價的線性無關的向量組所含向量的個數相等。</p>
+        <p><strong>證明：</strong>設 $\alpha_1,\cdots,\alpha_s$ 與 $\beta_1,\cdots,\beta_r$ 等價，並且它們都是線性無關的。由推論 3 得 $s\leq r$ 且 $r\leq s$，因此 $s=r$。$\blacksquare$</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-tuilun">推論 5</span> <span class="en">Corollary 5</span></div>
+        <p>向量組的任意兩個極大線性無關組所含向量的個數相等。</p>
+      </div>
+      <p>從推論 5 得出，一個向量組的所有極大線性無關組所含向量的個數相等。一個向量組的極大線性無關組所含向量的個數是相當重要的，為此我們引出下述概念。</p>
+
+      <h2 class="sec">向量組的秩 <span class="en">Rank of a vector system</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-chouxiang">抽象</span> 定義 3 <span class="en">Definition 3</span></div>
+        <p>向量組的極大線性無關組所含向量的個數稱為這個<strong>向量組的秩</strong> <span class="en">(the rank of a vector system)</span>。全由零向量組成的向量組的秩規定為零。</p>
+        <p>向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 的秩記作 $\mathrm{rank}\{\alpha_1,\alpha_2,\cdots,\alpha_s\}$。</p>
+      </div>
+      <p>在幾何空間中，設向量組 $\alpha_1,\alpha_2,\alpha_3$ 共面，而 $\alpha_1,\alpha_2$ 不共線，則 $\alpha_1,\alpha_2$ 就是 $\alpha_1,\alpha_2,\alpha_3$ 的一個極大線性無關組，於是 $\mathrm{rank}\{\alpha_1,\alpha_2,\alpha_3\}=2$。</p>
+      <p>向量組的秩是一個非常深刻和重要的概念。例如，我們有以下結論：</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">命題 6</span> <span class="en">Proposition 6</span></div>
+        <p>向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 線性無關的充分必要條件是它的秩等於它所含向量的個數 $s$。</p>
+        <p><strong>證明：</strong>向量組線性無關 $\iff$ 它的極大線性無關組是它自身 $\iff$ $\mathrm{rank}\{\alpha_1,\cdots,\alpha_s\}=s$。$\blacksquare$</p>
+      </div>
+      <p>命題 6 告訴我們：如果 $\mathrm{rank}\{\alpha_1,\cdots,\alpha_s\}=s$，則向量組線性無關；如果 $\mathrm{rank}\{\alpha_1,\cdots,\alpha_s\}<s$，則向量組線性相關。向量組的秩是一個自然數，僅僅憑這一個自然數就可以判定這個向量組是線性無關還是線性相關。由此看出，向量組的秩是那麼深刻的概念！</p>
+      <p>既然向量組的秩這麼重要，我們應當研究向量組的秩的計算方法。現在我們先給出比較兩個向量組的秩的方法，利用這個方法有時可以從已知向量組的秩，求出另一個向量組的秩。下一節還將給出計算向量組的秩的兩種方法。</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">命題 7</span> <span class="en">Proposition 7</span></div>
+        <p>如果向量組 (I) 可以由向量組 (II) 線性表出，則</p>
+        $$\text{(I) 的秩}\leq\text{(II) 的秩}.$$
+        <p><strong>證明：</strong>設 $\beta_1,\cdots,\beta_r$ 與 $\alpha_1,\cdots,\alpha_s$ 分別是向量組 (I)、(II) 的一個極大線性無關組，則 $\beta_1,\cdots,\beta_r$ 可以由 (I) 線性表出。又已知 (I) 可以由 (II) 線性表出，並且 (II) 可以由 $\alpha_1,\cdots,\alpha_s$ 線性表出，因此 $\beta_1,\cdots,\beta_r$ 可以由 $\alpha_1,\cdots,\alpha_s$ 線性表出。由於 $\beta_1,\cdots,\beta_r$ 線性無關，因此 $r\leq s$（据推論 3），即 (I) 的秩 $\leq$ (II) 的秩。$\blacksquare$</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-tuilun">推論 8</span> <span class="en">Corollary 8</span></div>
+        <p>等價的向量組有相同的秩。</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-xiaojie">小結</span> 判斷 $\beta$ 能否被線性表出的思路 <span class="en">The strategy</span></h2>
+      <p>現在我們可以給判斷 $K^n$ 中一個向量 $\beta$ 能否由向量組 $\alpha_1,\cdots,\alpha_s$ 線性表出的思路：取向量組的一個極大線性無關組 $\alpha_{j_1},\alpha_{j_2},\cdots,\alpha_{j_r}$。考慮 $\beta$ 能不能由 $\alpha_{j_1},\cdots,\alpha_{j_r}$ 線性表出（若能夠表出，則 $\beta$ 也就能夠由 $\alpha_1,\cdots,\alpha_s$ 線性表出）。据本章 §2 的命題 1，需要判斷 $\alpha_{j_1},\cdots,\alpha_{j_r},\beta$ 是否線性相關。再据本節命題 6，只要去判斷 $\mathrm{rank}\{\alpha_{j_1},\cdots,\alpha_{j_r},\beta\}$ 是否小於 $r+1$。</p>
+      <p>我們在本章 §5 將沿著這一路去判斷線性方程組的常數項列向量 $\beta$ 能否由係數矩陣的列向量組線性表出，從而解決線性方程組有沒有解的判別問題。</p>
+
+      <h2 class="sec" id="ex33">習題 3.3 <span class="en">Exercises 3.3</span></h2>
+      <div class="exercise">
+        <ol>
+          <li>設向量組 $\alpha_1=(2,0,0)'$，$\alpha_2=(-1,3,0)'$，$\alpha_3=(7,-4,0)'$。求 $\alpha_1,\alpha_2,\alpha_3$ 的一個極大線性無關組，以及它的秩。<br><span class="en-inline">Find a maximal linearly independent subset and the rank.</span></li>
+          <li>設向量組 $\alpha_1=(3,-2,0)'$，$\alpha_2=(27,-18,0)'$，$\alpha_3=(-1,5,8)'$。求 $\alpha_1,\alpha_2,\alpha_3$ 的一個極大線性無關組，以及它的秩。<br><span class="en-inline">Find a maximal linearly independent subset and the rank.</span></li>
+          <li>證明：秩為 $r$ 的向量組中任意 $r$ 個線性無關的向量都構成它的一個極大線性無關組。<br><span class="en-inline">Show any <i>r</i> independent vectors in a rank-<i>r</i> system form a maximal independent subset.</span></li>
+          <li>證明：$K^n$ 中任一線性無關的向量組所含向量的個數不超過 $n$。<br><span class="en-inline">Show any independent system in <i>K</i><sup><i>n</i></sup> has at most <i>n</i> vectors.</span></li>
+          <li>證明：$K^n$ 中，如果 $\alpha_1,\cdots,\alpha_n$ 線性無關，則任一向量 $\beta$ 可以由 $\alpha_1,\cdots,\alpha_n$ 線性表出。<br><span class="en-inline">Show any vector is representable by an independent system of <i>n</i> vectors in <i>K</i><sup><i>n</i></sup>.</span></li>
+          <li>（帶 * 題）證明：$K^n$ 中，如果任一向量都可以由 $\alpha_1,\cdots,\alpha_n$ 線性表出，則 $\alpha_1,\cdots,\alpha_n$ 線性無關。<br><span class="en-inline">Show the converse direction.</span></li>
+          <li>（帶 * 題）證明：如果秩為 $r$ 的向量組可以由它的 $r$ 個向量線性表出，則這 $r$ 個向量構成這向量組的一個極大線性無關組。<br><span class="en-inline">Show these <i>r</i> vectors form a maximal independent subset.</span></li>
+          <li>（帶 * 題）證明：數域 $K$ 上的 $n$ 個方程的 $n$ 元線性方程組
+          $$x_1\alpha_1+x_2\alpha_2+\cdots+x_n\alpha_n=\beta$$
+          對任何 $\beta\in K^n$ 都有解的充分必要條件是它的係數行列式 $|A|\neq0$。<br><span class="en-inline">Show solvability for every <i>&beta;</i> holds iff the coefficient determinant is nonzero.</span></li>
+          <li>（帶 * 題）證明：
+          $$\mathrm{rank}\{\alpha_1,\cdots,\alpha_s,\beta_1,\cdots,\beta_r\}\leq\mathrm{rank}\{\alpha_1,\cdots,\alpha_s\}+\mathrm{rank}\{\beta_1,\cdots,\beta_r\}.$$
+          <span class="en-inline">Show the subadditivity of rank.</span></li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch3-s2.html"><span class="dir">上一頁 previous</span>§2 線性相關與線性無關</a>
+        <a href="ch3-s4.html"><span class="dir">下一頁 next</span>§4 矩陣的秩</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

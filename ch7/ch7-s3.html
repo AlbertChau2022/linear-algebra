@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§3 線性空間的同構 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch7.html">第七章</a>
+    <a href="ch7-s1.html">§1</a>
+    <a href="ch7-s2.html">§2</a>
+    <a href="ch7-s3.html">§3</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§3 線性空間的同構</h2>
+    <div class="crumb">Isomorphism of linear spaces</div>
+    <ul>
+      <li><a href="ch7.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch7-s1.html">§1 線性空間的結構</a></li>
+      <li><a href="ch7-s2.html">§2 子空間的交與和·直和</a></li>
+      <li class="current"><a href="ch7-s3.html">§3 線性空間的同構</a></li>
+      <li><a href="#ex73">習題 7.3 Exercises</a></li>
+      <li><a href="ch7-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§3 線性空間的同構</h1>
+      <p class="page-subtitle">Isomorphism of linear spaces <span class="en">（書頁 239–243）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 為什麼這樣相像？ <span class="en">Observation</span></h2>
+      <p>數域 $K$ 上 $n$ 維線性空間 $V$ 與數域 $K$ 上 $n$ 元有序數組組成的線性空間 $K^n$ 非常相像。例如，對於 $K^n$ 中向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 生成的子空間 $U=\langle\alpha_1,\cdots,\alpha_s\rangle$，向量組的一個極大線性無關組是 $U$ 的一個基，$\dim U$ 等於 $\mathrm{rank}\{\alpha_1,\cdots,\alpha_s\}$。對於 $V$ 中向量組生成的子空間也有同樣的結論。</p>
+      <p>為什麼數域 $K$ 上 $n$ 維線性空間 $V$ 與 $K^n$ 這樣相像？本節就來確切地闡述這種現象的實質。</p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 同構映射 <span class="en">Isomorphism</span></h2>
+      <div class="box definition">
+        <h3>定義 1 <span class="en">Definition 1</span></h3>
+        <p>設 $V$ 與 $V'$ 都是數域 $K$ 上的線性空間，如果在 $V$ 與 $V'$ 的元素之間存在一個<strong>一一對應</strong> <span class="en">(one-to-one correspondence)</span> $\sigma$，使得對於任意 $\alpha,\beta\in V$，$k\in K$，有</p>
+        <div class="eqno">$$\sigma(\alpha+\beta)=\sigma(\alpha)+\sigma(\beta),\tag{1}$$<span class="no">(1)</span></div>
+        <div class="eqno">$$\sigma(k\alpha)=k\sigma(\alpha),\tag{2}$$<span class="no">(2)</span></div>
+        <p>那麼稱 $\sigma$ 是 $V$ 到 $V'$ 的一個<strong>同構映射</strong> <span class="en">(isomorphism)</span>（簡稱為<strong>同構</strong>）。如果 $V$ 到 $V'$ 有一個同構映射，則稱 $V$ 與 $V'$ 是<strong>同構的</strong> <span class="en">(isomorphic)</span>，記作</p>
+        <div class="eqno">$$V\cong V'.$$<span class="no"></span></div>
+      </div>
+      <p>數域 $K$ 上線性空間 $V$ 到 $V'$ 的一個同構映射 $\sigma$ 具有下列性質。</p>
+      <div class="box pingzhu">
+        <p><strong>性質 1</strong> $\sigma(0)$ 是 $V'$ 的零元素 $0'$。證明 因為 $0\alpha=0$，所以</p>
+        <div class="eqno">$$\sigma(0)=\sigma(0\alpha)=0\sigma(\alpha)=0'.\qquad\blacksquare$$<span class="no"></span></div>
+        <p><strong>性質 2</strong> 對於任意 $\alpha\in V$，有 $\sigma(-\alpha)=-\sigma(\alpha)$。證明 $\sigma(-\alpha)=\sigma((-1)\alpha)=(-1)\sigma(\alpha)=-\sigma(\alpha)$。$\blacksquare$</p>
+        <p><strong>性質 3</strong> 對於 $V$ 中任一向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s$，$K$ 中任意一組數 $k_1,k_2,\cdots,k_s$，有</p>
+        <div class="eqno">$$\sigma(k_1\alpha_1+k_2\alpha_2+\cdots+k_s\alpha_s)=k_1\sigma(\alpha_1)+k_2\sigma(\alpha_2)+\cdots+k_s\sigma(\alpha_s).\qquad\text{（由定義 1 即得）}$$<span class="no"></span></div>
+        <p><strong>性質 4</strong> $V$ 中向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 線性相關當且僅當 $\sigma(\alpha_1),\sigma(\alpha_2),\cdots,\sigma(\alpha_s)$ 是 $V'$ 中線性相關的向量組。</p>
+        <p><strong>性質 5</strong> 如果 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 是 $V$ 的一個基，則 $\sigma(\alpha_1),\sigma(\alpha_2),\cdots,\sigma(\alpha_n)$ 是 $V'$ 的一個基。</p>
+      </div>
+      <div class="box theorem">
+        <h3>定理 1 <span class="en">Theorem 1</span></h3>
+        <p><strong>數域 $K$ 上兩個有限維線性空間同構的充分必要條件是它們的維數相同。</strong> <span class="en">Two finite-dimensional linear spaces over $K$ are isomorphic iff they have the same dimension.</span></p>
+      </div>
+      <p><strong>證明：</strong>設 $V$ 與 $V'$ 都是數域 $K$ 上有限維線性空間。</p>
+      <p>必要性從性質 5 立即得出。</p>
+      <p>充分性 設 $\dim V=\dim V'=n$。在 $V,V'$ 中各取一個基：$\alpha_1,\alpha_2,\cdots,\alpha_n$；$\gamma_1,\gamma_2,\cdots,\gamma_n$。令</p>
+      <div class="eqno">$$\sigma:V\to V',\qquad \alpha=\sum_{i=1}^{n}a_i\alpha_i\mapsto\sum_{i=1}^{n}a_i\gamma_i.\tag{3}$$<span class="no">(3)</span></div>
+      <p>從 (3) 式看出，$V$ 中每一個向量 $\alpha$ 都有 $V'$ 中惟一的向量與 $\alpha$ 對應。由於 $\gamma_1,\gamma_2,\cdots,\gamma_n$ 是 $V'$ 的一個基，因此 $V$ 中不同的向量對應於 $V'$ 中不同的向量；並且 $V'$ 中每一個向量 $\delta=\sum_{i=1}^{n}b_i\gamma_i$，都有 $V$ 中向量 $\beta=\sum_{i=1}^{n}b_i\alpha_i$ 對應於 $\delta$。因此 $\sigma$ 是 $V$ 到 $V'$ 的一個一一對應。設 $\alpha=\sum_{i=1}^{n}a_i\alpha_i$，$\beta=\sum_{i=1}^{n}b_i\alpha_i$，$k\in K$，則</p>
+      <div class="eqno">\begin{align*}\sigma(\alpha+\beta)&=\sigma\Big(\sum_{i=1}^{n}(a_i+b_i)\alpha_i\Big)=\sum_{i=1}^{n}(a_i+b_i)\gamma_i=\sum_{i=1}^{n}a_i\gamma_i+\sum_{i=1}^{n}b_i\gamma_i=\sigma(\alpha)+\sigma(\beta),\\\sigma(k\alpha)&=\sigma\Big(\sum_{i=1}^{n}(ka_i)\alpha_i\Big)=\sum_{i=1}^{n}(ka_i)\gamma_i=k\sum_{i=1}^{n}a_i\gamma_i=k\sigma(\alpha),\end{align*}</div>
+      <p>因此 $\sigma$ 是 $V$ 到 $V'$ 的一個同構映射，從而 $V\cong V'$。$\blacksquare$</p>
+      <p>從定理 1 立即得出：數域 $K$ 上任一 $n$ 維線性空間 $V$ 都與 $K^n$ 同構，並且可以如下建立 $V$ 到 $K^n$ 的一個同構映射：在 $V$ 中取一個基 $\alpha_1,\alpha_2,\cdots,\alpha_n$；$K^n$ 中取標準基 $\epsilon_1,\epsilon_2,\cdots,\epsilon_n$。令</p>
+      <div class="eqno">$$\sigma:V\to K^n,\qquad \alpha=\sum_{i=1}^{n}a_i\alpha_i\mapsto\sum_{i=1}^{n}a_i\epsilon_i=(a_1,a_2,\cdots,a_n)',\tag{4}$$<span class="no">(4)</span></div>
+      <p>即把 $V$ 中每一個向量 $\alpha$ 對應到它在 $V$ 的一個基 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 下的坐標 $(a_1,a_2,\cdots,a_n)'$，這就是 $V$ 到 $K^n$ 的一個同構映射。正是因為數域 $K$ 上任一 $n$ 維線性空間 $V$ 與 $K^n$ <strong>同構</strong>，所以 $V$ 與 $K^n$ 才這麼相像：它們雖然元素不同，但是有關線性運算的性質卻完全一樣。從而我們可以利用 $K^n$ 的性質来研究 $K$ 上 $n$ 維線性空間的性質。</p>
+      <div class="box pingzhu">
+        <p>*<strong>命題 2</strong> 設 $V$ 是數域 $K$ 上 $n$ 維線性空間，$U$ 是 $V$ 的一個子空間。$V$ 中取一個基 $\alpha_1,\alpha_2,\cdots,\alpha_n$，$\sigma$ 把 $V$ 中每一個向量 $\alpha$ 對應到它在基 $\alpha_1,\cdots,\alpha_n$ 下的坐標。令</p>
+        <div class="eqno">$$\sigma(U)\overset{\mathrm{def}}{=}\{\sigma(\alpha)\mid\alpha\in U\},$$<span class="no"></span></div>
+        <p>則 $\sigma(U)$ 是 $K^n$ 的一個子空間，且 $\dim U=\dim\sigma(U)$。</p>
+        <p><strong>證明：</strong>顯然 $\sigma(U)$ 是非空集。任取 $\alpha,\beta\in U$，有 $\alpha+\beta\in U$，$k\alpha\in U$。由於 $\sigma$ 是 $V$ 到 $K^n$ 的一個同構映射，因此</p>
+        <div class="eqno">$$\sigma(\alpha)+\sigma(\beta)=\sigma(\alpha+\beta)\in\sigma(U),\qquad k\sigma(\alpha)=\sigma(k\alpha)\in\sigma(U),$$<span class="no"></span></div>
+        <p>因此 $\sigma(U)$ 是 $K^n$ 的一個子空間。由於 $U$ 與 $\sigma(U)$ 都是有限維線性空間，且 $\sigma$ 限制到 $U$ 上是 $U$ 到 $\sigma(U)$ 的一個同構映射，因此據定理 1 的必要性得</p>
+        <div class="eqno">$$\dim U=\dim\sigma(U).\qquad\blacksquare$$<span class="no"></span></div>
+      </div>
+      <p>同構是數域 $K$ 上線性空間之間的一種關係。不難證明，同構關係具有反身性、對稱性和傳遞性。</p>
+
+      <h2 class="sec" id="ex73">習題 7.3</h2>
+      <div class="exercise">
+        <ol>
+          <li>證明：數域 $K$ 上的線性空間 $M_{s\times n}(K)$ 與 $K^{sn}$ 同構，並且寫出一個同構映射。<br><span class="en-inline">Prove: $M_{s\times n}(K)\cong K^{sn}$; exhibit an isomorphism.</span></li>
+          <li>證明：數域 $K$ 上的線性空間 $K_n[x]$ 與 $K^n$ 同構，並且寫出一個同構映射。<br><span class="en-inline">Prove: $K_n[x]\cong K^n$; exhibit an isomorphism.</span></li>
+          <li>證明：實數域 $\boldsymbol{R}$ 作為它自身上的線性空間與習題 7.1 的第 1 題 (2) 小題的線性空間 $\boldsymbol{R}^+$ 同構，並且寫出一個同構映射。<br><span class="en-inline">Prove: $\boldsymbol{R}$ (over itself) is isomorphic to the space $\boldsymbol{R}^+$ of Exercise 7.1.1(2); exhibit an isomorphism.</span></li>
+          <li>*令</p>
+        </ol>
+        <div class="eqno">$$L=\left\{\begin{bmatrix}a&b\\ -b&a\end{bmatrix}\Bigm| a,b\in\boldsymbol{R}\right\}.$$<span class="no"></span></div>
+        <div class="exercise">
+          <ol start="4">
+            <li>(1) 證明：$L$ 是實數域上線性空間 $M_2(\boldsymbol{R})$ 的一個子空間，並且求 $L$ 的一個基和維數；(2) 證明：復數域 $\boldsymbol{C}$ 作為實數域 $\boldsymbol{R}$ 上的線性空間與 $L$ 同構，並且寫出一個同構映射。<br><span class="en-inline">(1) Prove $L$ is a subspace of $M_2(\boldsymbol{R})$; find a basis and dimension. (2) Prove $\boldsymbol{C}$ (over $\boldsymbol{R}$) is isomorphic to $L$; exhibit an isomorphism.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="ch7-s2.html"><span class="dir">上一頁 previous</span>§2 子空間的交與和·直和</a>
+        <a href="ch7-glossary.html"><span class="dir">下一頁 next</span>術語中英對照 Glossary</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

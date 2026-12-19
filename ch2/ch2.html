@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第二章 行列式 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch2.html">第二章</a>
+    <a href="ch2-s1.html">§1</a>
+    <a href="ch2-s2.html">§2</a>
+    <a href="ch2-s3.html">§3</a>
+    <a href="ch2-s4.html">§4</a>
+    <a href="ch2-s5.html">§5</a>
+    <a href="ch2-s6.html">§6</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>第二章 行列式</h2>
+    <div class="crumb">Determinants</div>
+    <ul>
+      <li class="current"><a href="ch2.html">章導讀 Chapter opening</a></li>
+      <li class="section-label">§1</li>
+      <li><a href="ch2-s1.html"><i>n</i> 元排列 Permutations</a></li>
+      <li><a href="ch2-s1.html#ex21">習題 2.1 Exercises</a></li>
+      <li class="section-label">§2</li>
+      <li><a href="ch2-s2.html"><i>n</i> 階行列式的定義 Definition</a></li>
+      <li><a href="ch2-s2.html#ex22">習題 2.2 Exercises</a></li>
+      <li class="section-label">§3</li>
+      <li><a href="ch2-s3.html">行列式的性質 Properties</a></li>
+      <li><a href="ch2-s3.html#ex23">習題 2.3 Exercises</a></li>
+      <li class="section-label">§4</li>
+      <li><a href="ch2-s4.html">按一行（列）展開 Expansion</a></li>
+      <li><a href="ch2-s4.html#ex24">習題 2.4 Exercises</a></li>
+      <li class="section-label">§5</li>
+      <li><a href="ch2-s5.html">克萊姆法則 Cramer's rule</a></li>
+      <li><a href="ch2-s5.html#ex25">習題 2.5 Exercises</a></li>
+      <li class="section-label">§6</li>
+      <li><a href="ch2-s6.html">按 <i>k</i> 行（列）展開 Laplace</a></li>
+      <li><a href="ch2-s6.html#ex26">習題 2.6 Exercises</a></li>
+      <li class="section-label">附錄</li>
+      <li><a href="ch2-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">第二章 行列式</h1>
+      <p class="page-subtitle">Chapter 2 Determinants <span class="en">（書頁 22–23）</span></p>
+
+      <h2 class="sec"><span class="tag tag-sikao">思考</span> <span class="en">Motivation</span></h2>
+      <p>第一章 §1 定理 1 給出了線性方程組有沒有解、有多少解的判別準則，它需要首先把方程組的增廣矩陣經過初等行變換化成階梯形矩陣。能不能直接用原來的線性方程組的係數和常數項判斷它有沒有解，有多少解呢？</p>
+      <p><span class="en">Can solvability of a linear system be decided directly from its coefficients and constant terms?</span></p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">探索</span> 二元一次方程組 <span class="en">A 2×2 system</span></h2>
+      <p>先研究兩個方程的二元一次方程組：</p>
+      <div class="eqno">
+        <div>
+        $$\begin{cases}
+        a_{11}x_1+a_{12}x_2=b_1,\\
+        a_{21}x_1+a_{22}x_2=b_2,
+        \end{cases}$$
+        </div>
+        <span class="no">(1)</span>
+      </div>
+      <p>其中 $a_{11},a_{21}$ 不全為 0，不妨設 $a_{11}\neq0$。將它的增廣矩陣經過初等行變換化成階梯形矩陣：</p>
+      <p class="flow">
+      $$\begin{bmatrix}a_{11}&a_{12}&b_1\\ a_{21}&a_{22}&b_2\end{bmatrix}
+      \xrightarrow{\;②＋①\cdot\left(-\frac{a_{21}}{a_{11}}\right)\;}
+      \begin{bmatrix}a_{11}&a_{12}&b_1\\ 0&a_{22}-\frac{a_{21}}{a_{11}}a_{12}&b_2-\frac{a_{21}}{a_{11}}b_1\end{bmatrix}.$$
+      </p>
+      <p><strong>情形 1</strong> <span class="en">(Case 1)</span> $a_{11}a_{22}-a_{12}a_{21}\neq0$。此時原方程組有惟一解：</p>
+      <div class="eqno">
+        <div>
+        $$\left[\frac{b_1a_{22}-b_2a_{12}}{a_{11}a_{22}-a_{12}a_{21}},\quad\frac{a_{11}b_2-a_{21}b_1}{a_{11}a_{22}-a_{12}a_{21}}\right].$$
+        </div>
+        <span class="no">(2)</span>
+      </div>
+      <p><strong>情形 2</strong> <span class="en">(Case 2)</span> $a_{11}a_{22}-a_{12}a_{21}=0$。此時原方程組無解或者有無窮多個解。</p>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">命題 1</span> <span class="en">Proposition 1</span></div>
+        <p>兩個方程的二元一次方程組 (1) 有惟一解的充分必要條件是：$a_{11}a_{22}-a_{12}a_{21}\neq0$。此時，惟一解如 (2) 式所示。</p>
+        <p><span class="en">The 2×2 system (1) has a unique solution if and only if $a_{11}a_{22}-a_{12}a_{21}\neq0$.</span></p>
+      </div>
+
+      <p>為了便於記憶表達式 $a_{11}a_{22}-a_{12}a_{21}$，我們把它記成</p>
+      <div class="eqno">
+        <div>
+        $$\begin{vmatrix}a_{11}&a_{12}\\ a_{21}&a_{22}\end{vmatrix},$$
+        </div>
+        <span class="no">(3)</span>
+      </div>
+      <p>於是表達式 $a_{11}a_{22}-a_{12}a_{21}$ 就是 (3) 中<strong>主對角線</strong> <span class="en">(main diagonal)</span>（從左上至右下的對角線）上兩個元素的乘積減去<strong>反對對角線</strong> <span class="en">(anti-diagonal)</span>（從右上至左下的對角線）上兩個元素的乘積。</p>
+      <p>表達式 $a_{11}a_{22}-a_{12}a_{21}$ 稱為 <strong>2 階行列式</strong> <span class="en">(determinant of order 2)</span>，它可以用記號 (3) 來簡潔地表示。</p>
+      <p>令 $A=\begin{bmatrix}a_{11}&a_{12}\\ a_{21}&a_{22}\end{bmatrix}$，則 2 階行列式 $a_{11}a_{22}-a_{12}a_{21}$ 也可稱為 <strong>2 級矩陣 A 的行列式</strong> <span class="en">(the determinant of the 2-order matrix <i>A</i>)</span>，簡潔地記作 $|A|$ 或者 $\det(A)$。</p>
+
+      <h2 class="sec">命題 1′ 與 <span class="en">Proposition 1′</span></h2>
+      <p>利用 2 階行列式的概念，(2) 式中的兩個分數的分子可以分別簡潔地記成</p>
+      <div class="eqno">
+        <div>
+        $$\begin{vmatrix}b_1&a_{12}\\ b_2&a_{22}\end{vmatrix},\qquad
+        \begin{vmatrix}a_{11}&b_1\\ a_{21}&b_2\end{vmatrix}.$$
+        </div>
+        <span class="no">(5)</span>
+      </div>
+      <p>有了 2 階行列式的概念，我們可以把命題 1 敘述成：</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">命題 1′</span> <span class="en">Proposition 1′</span></div>
+        <p>兩個方程的二元一次方程組 (1) 有惟一解的充分必要條件是：它的<strong>係數行列式</strong> <span class="en">(coefficient determinant)</span>（即係數矩陣 $A$ 的行列式）$|A|\neq0$，此時它的惟一解是</p>
+        <p class="flow">
+        $$\left[\begin{vmatrix}b_1&a_{12}\\ b_2&a_{22}\end{vmatrix}\Big/\begin{vmatrix}a_{11}&a_{12}\\ a_{21}&a_{22}\end{vmatrix},\quad
+        \begin{vmatrix}a_{11}&b_1\\ a_{21}&b_2\end{vmatrix}\Big/\begin{vmatrix}a_{11}&a_{12}\\ a_{21}&a_{22}\end{vmatrix}\right].$$
+        </p>
+      </div>
+      <p>公式 (6) 中的第一個分數的分子是將係數行列式的第 1 列換成方程組的常數項得到的 2 階行列式，而第二個分數的分子是將係數行列式的第 2 列換成常數項得到的 2 階行列式。</p>
+      <p>命題 1′ 告訴我們，兩個方程的二元一次方程組有沒有惟一解可以用它的係數行列式來判斷；有惟一解時，解可以用係數行列式以及用常數項替換其相應的列得到的行列式來表示。</p>
+      <p>對於 <i>n</i> 個方程的 <i>n</i> 元線性方程組有沒有類似的結論？這需要有 <i>n</i> 階行列式概念。這一章我們就來介紹 <i>n</i> 階行列式的性質，並且回答上述問題。</p>
+
+      <h2 class="sec"><span class="tag tag-xiaojie">本章總結</span> Chapter summary <span class="en">總結</span></h2>
+      <ul>
+        <li><strong>行列式的定義：</strong>從二元、三元線性方程組的消去需求出發，引入 $n$ 級行列式（完全展開式／逆序列定義），$n$ 元排列、反序數。</li>
+        <li><strong>行列式的性質：</strong>轉置不變；兩行對調變號；某行乘 $k$ 行列式乘 $k$；兩行成比例則行列式為 $0$；某行倍數加到另一行行列式不變。</li>
+        <li><strong>按行（列）展開：</strong>代數餘子式 (cofactor)、行列式展開定理；異行（列）元素與代數餘子式乘積之和為 $0$。</li>
+        <li><strong>克萊姆（Cramer）法則：</strong>$|A|
+eq 0$ 時方程組有唯一解 $x_j=D_j/D$；係數行列式非零是齊次方程組只有零解的條件。</li>
+        <li><strong>與第一章呼應：</strong>行列式給出了方程個數等於未知數個數時，直接用係數判斷解的情況的方法。</li>
+      </ul>
+
+      <div class="pager">
+        <a href="../ch1/ch1-glossary.html"><span class="dir">上一章 previous</span>第一章 術語表</a>
+        <a href="ch2-s1.html"><span class="dir">下一頁 next</span>§1 <i>n</i> 元排列</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

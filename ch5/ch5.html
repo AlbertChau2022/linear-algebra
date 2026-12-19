@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第五章 矩陣的相抵與相似 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch5.html">第五章</a>
+    <a href="ch5-s1.html">§1</a>
+    <a href="ch5-s2.html">§2</a>
+    <a href="ch5-s3.html">§3</a>
+    <a href="ch5-s4.html">§4</a>
+    <a href="ch5-s5.html">§5</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>第五章 矩陣的相抵與相似</h2>
+    <div class="crumb">Equivalence and similarity of matrices</div>
+    <ul>
+      <li class="current"><a href="ch5.html">章導讀 Chapter opening</a></li>
+      <li class="section-label">§1</li>
+      <li><a href="ch5-s1.html">矩陣的相抵 Equivalence</a></li>
+      <li><a href="ch5-s1.html#ex51">習題 5.1 Exercises</a></li>
+      <li class="section-label">§2</li>
+      <li><a href="ch5-s2.html">矩陣的相似 Similarity</a></li>
+      <li><a href="ch5-s2.html#ex52">習題 5.2 Exercises</a></li>
+      <li class="section-label">§3</li>
+      <li><a href="ch5-s3.html">特徵值和特徵向量 Eigenvalues &amp; eigenvectors</a></li>
+      <li><a href="ch5-s3.html#ex53">習題 5.3 Exercises</a></li>
+      <li class="section-label">§4</li>
+      <li><a href="ch5-s4.html">可對角化的條件 Diagonalizability</a></li>
+      <li><a href="ch5-s4.html#ex54">習題 5.4 Exercises</a></li>
+      <li class="section-label">§5</li>
+      <li><a href="ch5-s5.html">實對稱矩陣的對角化 Real symmetric diagonalization</a></li>
+      <li><a href="ch5-s5.html#ex55">習題 5.5 Exercises</a></li>
+      <li class="section-label">附錄</li>
+      <li><a href="ch5-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">第五章 矩陣的相抵與相似</h1>
+      <p class="page-subtitle">Chapter 5 Equivalence and similarity of matrices <span class="en">（書頁 168–192）</span></p>
+
+      <p>從第一章至第四章，我們多次使用了矩陣的初等行變換或初等列變換。如果一個矩陣 $A$ 經過初等行、列變換變成矩陣 $B$，則我們稱 $A$ 與 $B$ 是<strong>相抵的</strong> <span class="en">(equivalent)</span>。設 $A$ 是數域 $K$ 上另一個 $n$ 階可逆矩陣 $P$，我們稱 $A$ 與 $P^{-1}AP$ 是<strong>相似的</strong> <span class="en">(similar)</span>。本章討論矩陣的相抵與相似。</p>
+
+      <h2 class="sec"><span class="tag tag-xiaojie">本章總結</span> Chapter summary <span class="en">總結</span></h2>
+      <ul>
+        <li><strong>§1 相抵：</strong>$A$ 與 $B$ 相抵 $\iff$ 存在可逆 $P,Q$ 使 $PAQ=B$ $\iff$ $\mathrm{rank}(A)=\mathrm{rank}(B)$。相抵標準形 $\begin{bmatrix}I_r&0\\0&0\end{bmatrix}$。</li>
+        <li><strong>§2 相似：</strong>$U^{-1}AU=B$。相似矩陣有相同的行列式、秩、蹟、特徵多項式與特徵值。</li>
+        <li><strong>§3 特徵值與特徵向量：</strong>$A\alpha=\lambda_0\alpha$；特徵多項式 $|\lambda I-A|$；求法三步：特徵多項式 → 根 → 齊次方程組基礎解系。</li>
+        <li><strong>§4 可對角化：</strong>$A$ 可對角化 $\iff$ $A$ 有 $n$ 個線性無關的特徵向量 $\iff$ 各特徵子空間維數之和 $=n$。$n$ 個不同特徵值 $\Rightarrow$ 可對角化。</li>
+        <li><strong>§5 實對稱矩陣：</strong>特徵值皆實數；不同特徵值的特徵向量正交；一定<strong>正交相似</strong>於對角矩陣。</li>
+      </ul>
+
+      <div class="pager">
+        <a href="../ch4/ch4-glossary.html"><span class="dir">上一章 previous</span>第四章 術語表</a>
+        <a href="ch5-s1.html"><span class="dir">下一頁 next</span>§1 矩陣的相抵</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

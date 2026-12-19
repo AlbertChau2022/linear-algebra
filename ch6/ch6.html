@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第六章 二次型·矩陣的合同 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch6.html">第六章</a>
+    <a href="ch6-s1.html">§1</a>
+    <a href="ch6-s2.html">§2</a>
+    <a href="ch6-s3.html">§3</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>第六章 二次型·矩陣的合同</h2>
+    <div class="crumb">Quadratic forms and congruence of matrices</div>
+    <ul>
+      <li class="current"><a href="ch6.html">章導讀 Chapter opening</a></li>
+      <li class="section-label">§1</li>
+      <li><a href="ch6-s1.html">二次型和它的標準形 Quadratic forms &amp; canonical form</a></li>
+      <li><a href="ch6-s1.html#ex61">習題 6.1 Exercises</a></li>
+      <li class="section-label">§2</li>
+      <li><a href="ch6-s2.html">實二次型的規範形 Normal form of real quadratic forms</a></li>
+      <li><a href="ch6-s2.html#ex62">習題 6.2 Exercises</a></li>
+      <li class="section-label">§3</li>
+      <li><a href="ch6-s3.html">正定二次型與正定矩陣 Positive definiteness</a></li>
+      <li><a href="ch6-s3.html#ex63">習題 6.3 Exercises</a></li>
+      <li class="section-label">附錄</li>
+      <li><a href="ch6-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">第六章 二次型·矩陣的合同</h1>
+      <p class="page-subtitle">Chapter 6 Quadratic forms and congruence of matrices <span class="en">（書頁 193–216）</span></p>
+
+      <p>在第五章 §5 的開頭，我們看到二次曲面 $S$ 的方程 $x^2+4y^2+z^2-4xy-8xz-4yz-1=0$ 的化簡問題：作出正交變換後，方程的二次項部分化成 $(x^*,y^*,z^*)\,T'AT\,(x^*,y^*,z^*)''$，其中 $T'AT$ 為對角矩陣。像這樣每一項都是 2 次的多項式，稱為<strong>二次型</strong> <span class="en">(quadratic form)</span>。本章研究一般二次型在變換下如何化成只含平方項的<strong>標準形</strong> <span class="en">(canonical form)</span>，並引入<strong>矩陣的合同</strong> <span class="en">(congruence)</span>、<strong>慣性指數</strong> <span class="en">(indices of inertia)</span> 與<strong>正定</strong> <span class="en">(positive definite)</span> 等核心概念。</p>
+
+      <h2 class="sec"><span class="tag tag-xiaojie">本章總結</span> Chapter summary <span class="en">總結</span></h2>
+      <ul>
+        <li><strong>§1 標準形：</strong>$n$ 元二次型 $f=X'AX$，$A$ 是對稱矩陣（二次型的矩陣唯一）。非退縮線性替換 $X=CY$ 把 $X'AX$ 變成 $Y'(C'AC)Y$；二次型<strong>等價</strong> $\iff$ 矩陣<strong>合同</strong>（$C'AC=B$）。任何二次型都等價於只含平方項的標準形；標準形中係數不為零的個數 $=$ 矩陣的秩（唯一），此秩稱為二次型的秩。</li>
+        <li><strong>§2 規範形（慣性定理）：</strong>實二次型的規範形唯一：$z_1^2+\cdots+z_p^2-z_{p+1}^2-\cdots-z_r^2$。正慣性指數 $p$、負慣性指數 $r-p$、符號差 $2p-r$ 都是不變量。兩個實二次型等價 $\iff$ 秩相等且正慣性指數相等 $\iff$ 規範形相同。矩陣的合同規範形：主對角元只有 $1,-1,0$。</li>
+        <li><strong>§3 正定：</strong>$X'AX$ 正定 $\iff$ 對任意非零列向量 $\alpha$ 都有 $\alpha'A\alpha>0$ $\iff$ 正慣性指數 $=n$ $\iff$ $A\simeq I$ $\iff$ 特徵值全大於零 $\iff$ 所有順序主子式全大於零。還介紹半正定（負定、半負定、不定）的分類。</li>
+      </ul>
+
+      <div class="pager">
+        <a href="../ch5/ch5-glossary.html"><span class="dir">上一章 previous</span>第五章 術語表</a>
+        <a href="ch6-s1.html"><span class="dir">下一頁 next</span>§1 二次型和它的標準形</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

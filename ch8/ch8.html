@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第八章 線性映射 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch8.html">第八章</a>
+    <a href="ch8-s1.html">§1</a>
+    <a href="ch8-s2.html">§2</a>
+    <a href="ch8-s3.html">§3</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>第八章 線性映射</h2>
+    <div class="crumb">Linear mappings</div>
+    <ul>
+      <li class="current"><a href="ch8.html">章導讀 Chapter opening</a></li>
+      <li class="section-label">§1</li>
+      <li><a href="ch8-s1.html">線性映射及其運算 Linear mappings &amp; operations</a></li>
+      <li><a href="ch8-s1.html#ex81">習題 8.1 Exercises</a></li>
+      <li class="section-label">§2</li>
+      <li><a href="ch8-s2.html">線性映射的矩陣表示 Matrix representation</a></li>
+      <li><a href="ch8-s2.html#ex82">習題 8.2 Exercises</a></li>
+      <li class="section-label">§3</li>
+      <li><a href="ch8-s3.html">約當（Jordan）標準形 Jordan normal form</a></li>
+      <li><a href="ch8-s3.html#ex83">習題 8.3 Exercises</a></li>
+      <li class="section-label">附錄</li>
+      <li><a href="ch8-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">第八章 線性映射</h1>
+      <p class="page-subtitle">Chapter 8 Linear mappings <span class="en">（書頁 244–266）</span></p>
+
+      <p>線性空間和線性映射是<strong>線性代數研究的基本對象</strong>。可以說線性代數是關於線性空間和線性映射的理論。本章先詳細介紹映射的概念與重要結論（定義域、值域、滿射、單射、雙射、可逆映射），然後建立<strong>線性映射</strong> <span class="en">(linear mapping)</span> 的概念。</p>
+
+      <h2 class="sec"><span class="tag tag-xiaojie">本章總結</span> Chapter summary <span class="en">總結</span></h2>
+      <ul>
+        <li><strong>§1 線性映射及其運算：</strong>$\mathcal{A}$ 是 $V$ 到 $V'$ 的線性映射 $\iff$ 保持加法與數量乘法。性質：$\mathcal{A}0=0'$，$\mathcal{A}(-\alpha)=-\mathcal{A}(\alpha)$，線性組合的像；線性映射把線性相關組變成線性相關組（反之不成立）。$n$ 維空間 $V$ 到 $V'$ 的線性映射完全被它在一個基上的作用所決定。$\mathrm{Hom}(V,V')$ 是線性空間；線性變換的乘法、冪、多項式 $f(\mathcal{A})$。</li>
+        <li><strong>§2 矩陣表示：</strong>取基後，線性映射 $\mathcal{A}$ 與一個 $s\times n$ 矩陣 $A$ 相對應：$\mathcal{A}(\alpha_1,\cdots,\alpha_n)=(\gamma_1,\cdots,\gamma_s)A$；這個對應是<strong>同構</strong>：$\mathrm{Hom}(V,V')\cong M_{s\times n}(K)$，$\dim\mathrm{Hom}(V,V')=sn$，且保持乘法：$\mathrm{Hom}(V,V)\cong M_n(K)$。同一線性變換在不同基下的矩陣<strong>相似</strong>：$B=S^{-1}AS$。特徵值、特徵向量、特徵子空間的定義；可對角化的四種等價刻畫。</li>
+        <li><strong>§3 約當標準形：</strong>約當 (Jordan) 塊 $J_r(a)$；復數域上任一線性變換（矩陣）都相似於約當形矩陣，主對角元為全部特徵值；$\lambda_j$ 的約當塊總數 $N(\lambda_j)=n-\mathrm{rank}(A-\lambda_j I)$，$t$ 級塊個數由秩公式給出；約當標準形除塊的排列次序外惟一。</li>
+      </ul>
+
+      <div class="pager">
+        <a href="../ch7/ch7-glossary.html"><span class="dir">上一章 previous</span>第七章 術語表</a>
+        <a href="ch8-s1.html"><span class="dir">下一頁 next</span>§1 線性映射及其運算</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§2 特殊矩陣 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch4.html">第四章</a>
+    <a href="ch4-s1.html">§1</a>
+    <a href="ch4-s2.html">§2</a>
+    <a href="ch4-s3.html">§3</a>
+    <a href="ch4-s4.html">§4</a>
+    <a href="ch4-s5.html">§5</a>
+    <a href="ch4-s6.html">§6</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§2 特殊矩陣</h2>
+    <div class="crumb">Special matrices</div>
+    <ul>
+      <li><a href="ch4.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch4-s1.html">§1 矩陣的運算</a></li>
+      <li class="current"><a href="ch4-s2.html">§2 特殊矩陣</a></li>
+      <li><a href="#ex42">習題 4.2 Exercises</a></li>
+      <li><a href="ch4-s3.html">§3 矩陣乘積的秩與行列式</a></li>
+      <li><a href="ch4-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§2 特殊矩陣</h1>
+      <p class="page-subtitle">Special matrices <span class="en">（書頁 132–137）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 下列矩陣各有什麼特點？ <span class="en">What is special about these matrices?</span></h2>
+      <p class="flow">
+      $$\begin{bmatrix}d_1&0&0\\0&d_2&0\\0&0&d_3\end{bmatrix},\quad \begin{bmatrix}a_{11}&a_{12}&a_{13}\\0&a_{22}&a_{23}\\0&0&a_{33}\end{bmatrix},\quad \begin{bmatrix}a_{11}&0&0\\a_{21}&a_{22}&0\\a_{31}&a_{32}&a_{33}\end{bmatrix},$$
+      $$\begin{bmatrix}1&0&0\\0&0&0\\0&0&0\end{bmatrix},\quad \begin{bmatrix}0&0&0\\0&0&1\\0&0&0\end{bmatrix},\quad \begin{bmatrix}1&0&0\\k&1&0\\0&0&1\end{bmatrix},$$
+      $$\begin{bmatrix}1&0&0\\0&0&1\\0&1&0\end{bmatrix},\quad \begin{bmatrix}a_{11}&a_{12}&a_{13}\\a_{12}&a_{22}&a_{23}\\a_{13}&a_{23}&a_{33}\end{bmatrix},\quad \begin{bmatrix}0&a_{12}&a_{13}\\-a_{12}&0&a_{23}\\-a_{13}&-a_{23}&0\end{bmatrix}.$$
+      </p>
+      <p>本節將研究這些特殊矩陣的乘法有什麼規律。</p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 對角矩陣、三角矩陣 <span class="en">Diagonal and triangular matrices</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 1</span> <span class="en">Definition 1</span></div>
+        <p>主對角線以外的元素全為零的方陣稱為<strong>對角矩陣</strong> <span class="en">(diagonal matrix)</span>，它形如</p>
+        $$\begin{bmatrix} d_1&0&0&\cdots&0\\ 0&d_2&0&\cdots&0\\ \vdots&\vdots&\vdots&&\vdots\\ 0&0&0&\cdots&d_n\end{bmatrix},$$
+        <p>簡記作 $\mathrm{diag}\{d_1,d_2,\cdots,d_n\}$。</p>
+      </div>
+      <p>設 $A$ 是一個 $s\times n$ 矩陣，它的行向量組是 $\gamma_1,\gamma_2,\cdots,\gamma_s$；列向量組是 $\alpha_1,\alpha_2,\cdots,\alpha_n$，則</p>
+      <div class="eqno">
+        <div>$$\begin{bmatrix}d_1&0&\cdots&0\\0&d_2&\cdots&0\\ \vdots&\vdots&&\vdots\\ 0&0&\cdots&d_s\end{bmatrix}\begin{bmatrix}\gamma_1\\ \gamma_2\\ \vdots\\ \gamma_s\end{bmatrix}=\begin{bmatrix}d_1\gamma_1\\ d_2\gamma_2\\ \vdots\\ d_s\gamma_s\end{bmatrix},\tag{1}$$</div>
+      </div>
+      <div class="eqno">
+        <div>$$(\alpha_1,\alpha_2,\cdots,\alpha_n)\begin{bmatrix}d_1&0&\cdots&0\\0&d_2&\cdots&0\\ \vdots&\vdots&&\vdots\\ 0&0&\cdots&d_n\end{bmatrix}=(d_1\alpha_1,d_2\alpha_2,\cdots,d_n\alpha_n).\tag{2}$$</div>
+      </div>
+      <p>(1) 式和 (2) 式表明：用一個對角矩陣左（右）乘一個矩陣 $A$，就相當於用對角矩陣的主對角元分別去乘 $A$ 的相應的行（列）。特別地，兩個 $n$ 階對角矩陣的乘積還是 $n$ 階對角矩陣，並且是把相應的主對角元相乘。</p>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 2</span> <span class="en">Definition 2</span></div>
+        <p>主對角線下（上）方元素全為零的方陣稱為<strong>上（下）三角矩陣</strong> <span class="en">(upper (lower) triangular matrix)</span>。</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 1</span> <span class="en">Theorem 1</span></div>
+        <p>兩個 $n$ 階上三角矩陣 $A$ 與 $B$ 的乘積仍為上三角矩陣，並且 $AB$ 的主對角元等於 $A$ 與 $B$ 的相應主對角元的乘積。對於下三角矩陣也有類似結論。</p>
+      </div>
+
+      <h2 class="sec">基本矩陣與初等矩陣 <span class="en">Matrix units and elementary matrices</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 3</span> <span class="en">Definition 3</span></div>
+        <p>只有一個元素是 1，其餘元素全為零的矩陣稱為<strong>基本矩陣</strong> <span class="en">(matrix unit)</span>。$(i,j)$ 元為 1 的基本矩陣記作 $E_{ij}$。</p>
+        <p>對於 $2\times 3$ 矩陣 $A=(a_{ij})$，我們有 $A=\sum_{i=1}^{2}\sum_{j=1}^{3}a_{ij}E_{ij}$。一般地，對於 $s\times n$ 矩陣 $A=(a_{ij})$，有</p>
+        $$A=\sum_{i=1}^{s}\sum_{j=1}^{n}a_{ij}E_{ij}. \tag{3}$$
+      </div>
+      <p>設 $A$ 的列向量組是 $\alpha_1,\cdots,\alpha_n$。則 $E_{ij}A$ 是把 $A$ 的第 $j$ 行搬到第 $i$ 行的位置（其餘行全為 0），而 $AE_{ij}$ 是把 $A$ 的第 $i$ 列搬到第 $j$ 列的位置。</p>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 4</span> <span class="en">Definition 4</span></div>
+        <p>由單位矩陣經過一次<strong>初等行（列）變換</strong>得到的矩陣稱為<strong>初等矩陣</strong> <span class="en">(elementary matrix)</span>。例如：</p>
+        <p class="flow">
+        $$\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}\xrightarrow{\ ②+\text{①}\cdot k\ }\begin{bmatrix}1&0&0\\ k&1&0\\ 0&0&1\end{bmatrix},\quad \begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}\xrightarrow{\ (②,③)\ }\begin{bmatrix}1&0&0\\0&0&1\\0&1&0\end{bmatrix},\quad \begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}\xrightarrow{\ ②\cdot c\ }\begin{bmatrix}1&0&0\\0&c&0\\0&0&1\end{bmatrix},$$
+        </p>
+        <p>它們依次記作 $P(2,1(k))$，$P(2,3)$，$P(2(c))$（$c\neq 0$）。</p>
+      </div>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 2</span> <span class="en">Theorem 2</span></div>
+        <p>用初等矩陣左（右）乘一個矩陣 $A$，就相當於對 $A$ 作了一次相應的初等行（列）變換。$\blacksquare$</p>
+        <p><strong>注：</strong>注意 $P(j,i(k))$ 既表示把單位矩陣 $I$ 的第 $i$ 行的 $k$ 倍加到第 $j$ 行得到的初等矩陣，也表示把 $I$ 的第 $j$ 列的 $k$ 倍加到第 $i$ 列得到的初等矩陣。定理 2 把矩陣的初等行（列）變換與矩陣的乘法相聯繫，這樣有兩個好處：既可利用初等行（列）變換的直觀性，又可利用矩陣乘法的運算性質。</p>
+      </div>
+
+      <h2 class="sec">對稱矩陣與斜對稱矩陣 <span class="en">Symmetric and skew-symmetric matrices</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 5</span> <span class="en">Definition 5</span></div>
+        <p>一個矩陣 $A$ 如果滿足 $A'=A$，則稱 $A$ 是<strong>對稱矩陣</strong> <span class="en">(symmetric matrix)</span>。</p>
+        <p>從定義容易看出，對稱矩陣一定是方陣，並且有 $A(i;j)=A'(j;i)=A(j;i)$，$i,j=1,2,\cdots,n$。於是對稱矩陣必形如</p>
+        $$\begin{bmatrix} a_{11}&a_{12}&a_{13}&\cdots&a_{1n}\\ a_{12}&a_{22}&a_{23}&\cdots&a_{2n}\\ a_{13}&a_{23}&a_{33}&\cdots&a_{3n}\\ \vdots&\vdots&\vdots&&\vdots\\ a_{1n}&a_{2n}&a_{3n}&\cdots&a_{nn}\end{bmatrix}.$$
+      </div>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 6</span> <span class="en">Definition 6</span></div>
+        <p>一個矩陣 $A$ 如果滿足 $A'=-A$，則稱 $A$ 是<strong>斜（反）對稱矩陣</strong> <span class="en">(skew-symmetric matrix)</span>。</p>
+        <p>容易看出，斜對稱矩陣一定是方陣，並且有 $A(i;j)=A'(j;i)=-A(j;i)$，$i,j=1,2,\cdots,n$。特別地，有 $A(i;i)=-A(i;i)$，從而 $A(i;i)=0$，$i=1,2,\cdots,n$。於是斜對稱矩陣必形如</p>
+        $$\begin{bmatrix} 0&a_{12}&\cdots&a_{1n}\\ -a_{12}&0&\cdots&a_{2n}\\ \vdots&\vdots&&\vdots\\ -a_{1n}&-a_{2n}&\cdots&0\end{bmatrix}.$$
+      </div>
+
+      <h2 class="sec" id="ex42">習題 4.2</h2>
+      <div class="exercise">
+        <ol>
+          <li>證明：與主對角元兩兩不同的對角矩陣可交換的矩陣也是對角矩陣。<span class="en-inline">Prove: a matrix commuting with a diagonal matrix whose diagonal entries are pairwise distinct is itself diagonal.</span></li>
+          <li>證明：兩個 $n$ 階上三角矩陣的乘積仍是 $n$ 階上三角矩陣，並且乘積矩陣的主對角元等於因子的相應主對角元的乘積。</li>
+          <li>證明：與所有 $n$ 階矩陣可交換的矩陣一定是 $n$ 階數量矩陣。<span class="en-inline">Prove: a matrix that commutes with all $n\times n$ matrices must be a scalar matrix.</span></li>
+          <li>證明：對於任一 $s\times n$ 矩陣 $A$，都有 $AA'$，$A'A$ 是對稱矩陣。</li>
+          <li>證明：兩個 $n$ 階對稱矩陣的和仍是對稱矩陣；一個對稱矩陣的 $k$ 倍仍是對稱矩陣。</li>
+          <li>證明：兩個 $n$ 階對稱矩陣的乘積仍為對稱矩陣當且僅當它們可交換。</li>
+          <li>證明：對於任一 $n$ 階矩陣 $A$，都有 $A+A'$ 是對稱矩陣，$A-A'$ 是斜對稱矩陣。</li>
+          <li>證明：數域 $K$ 上任一 $n$ 階矩陣都可以表示成一個對稱矩陣與一個斜對稱矩陣之和，並且表法惟一。</li>
+          <li>證明：如果 $A$ 是實數域上的對稱矩陣，並且 $A^2=0$，則 $A=0$。</li>
+          <li>證明：數域 $K$ 上奇數階斜對稱矩陣的行列式等於零。</li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch4-s1.html"><span class="dir">上一頁 previous</span>§1 矩陣的運算</a>
+        <a href="ch4-s3.html"><span class="dir">下一頁 next</span>§3 矩陣乘積的秩與行列式</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

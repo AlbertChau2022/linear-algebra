@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§3 行列式的性質 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch2.html">第二章</a>
+    <a href="ch2-s1.html">§1</a>
+    <a href="ch2-s2.html">§2</a>
+    <a href="ch2-s3.html">§3</a>
+    <a href="ch2-s4.html">§4</a>
+    <a href="ch2-s5.html">§5</a>
+    <a href="ch2-s6.html">§6</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§3 行列式的性質</h2>
+    <div class="crumb">Properties of determinants</div>
+    <ul>
+      <li><a href="ch2.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch2-s2.html">§2 <i>n</i> 階行列式的定義</a></li>
+      <li class="current"><a href="ch2-s3.html">§3 行列式的性質</a></li>
+      <li><a href="#ex23">習題 2.3 Exercises</a></li>
+      <li><a href="ch2-s4.html">§4 按一行（列）展開</a></li>
+      <li><a href="ch2-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§3 行列式的性質</h1>
+      <p class="page-subtitle">Properties of determinants <span class="en">（書頁 32–41）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> <span class="en">Observation</span></h2>
+      <p>從行列式的定義知道，<i>n</i> 階行列式是 <i>n</i>! 項的代數和，其中每一項是位於不同行、不同列的 <i>n</i> 個元素的乘積。當 <i>n</i> 增大時，<i>n</i>! 極其迅速地增大。例如</p>
+      <p>$$5!=120,\qquad 10!=3\,628\,800.$$</p>
+      <p>如果直接用行列式的定義計算一個 <i>n</i> 階行列式，其計算量是相當大的。因此我們必須研究行列式的性質，利用行列式的性質來簡化行列式的計算，並且利用行列式的性質來研究線性方程組有惟一解的條件。</p>
+
+      <h2 class="sec">性質 1 行列互換 <span class="en">Property 1: interchanging rows and columns</span></h2>
+      <p>行列式有哪些性質呢？先看 2 階行列式有哪些性質。由此看出，2 階行列式的行與列互換（即第 1 行變成第 1 列，第 2 行變成第 2 列，得到一個新的行列式），其行列式的值不變。<i>n</i> 階行列式也有此性質：</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">性質 1</span> <span class="en">Property 1</span></div>
+        <p>行列互換，行列式的值不變。即</p>
+        <p class="flow">
+        $$\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ a_{21}&a_{22}&\cdots&a_{2n}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{vmatrix}
+        =\begin{vmatrix}a_{11}&a_{21}&\cdots&a_{n1}\\ a_{12}&a_{22}&\cdots&a_{n2}\\ \vdots&\vdots&&\vdots\\ a_{1n}&a_{2n}&\cdots&a_{nn}\end{vmatrix}.$$
+        </p>
+        <p><strong>證明 Proof.</strong> 把 (1) 式右邊的行列式按照本章 §2 的公式 (12) 展開（注意元素的第 1 個下標是列指標，第 2 個下標是行指標）：</p>
+        <p>$$\text{右邊}=\sum_{i_1i_2\cdots i_n}(-1)^{\tau(i_1i_2\cdots i_n)}a_{1i_1}a_{2i_2}\cdots a_{ni_n},$$</p>
+        <p>把 (1) 式左邊的行列式按照定義展開（注意第 1 個下標是行指標）：</p>
+        <p>$$\text{左邊}=\sum_{i_1i_2\cdots i_n}(-1)^{\tau(i_1i_2\cdots i_n)}a_{1i_1}a_{2i_2}\cdots a_{ni_n}.$$</p>
+        <p>因此 (1) 式成立。</p>
+      </div>
+      <p>性質 1 進一步表明了行列式的行與列的<strong>地位是對稱的</strong>。因此，行列式有關行的性質，對於列同樣成立。今後我們只研究行列式有關行的性質，讀者可以把它們「翻譯」成有關列的性質。</p>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">性質 2</span> <span class="en">Property 2</span></div>
+        <p>行列式一行的公因子可以提出去。即</p>
+        <p class="flow">
+        $$\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ \vdots&\vdots&&\vdots\\ ka_{i1}&ka_{i2}&\cdots&ka_{in}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{vmatrix}
+        =k\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ \vdots&\vdots&&\vdots\\ a_{i1}&a_{i2}&\cdots&a_{in}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{vmatrix}.$$
+        </p>
+        <p><strong>證明 Proof.</strong> 左邊 $=\sum_{j_1j_2\cdots j_n}(-1)^{\tau(j_1j_2\cdots j_n)}a_{1j_1}\cdots(ka_{ij_i})\cdots a_{nj_n}=k\sum_{j_1j_2\cdots j_n}(-1)^{\tau(j_1j_2\cdots j_n)}a_{1j_1}\cdots a_{ij_i}\cdots a_{nj_n}=$ 右邊。</p>
+      </div>
+      <p>在性質 2 中，當 $k=0$ 時，得出：如果行列式中有一行為零（即有一行的元素全為 0），則行列式的值為 0。</p>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">性質 3</span> <span class="en">Property 3</span></div>
+        <p>行列式中若有某一行是兩組數的和，則此行列式等於兩個行列式的和，這兩個行列式的這一行分別是第一組數和第二組數，而其餘各行與原行列式的相應各行相同。即</p>
+        <p class="flow">
+        $$\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ \vdots&\vdots&&\vdots\\ b_1+c_1&b_2+c_2&\cdots&b_n+c_n\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{vmatrix}\text{（第 $i$ 行）}
+        =\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ \vdots&\vdots&&\vdots\\ b_1&b_2&\cdots&b_n\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{vmatrix}
+        +\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ \vdots&\vdots&&\vdots\\ c_1&c_2&\cdots&c_n\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{vmatrix}.$$
+        </p>
+      </div>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">性質 4</span> <span class="en">Property 4</span></div>
+        <p>兩行互換，行列式反號。即互換某兩行，行列式變號：<br>
+        <span class="en">Interchanging two rows changes the sign of the determinant.</span></p>
+        <p>例如 2 階行列式：$\begin{vmatrix}a_1&a_2\\ b_1&b_2\end{vmatrix}=a_1b_2-a_2b_1$，而 $\begin{vmatrix}b_1&b_2\\ a_1&a_2\end{vmatrix}=b_1a_2-b_2a_1=-(a_1b_2-a_2b_1)$。因此</p>
+        <p>$$\begin{vmatrix}a_1&a_2\\ b_1&b_2\end{vmatrix}=-\begin{vmatrix}b_1&b_2\\ a_1&a_2\end{vmatrix}.$$</p>
+      </div>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">性質 5</span> <span class="en">Property 5</span></div>
+        <p>兩行相同，行列式的值為 0。即</p>
+        <p class="flow">
+        $$\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ \vdots&\vdots&&\vdots\\ a_{i1}&a_{i2}&\cdots&a_{in}\\ \vdots&\vdots&&\vdots\\ a_{i1}&a_{i2}&\cdots&a_{in}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{vmatrix}=0.$$
+        </p>
+        <p><strong>證明 Proof.</strong> 把 (5) 式左邊的行列式的第 <i>i</i> 行與第 <i>k</i> 行互換，據性質 4 得到同一行列式等於自身的相反數，從而其值為 0。</p>
+      </div>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">性質 6</span> <span class="en">Property 6</span></div>
+        <p>兩行成比例，行列式的值為 0。即</p>
+        <p class="flow">
+        $$\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ \vdots&\vdots&&\vdots\\ a_{i1}&a_{i2}&\cdots&a_{in}\\ \vdots&\vdots&&\vdots\\ la_{i1}&la_{i2}&\cdots&la_{in}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{vmatrix}=0.$$
+        </p>
+        <p><strong>證明 Proof.</strong> 把 (6) 式左邊行列式的第 <i>k</i> 行的公因子 <i>l</i> 提出去，所得行列式有兩行相同，從而它的值為 0。</p>
+      </div>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">性質 7</span> <span class="en">Property 7</span></div>
+        <p>把一個行的倍數加到另一個行上，行列式的值不變。即</p>
+        <p class="flow">
+        $$\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ \vdots&\vdots&&\vdots\\ a_{i1}&a_{i2}&\cdots&a_{in}\\ \vdots&\vdots&&\vdots\\ a_{k1}+la_{i1}&a_{k2}+la_{i2}&\cdots&a_{kn}+la_{in}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{vmatrix}
+        =\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ \vdots&\vdots&&\vdots\\ a_{i1}&a_{i2}&\cdots&a_{in}\\ \vdots&\vdots&&\vdots\\ a_{k1}&a_{k2}&\cdots&a_{kn}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{vmatrix}.$$
+        </p>
+        <p><strong>證明 Proof.</strong> 左邊按性質 3 拆成兩個行列式之和，第二個行列式有兩行成比例，由性質 6 其值為 0，故左邊＝右邊。</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-pingzhu">評註</span> <span class="en">Remarks</span></h2>
+      <p>[1] 設 <i>n</i> 級矩陣 $A=(a_{ij})$，把 $A$ 的行與列互換得到的矩陣稱為 $A$ 的<strong>轉置</strong> <span class="en">(transpose)</span>，記作 $A'$（或 $A^{\mathrm{T}}$）。由上述定義，立即得出</p>
+      <p>$$A'(i;j)=A(j;i),\quad\text{其中 }1\leqslant i\leqslant n,\ 1\leqslant j\leqslant n. \qquad(9)$$</p>
+      <p>據行列式的性質 1 得</p>
+      <p>$$|A'|=|A|. \qquad(10)$$</p>
+      <p>[2] 設 $A$ 是 <i>n</i> 級矩陣。根據行列式的性質 7：</p>
+      <p>如果 $A\xrightarrow{②＋①\cdot l}B$，則 $|B|=|A|$；根據性質 4：如果 $A\xrightarrow{(①,②)}B$，則 $|B|=-|A|$；根據性質 2：如果 $A\xrightarrow{①\cdot c}B$（$c\neq0$），則 $|B|=c|A|$。</p>
+      <p>從而如果 $A\xrightarrow{\text{初等行變換}}B$，其中只用了「倍數」變換，則 $|B|=|A|$；每作一次兩行互換，行列式反號一次。</p>
+      <p>[3] 行列式的性質 2 至性質 7 是對於行來敘述的，根據性質 1，容易推出它們對於列也成立。例如，行列式一列的公因子可以提出去；兩列互換，行列式反號；把一列的倍數加到另一列上，行列式的值不變；等等。</p>
+      <p>[4] 利用性質 7、性質 4、性質 2，可以把一個行列式化成上三角形行列式的非零數倍。而上三角形行列式的值就等於它的主對角線上所有元素的乘積，這很容易計算。因此把行列式化成上三角形行列式，是計算行列式的基本方法之一。</p>
+      <p>[5] 行列式的性質 3 在計算行列式中也起着重要作用。</p>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> <span class="en">Demonstration</span></h2>
+      <div class="box example">
+        <div class="box-title">例 1 <span class="en">Example 1</span> 計算行列式 <span class="en">Compute</span></div>
+        <p>$$\begin{vmatrix}1&-3&2\\ -2&3&1\\ -203&300&105\end{vmatrix}.$$</p>
+        <p><strong>解 Solution.</strong> 原式第 3 行 $=(-200-3,\ 300+0,\ 100+5)$，利用性質 3 拆成</p>
+        <p class="flow">
+        $$\begin{vmatrix}1&-3&2\\ -2&3&1\\ -200&300&100\end{vmatrix}+\begin{vmatrix}1&-3&2\\ -2&3&1\\ -3&0&5\end{vmatrix}
+        =0+\begin{vmatrix}1&-3&2\\ 0&-3&5\\ 0&-9&11\end{vmatrix}
+        =\begin{vmatrix}1&-3&2\\ 0&-3&5\\ 0&0&-4\end{vmatrix}$$
+        </p>
+        <p>$$=1\cdot(-3)\cdot(-4)=12.$$</p>
+      </div>
+
+      <div class="box example">
+        <div class="box-title">例 2 <span class="en">Example 2</span> 計算 <i>n</i> 階行列式 <span class="en">Compute the <i>n</i>-order determinant</span></div>
+        <p>$$\begin{vmatrix}a&b&b&\cdots&b\\ b&a&b&\cdots&b\\ b&b&a&\cdots&b\\ \vdots&\vdots&\vdots&&\vdots\\ b&b&b&\cdots&a\end{vmatrix}.$$</p>
+        <p><strong>解 Solution.</strong> 這個 <i>n</i> 階行列式的特點是：每一行的元素之和等於常數 $a+(n-1)b$。因此，把第 2 列、第 3 列、…、第 <i>n</i> 列分別加到第 1 列上，就可以使第 1 列有公因子 $a+(n-1)b$，把它提出去，則第 1 列元素全為 1。從而用行列式的性質 7 容易化成上三角形行列式。今後我們約定對於行列式的行進行變換的記號寫在等號上面，而對於列進行變換的記號寫在等號下面。</p>
+        <p>當 $n\geqslant2$ 時，有</p>
+        <p class="flow">
+        $$\text{原式}\overset{\text{各列加到第 1 列}}{=}\begin{vmatrix}a+(n-1)b&b&b&\cdots&b\\ a+(n-1)b&a&b&\cdots&b\\ \vdots&\vdots&\vdots&&\vdots\\ a+(n-1)b&b&b&\cdots&a\end{vmatrix}
+        =[a+(n-1)b]\begin{vmatrix}1&b&b&\cdots&b\\ 1&a&b&\cdots&b\\ \vdots&\vdots&\vdots&&\vdots\\ 1&b&b&\cdots&a\end{vmatrix}$$
+        </p>
+        <p class="flow">
+        $$\overset{②＋①\cdot(-1),\ \cdots,\ \text{⑩＋①}\cdot(-1)}{=}[a+(n-1)b]\begin{vmatrix}1&b&b&\cdots&b\\ 0&a-b&0&\cdots&0\\ 0&0&a-b&\cdots&0\\ \vdots&\vdots&\vdots&&\vdots\\ 0&0&0&\cdots&a-b\end{vmatrix}$$
+        </p>
+        <p>$$=[a+(n-1)b](a-b)^{n-1}.$$</p>
+        <p>當 $n=1$ 時，上述公式也成立。</p>
+      </div>
+
+      <div class="box example">
+        <div class="box-title">例 3 <span class="en">Example 3</span> 證明 <span class="en">Prove</span></div>
+        <p>$$\begin{vmatrix}a_1+b_1&b_1+c_1&c_1+a_1\\ a_2+b_2&b_2+c_2&c_2+a_2\\ a_3+b_3&b_3+c_3&c_3+a_3\end{vmatrix}=2\begin{vmatrix}a_1&b_1&c_1\\ a_2&b_2&c_2\\ a_3&b_3&c_3\end{vmatrix}.$$</p>
+        <p><strong>證明 Proof.</strong> 左邊按性質 3 逐列拆成 8 個行列式之和，其中有 6 個行列式有兩行（列）相同或成比例，值為 0，剩下</p>
+        <p class="flow">
+        $$\begin{vmatrix}a_1&b_1&c_1\\ a_2&b_2&c_2\\ a_3&b_3&c_3\end{vmatrix}+\begin{vmatrix}b_1&b_1&c_1\\ b_2&b_2&c_2\\ b_3&b_3&c_3\end{vmatrix}+\cdots+\begin{vmatrix}b_1&c_1&a_1\\ b_2&c_2&a_2\\ b_3&c_3&a_3\end{vmatrix}$$
+        </p>
+        <p>$$=\begin{vmatrix}a_1&b_1&c_1\\ a_2&b_2&c_2\\ a_3&b_3&c_3\end{vmatrix}+0+\cdots+(-1)\begin{vmatrix}a_1&c_1&b_1\\ a_2&c_2&b_2\\ a_3&c_3&b_3\end{vmatrix}\cdot 0+\cdots$$</p>
+        <p>書中展開後，非零項恰為 $2\begin{vmatrix}a_1&b_1&c_1\\ a_2&b_2&c_2\\ a_3&b_3&c_3\end{vmatrix}$。＝右邊。</p>
+      </div>
+
+      <h2 class="sec" id="ex23">習題 2.3 <span class="en">Exercises 2.3</span></h2>
+      <div class="exercises">
+        <div class="exercise">
+          <p><span class="ex-no">1.</span> 計算下列行列式：<br>
+          <span class="en">Compute the following determinants:</span></p>
+          <p>$(1)\ \begin{vmatrix}5&-1&3\\ 2&2&2\\ 196&203&199\end{vmatrix};\qquad
+          (2)\ \begin{vmatrix}-1&203&1/3\\ 3&298&1/2\\ 5&399&2/3\end{vmatrix};\qquad
+          (3)\ \begin{vmatrix}1&0&-3&2\\ -4&-1&0&-5\\ 2&3&-1&-6\\ 3&3&-4&1\end{vmatrix};\qquad
+          (4)\ \begin{vmatrix}1&2&3&4\\ 2&3&4&1\\ 3&4&1&2\\ 4&1&2&3\end{vmatrix}.$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">2.</span> 計算下列 <i>n</i> 階行列式：<br>
+          <span class="en">Compute the following <i>n</i>-order determinants:</span></p>
+          <p>$(1)\ \begin{vmatrix}a&1&1&\cdots&1\\ 1&a&1&\cdots&1\\ \vdots&\vdots&\vdots&&\vdots\\ 1&1&1&\cdots&a\end{vmatrix};\qquad
+          (2)\ \begin{vmatrix}a_1-b&a_2&\cdots&a_n\\ a_1&a_2-b&\cdots&a_n\\ \vdots&\vdots&&\vdots\\ a_1&a_2&\cdots&a_n-b\end{vmatrix}.$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">3.</span> 證明：<br>
+          <span class="en">Prove:</span></p>
+          <p>$(1)\ \begin{vmatrix}a_1-b_1&b_1-c_1&c_1-a_1\\ a_2-b_2&b_2-c_2&c_2-a_2\\ a_3-b_3&b_3-c_3&c_3-a_3\end{vmatrix}=0;\qquad
+          (2)\ \begin{vmatrix}a_1+b_1&a_1+b_2&a_1+b_3\\ a_2+b_1&a_2+b_2&a_2+b_3\\ a_3+b_1&a_3+b_2&a_3+b_3\end{vmatrix}=0.$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">*4.</span> 計算下列 <i>n</i> 階行列式：<br>
+          <span class="en">Compute the following <i>n</i>-order determinants:</span></p>
+          <p>$(1)\ \begin{vmatrix}a_1&a_2&a_3&\cdots&a_n\\ b_2&1&0&\cdots&0\\ b_3&0&1&\cdots&0\\ \vdots&\vdots&\vdots&&\vdots\\ b_n&0&0&\cdots&1\end{vmatrix};\qquad
+          (2)\ \begin{vmatrix}x_1-a_1&x_2&x_3&\cdots&x_n\\ x_1&x_2-a_2&x_3&\cdots&x_n\\ x_1&x_2&x_3-a_3&\cdots&x_n\\ \vdots&\vdots&\vdots&&\vdots\\ x_1&x_2&x_3&\cdots&x_n-a_n\end{vmatrix},\ \text{其中 }a_i\neq0.$</p>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="ch2-s2.html"><span class="dir">上一頁 previous</span>§2 <i>n</i> 階行列式的定義</a>
+        <a href="ch2-s4.html"><span class="dir">下一頁 next</span>§4 行列式按一行（列）展開</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

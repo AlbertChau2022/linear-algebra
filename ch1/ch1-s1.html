@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§1 解線性方程組的演算法 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch1.html">第一章</a>
+    <a href="ch1-s1.html">§1</a>
+    <a href="ch1-s2.html">§2</a>
+    <a href="ch1-s3.html">§3</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§1 解線性方程組的演算法</h2>
+    <div class="crumb">Algorithms for solving linear systems</div>
+    <ul>
+      <li><a href="ch1.html">章導讀 Chapter opening</a></li>
+      <li class="current"><a href="ch1-s1.html">§1 解線性方程組的演算法</a></li>
+      <li><a href="#ex11">習題 1.1 Exercises</a></li>
+      <li><a href="ch1-s2.html">§2 解的情況及判別準則</a></li>
+      <li><a href="ch1-s2.html#ex12">習題 1.2 Exercises</a></li>
+      <li><a href="ch1-s3.html">§3 數域</a></li>
+      <li><a href="ch1-s3.html#ex13">習題 1.3 Exercises</a></li>
+      <li><a href="ch1-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§1 解線性方程組的演算法</h1>
+      <p class="page-subtitle">Algorithms for solving systems of linear equations <span class="en">（書頁 3–11）</span></p>
+
+      <h2 class="sec"><span class="tag tag-sikao">思考</span> <span class="en">Motivation</span></h2>
+      <div class="box example">
+        <div class="box-title">例 1 <span class="en">Example 1</span> 求解線性方程組 <span class="en">Solve the system of linear equations</span></div>
+        <div class="eqno">
+        <div>
+        $$\begin{cases}
+        x_1+3x_2+\ x_3=2,\\
+        3x_1+4x_2+2x_3=9,\\
+        -x_1-5x_2+4x_3=10,\\
+        2x_1+7x_2+\ x_3=1.
+        \end{cases}$$
+        </div>
+        <span class="no">(1)</span>
+        </div>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-fenxi">分析</span> <span class="en">Analysis</span></h2>
+      <p>如果我們能設法消去未知量 $x_1,x_2$，剩下一個含 $x_3$ 的一元一次方程，那麼就能求出 $x_3$ 的值，進而得到含 $x_1,x_2$ 的方程組。類似地，可以求出 $x_2,x_1$ 的值。所謂<strong>消去</strong>未知量 $x_1$，就是使 $x_1$ 的係數變成 0。為了使線性方程組的求解方法能適用於未知量很多的方程組、用計算機編程序去計算，我們應當使解法有規律可循。</p>
+      <p><span class="en">If we can eliminate the unknowns $x_1,x_2$, leaving one linear equation in $x_3$, then $x_3$ can be found, and successively $x_2,x_1$. Eliminating an unknown means making its coefficient 0. To make the method mechanical enough for computer implementation, we fix a regular scheme.</span></p>
+      <p>今後我們用記號</p>
+      <p>②＋①·(−3) 表示把方程組的第 1 個方程的 (−3) 倍加到第 2 個方程上；用記號 (②,④) 表示把方程組的第 2、第 4 個方程互換位置；用記號 ③·1/3 表示用 1/3 乘第③個方程。</p>
+      <p><span class="en">Notation: "②＋①·(−3)" means adding (−3) times equation ① to equation ②; "(②,④)" means interchanging equations ② and ④; "③·1/3" means multiplying equation ③ by 1/3.</span></p>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> <span class="en">Demonstration</span></h2>
+      <div class="box example">
+        <div class="box-title">例 2 <span class="en">Example 2</span> 求線性方程組 (1) 的解。 <span class="en">Find the solution of system (1).</span></div>
+        <p><strong>解 Solution.</strong></p>
+        <p>
+        ②＋①·(−3)，③＋①·1，④＋①·(−2)：
+        $$\left\{\begin{aligned}
+        x_1+3x_2+\ x_3&=2,\\
+        -5x_2-\ x_3&=3,\\
+        -2x_2+5x_3&=12,\\
+        x_2-\ x_3&=-3.
+        \end{aligned}\right.$$
+        </p>
+        <p>
+        (②,④)（互換第 2、4 個方程 interchange equations ② and ④）：
+        $$\left\{\begin{aligned}
+        x_1+3x_2+\ x_3&=2,\\
+        x_2-\ x_3&=-3,\\
+        -2x_2+5x_3&=12,\\
+        -5x_2-\ x_3&=3.
+        \end{aligned}\right.$$
+        </p>
+        <p>
+        ③＋②·2，④＋②·5：
+        $$\left\{\begin{aligned}
+        x_1+3x_2+\ x_3&=2,\\
+        x_2-\ x_3&=-3,\\
+        3x_3&=6,\\
+        -6x_3&=-12.
+        \end{aligned}\right.$$
+        </p>
+        <p>
+        ④＋③·2：
+        $$\left\{\begin{aligned}
+        x_1+3x_2+\ x_3&=2,\\
+        x_2-\ x_3&=-3,\\
+        3x_3&=6,\\
+        0&=0.
+        \end{aligned}\right.$$
+        </p>
+        <p>
+        ③·1/3：
+        $$\left\{\begin{aligned}
+        x_1+3x_2+\ x_3&=2,\\
+        x_2-\ x_3&=-3,\\
+        x_3&=2,\\
+        0&=0.
+        \end{aligned}\right.$$
+        </p>
+        <p>
+        ①＋③·(−1)，②＋③·1：
+        $$\left\{\begin{aligned}
+        x_1+3x_2\qquad\ &=0,\\
+        x_2\qquad\ &= -1,\\
+        x_3&=2,\\
+        0&=0.
+        \end{aligned}\right.$$
+        </p>
+        <p>
+        ①＋②·(−3)：
+        $$\left\{\begin{aligned}
+        x_1&=3,\\
+        x_2&=-1,\\
+        x_3&=2,\\
+        0&=0.
+        \end{aligned}\right.$$
+        </p>
+        <p>因此，$(3,-1,2)$ 是線性方程組 (1) 的惟一的一個解。<br>
+        <span class="en">Hence $(3,-1,2)$ is the unique solution of system (1).</span></p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-pingzhu">評註</span> 初等變換 <span class="en">Remarks: elementary transformations</span></h2>
+      <p>[1] 從例 2 的求解過程看出，我們對線性方程組作出了三種變換：</p>
+      <p>Ⅰ．把一個方程的倍數加到另一個方程上；<br>
+      Ⅱ．互換兩個方程的位置；<br>
+      Ⅲ．用一個非零數乘某一個方程。</p>
+      <p>這三種變換稱為<strong>線性方程組的初等變換</strong> <span class="en">(elementary transformations of a system of linear equations)</span>。</p>
+      <p><span class="en">[1] Three transformations were used: (I) adding a multiple of one equation to another; (II) interchanging two equations; (III) multiplying an equation by a nonzero number. These are called elementary transformations of a linear system.</span></p>
+      <p>[2] 在例 2 中，施行初等變換把線性方程組 (1) 先變成了方程組</p>
+      <p class="eqno"><span style="flex:1"></span>像 (2) 這樣的方程組稱為<strong>階梯形方程組</strong> <span class="en">(staircase / echelon-form system)</span>。</p>
+      <p>一步施行初等變換，變成了方程組 (3)（見例 2 最後一式）。像 (3) 這樣的方程組稱為<strong>簡化階梯形方程組</strong> <span class="en">(reduced echelon-form system)</span>，從它立即看出解是 $(3,-1,2)$。</p>
+      <p>[3] 不難看出，線性方程組經過初等變換Ⅰ，得到的方程組的解集與原方程組的解集相等，此時稱這兩個方程組<strong>同解</strong> <span class="en">(equivalent / having the same solutions)</span>。同樣容易看出，初等變換Ⅱ（或Ⅲ）把線性方程組變成與它同解的方程組。因此，<strong>經過一系列初等變換變成的簡化階梯形方程組與原線性方程組同解</strong>。從而，例 1 中線性方程組 (1) 有惟一的一個解：$(3,-1,2)$。</p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 增廣矩陣與係數矩陣 <span class="en">Augmented matrix and coefficient matrix</span></h2>
+      <p>例 2 的求解過程中，所有的計算都是對方程組的哪些對象做的？<br><span class="en">In Example 2, which objects of the system were actually manipulated?</span></p>
+      <p><strong>分析 Analysis.</strong> 例 2 的求解過程中，只是對線性方程組的<strong>係數</strong>和<strong>常數項</strong>進行了運算。因此，為了書寫簡便，對於一個線性方程組可以只寫出它的係數和常數項，並把它們按照原來的次序排成一張表，這張表稱為線性方程組的<strong>增廣矩陣</strong> <span class="en">(augmented matrix)</span>。而只列出係數的表稱為方程組的<strong>係數矩陣</strong> <span class="en">(coefficient matrix)</span>。例如，線性方程組 (1) 的增廣矩陣和係數矩陣依次是：</p>
+      <p class="flow">
+        $$\begin{bmatrix}1&3&1&2\\ 3&4&2&9\\ -1&-5&4&10\\ 2&7&1&1\end{bmatrix},\qquad
+        \begin{bmatrix}1&3&1\\ 3&4&2\\ -1&-5&4\\ 2&7&1\end{bmatrix}.$$
+      </p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 矩陣的定義 <span class="en">Definition of a matrix</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 1</span> <span class="en">Definition 1</span></div>
+        <p>由 $s\cdot m$ 個數排成 $s$ 行、$m$ 列的一張表稱為一個 <strong>$s\times m$ 矩陣</strong> <span class="en">($s\times m$ matrix)</span>，其中的每一個數稱為這個矩陣的一個<strong>元素</strong> <span class="en">(element / entry)</span>，第 $i$ 行與第 $j$ 列交叉位置的元素稱為矩陣的 $(i,j)$ 元。</p>
+      </div>
+      <p>例如，線性方程組 (1) 的增廣矩陣的 $(2,4)$ 元是 9，$(4,2)$ 元是 7。</p>
+      <p>矩陣通常用大寫英文字母 $A,B,C,\cdots$ 表示。一個 $s\times m$ 矩陣可以簡單地記作 $A_{s\times m}$，它的 $(i,j)$ 元記作 $A(i,j)$。如果矩陣 $A$ 的 $(i,j)$ 元是 $a_{ij}$，那麼可以記作 $A=(a_{ij})$。</p>
+      <p>元素全為 0 的矩陣稱為<strong>零矩陣</strong> <span class="en">(zero matrix)</span>，簡記作 $0$。$s$ 行 $m$ 列的零矩陣可以記成 $0_{s\times m}$。</p>
+      <p>如果一個矩陣 $A$ 的行數與列數相等，則稱它為<strong>方陣</strong> <span class="en">(square matrix)</span>。$m$ 行 $m$ 列的方陣也稱為 <strong><i>m</i> 級矩陣</strong> <span class="en">(a matrix of order <i>m</i>)</span>。</p>
+      <p>本章和第二、三章只圍繞線性方程組來研究矩陣，第四、五、六章再深入地研究矩陣的運算和其他性質。</p>
+      <p>利用線性方程組的增廣矩陣，我們可以把例 2 中的求解過程按照下述格式來寫。</p>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> <span class="en">Demonstration</span></h2>
+      <div class="box example">
+        <div class="box-title">例 3 <span class="en">Example 3</span> 求線性方程組 (1) 的解。 <span class="en">Solve system (1) via its augmented matrix.</span></div>
+        <p><strong>解 Solution.</strong></p>
+        <p class="flow">
+        $$\begin{bmatrix}1&3&1&2\\ 3&4&2&9\\ -1&-5&4&10\\ 2&7&1&1\end{bmatrix}
+        \;\xrightarrow[\;④＋①\cdot(-2)\;]{\;②＋①\cdot(-3),\;③＋①\cdot 1\;}\;
+        \begin{bmatrix}1&3&1&2\\ 0&-5&-1&3\\ 0&-2&5&12\\ 0&1&-1&-3\end{bmatrix}$$
+        </p>
+        <p class="flow">
+        $$\xrightarrow{(②,④)}\;
+        \begin{bmatrix}1&3&1&2\\ 0&1&-1&-3\\ 0&-2&5&12\\ 0&-5&-1&3\end{bmatrix}
+        \;\xrightarrow[\;④＋②\cdot 5\;]{\;③＋②\cdot 2\;}\;
+        \begin{bmatrix}1&3&1&2\\ 0&1&-1&-3\\ 0&0&3&6\\ 0&0&-6&-12\end{bmatrix}$$
+        </p>
+        <p class="flow">
+        $$\xrightarrow{④＋③\cdot 2}\;
+        \begin{bmatrix}1&3&1&2\\ 0&1&-1&-3\\ 0&0&3&6\\ 0&0&0&0\end{bmatrix}
+        \;\xrightarrow{③\cdot\frac13}\;
+        \begin{bmatrix}1&3&1&2\\ 0&1&-1&-3\\ 0&0&1&2\\ 0&0&0&0\end{bmatrix}$$
+        </p>
+        <p class="flow">
+        $$\xrightarrow[\;①＋③\cdot(-1)\;]{\;②＋③\cdot 1\;}\;
+        \begin{bmatrix}1&3&0&0\\ 0&1&0&-1\\ 0&0&1&2\\ 0&0&0&0\end{bmatrix}
+        \;\xrightarrow{①＋②\cdot(-3)}\;
+        \begin{bmatrix}1&0&0&3\\ 0&1&0&-1\\ 0&0&1&2\\ 0&0&0&0\end{bmatrix}.$$
+        </p>
+        <p>以最後一個矩陣為增廣矩陣的方程組是</p>
+        <p>$$\begin{cases}x_1=3,\\ x_2=-1,\\ x_3=2,\\ 0=0.\end{cases}$$</p>
+        <p>因此，原線性方程組有惟一解：$(3,-1,2)$。</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-pingzhu">評註</span> 初等行變換 <span class="en">Remarks: elementary row operations</span></h2>
+      <p>[1] 從上述求解過程看出，我們對線性方程組的增廣矩陣施行了三種變換：</p>
+      <p>Ⅰ．把一個行的倍數加到另一行上；<br>Ⅱ．互換兩行的位置；<br>Ⅲ．用一個非零數乘某一行。</p>
+      <p>這三種變換稱為矩陣的<strong>初等行變換</strong> <span class="en">(elementary row operations)</span>。</p>
+      <p>[2] 在例 3 的求解過程中，先把增廣矩陣經過初等行變換化成了下述矩陣</p>
+      <p class="flow">
+        $$\begin{bmatrix}1&3&1&2\\ 0&1&-1&-3\\ 0&0&3&6\\ 0&0&0&0\end{bmatrix},$$
+      </p>
+      <p>像這種矩陣稱為<strong>階梯形矩陣</strong> <span class="en">(echelon-form matrix / row echelon matrix)</span>。它的特點是：</p>
+      <p>（1）元素全為 0 的行（稱為<strong>零行</strong> <span class="en">(zero row)</span>）在下方（如果有零行的話）；<br>
+      （2）元素不全為 0 的行（稱為<strong>非零行</strong> <span class="en">(nonzero row)</span>），從左邊數起第一個不為 0 的元素（稱為<strong>主元</strong> <span class="en">(pivot)</span>），它們的列指標隨著行指標的遞增而嚴格增大。</p>
+      <p>在例 3 的求解過程中，我們對階梯形矩陣繼續施行初等行變換，直至化成下述矩陣</p>
+      <p class="flow">
+        $$\begin{bmatrix}1&0&0&3\\ 0&1&0&-1\\ 0&0&1&2\\ 0&0&0&0\end{bmatrix},$$
+      </p>
+      <p>像這種矩陣稱為<strong>簡化行階梯形矩陣</strong> <span class="en">(reduced row echelon matrix)</span>，它的特點是：</p>
+      <p>（1）它是階梯形矩陣；<br>（2）每個非零行的主元都是 1；<br>（3）每個主元所在的列的其餘元素都是 0。</p>
+      <p>[3] 在解線性方程組時，把它的增廣矩陣經過初等行變換化成階梯形矩陣，寫出相應的階梯形方程組，進行求解；或者一直化成簡化行階梯形矩陣，寫出它表示的簡化階梯形方程組，從而立即得出解。</p>
+      <p>[4] 可以證明：任何一個矩陣都能經過一系列初等行變換化成階梯形矩陣，並且能進一步用初等行變換化成簡化行階梯形矩陣。證明的思路從例 3 的增廣矩陣化成簡化行階梯形矩陣的過程可以看出，然後用數學歸納法寫出證明。</p>
+
+      <div class="box example">
+        <div class="box-title">例 4 <span class="en">Example 4</span> 解線性方程組 <span class="en">Solve the system</span></div>
+        <p>$$\begin{cases}x_1-\ x_2+\ x_3=1,\\ x_1-\ x_2-\ x_3=3,\\ 2x_1-2x_2-\ x_3=3.\end{cases}$$</p>
+        <p><strong>解 Solution.</strong></p>
+        <p class="flow">
+        $$\begin{bmatrix}1&-1&1&1\\ 1&-1&-1&3\\ 2&-2&-1&3\end{bmatrix}
+        \;\xrightarrow[\;③＋①\cdot(-2)\;]{\;②＋①\cdot(-1)\;}\;
+        \begin{bmatrix}1&-1&1&1\\ 0&0&-2&2\\ 0&0&-3&1\end{bmatrix}$$
+        </p>
+        <p class="flow">
+        $$\xrightarrow{②\cdot\left(-\frac12\right)}\;
+        \begin{bmatrix}1&-1&1&1\\ 0&0&1&-1\\ 0&0&-3&1\end{bmatrix}
+        \;\xrightarrow{③＋②\cdot 3}\;
+        \begin{bmatrix}1&-1&1&1\\ 0&0&1&-1\\ 0&0&0&-2\end{bmatrix}.$$
+        </p>
+        <p>寫出最後這個階梯形矩陣表示的線性方程組：</p>
+        <p>$$\begin{cases}x_1-\ x_2+\ x_3=1,\\ x_3=-1,\\ 0=-2.\end{cases}$$</p>
+        <p>$x_1,x_2,x_3$ 無論取什麼值都不能滿足第 3 個方程：$0=-2$，因此，原線性方程組<strong>無解</strong> <span class="en">(has no solution)</span>。</p>
+      </div>
+
+      <div class="box example">
+        <div class="box-title">例 5 <span class="en">Example 5</span> 解線性方程組 <span class="en">Solve the system</span></div>
+        <p>$$\begin{cases}x_1-\ x_2+\ x_3=1,\\ x_1-\ x_2-\ x_3=3,\\ 2x_1-2x_2-\ x_3=5.\end{cases}$$</p>
+        <p><strong>解 Solution.</strong></p>
+        <p class="flow">
+        $$\begin{bmatrix}1&-1&1&1\\ 1&-1&-1&3\\ 2&-2&-1&5\end{bmatrix}
+        \;\xrightarrow[\;③＋①\cdot(-2)\;]{\;②＋①\cdot(-1)\;}\;
+        \begin{bmatrix}1&-1&1&1\\ 0&0&-2&2\\ 0&0&-3&3\end{bmatrix}
+        \;\xrightarrow{②\cdot\left(-\frac12\right)}\;
+        \begin{bmatrix}1&-1&1&1\\ 0&0&1&-1\\ 0&0&-3&3\end{bmatrix}$$
+        </p>
+        <p class="flow">
+        $$\xrightarrow{③＋②\cdot 3}\;
+        \begin{bmatrix}1&-1&1&1\\ 0&0&1&-1\\ 0&0&0&0\end{bmatrix}
+        \;\xrightarrow{①＋②\cdot(-1)}\;
+        \begin{bmatrix}1&-1&0&2\\ 0&0&1&-1\\ 0&0&0&0\end{bmatrix}.$$
+        </p>
+        <p>最後這個簡化行階梯形矩陣表示的線性方程組是</p>
+        <p>$$\begin{cases}x_1-\ x_2=2,\\ x_3=-1,\\ 0=0.\end{cases}$$</p>
+        <p>從第 1 個方程看出，對於 $x_2$ 每取一個值 $c_2$，可以求得 $x_1=c_2+2$，從而得到原方程組的一個解：$(c_2+2,\,c_2,\,-1)$。由於 $c_2$ 可以取任何一個數，因此原方程組有<strong>無窮多個解</strong> <span class="en">(infinitely many solutions)</span>。我們可以用下述表達式來表示這無窮多個解：</p>
+        <p>$$\begin{cases}x_1=x_2+2,\\ x_3=-1.\end{cases}$$</p>
+        <p>這個表達式稱為原線性方程組的<strong>一般解</strong> <span class="en">(general solution)</span>，其中以主元為係數的未知量 $x_1,x_3$ 稱為<strong>主變量</strong> <span class="en">(leading / pivot variables)</span>，而其餘未知量 $x_2$ 稱為<strong>自由未知量</strong> <span class="en">(free unknowns / free variables)</span>。一般解就是用含自由未知量的式子表示主變量。</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 與 <span class="tag tag-pingzhu">評註</span> 解的情況的猜想 <span class="en">Observing the pattern</span></h2>
+      <p>從例 3、例 4、例 5 的求解過程，你能找出判別線性方程組有有沒有解的方法嗎？方程組有解時，例 3 的方程組有惟一解，例 5 的方程組有無窮多個解，你能從它們的增廣矩陣化成的階梯形矩陣找出它們的不同之處嗎？</p>
+      <p>[1] 從例 4 看出，把線性方程組的增廣矩陣經過初等行變換化成階梯形矩陣，如果相應的階梯形方程組出現「$0=d$（其中 $d$ 是非零數）」這樣的方程，則原方程組無解。從例 3 和例 5，我們猜想：如果相應的階梯形方程組不出現「$0=d$（其中 $d\neq0$）」這種方程，則原方程組有解。下一節將證明這個猜想是正確的。</p>
+      <p>[2] 例 3 的階梯形矩陣的非零行個數為 3，與未知量個數相等。例 5 的階梯形矩陣的非零行個數為 2，小於未知量的個數。由此猜想：在線性方程組有解的情況下，如果階梯形矩陣的非零行的個數等於方程組的未知量個數，則原方程組有惟一解；如果非零行的個數小於未知量的個數，則原方程組有無窮多個解。</p>
+      <p>[3] 線性方程組有解時，把階梯形矩陣經過初等行變換進一步化成簡化行階梯形矩陣，則可以立即寫出原方程組的惟一解或者無窮多個解。</p>
+
+      <h2 class="sec"><span class="tag tag-xiaojie">小結</span> 高斯–約當算法 <span class="en">Summary: the Gauss-Jordan algorithm</span></h2>
+      <div class="box summary">
+        <div class="box-title">解線性方程組的方法如下：<span class="en">The solution procedure:</span></div>
+        <p>增廣矩陣 <span class="en">(augmented matrix)</span> —初等行變換→ 階梯形矩陣 <span class="en">(echelon matrix)</span>。</p>
+        <p>若相應的階梯形方程組出現 $0=d\ (d\neq0)$ 的方程 → 原方程組<strong>無解</strong> <span class="en">(no solution)</span>。</p>
+        <p>否則，繼續施行初等行變換，化成<strong>簡化行階梯形矩陣</strong> <span class="en">(reduced row echelon matrix)</span>：</p>
+        <p>若非零行個數 $=$ 未知量個數 → 原方程組有<strong>惟一解</strong>，可立即寫出 <span class="en">(unique solution)</span>；<br>
+        若非零行個數 $&lt;$ 未知量個數 → 有<strong>無窮多個解</strong>，可寫出<strong>一般解</strong> <span class="en">(infinitely many solutions; write the general solution)</span>。</p>
+        <p>上述解線性方程組的方法稱為<strong>高斯（Gauss）–約當（Jordan）演算法</strong> <span class="en">(the Gauss-Jordan algorithm)</span>。</p>
+      </div>
+
+      <h2 class="sec" id="ex11">習題 1.1 <span class="en">Exercises 1.1</span></h2>
+      <div class="exercises">
+        <div class="exercise">
+          <p><span class="ex-no">1. <span class="en">(1)</span></span> 解下列線性方程組 <span class="en">Solve the following systems of linear equations:</span></p>
+          <p>$(1)\ \begin{cases}x_1-3x_2-2x_3=3,\\ -2x_1+\ x_2-4x_3=-9,\\ -x_1+4x_2-\ x_3=-7;\end{cases}\qquad
+          (2)\ \begin{cases}x_1+3x_2+2x_3=1,\\ 2x_1+5x_2+5x_3=7,\\ 3x_1+7x_2+\ x_3=-8,\\ -x_1-4x_2+\ x_3=10;\end{cases}$</p>
+          <p>$(3)\ \begin{cases}x_1-3x_2-2x_3-\ x_4=6,\\ 3x_1-8x_2+\ x_3+5x_4=0,\\ -2x_1+x_2-4x_3+\ x_4=-12,\\ -x_1+4x_2-\ x_3-3x_4=2;\end{cases}\qquad
+          (4)\ \begin{cases}x_1+3x_2-\ 7x_3=-8,\\ 2x_1+5x_2+\ 4x_3=4,\\ -3x_1-7x_2-\ 2x_3=-3,\\ x_1+4x_2-12x_3=-15;\end{cases}$</p>
+          <p>$(5)\ \begin{cases}x_1-2x_2+3x_3-4x_4=4,\\ x_1+\ x_2-\ x_3+\ x_4=-11,\\ x_1+3x_2\qquad\ \ +x_4=1,\\ \qquad -7x_2+3x_3+\ x_4=-3.\end{cases}$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">2. <span class="en">(word problem)</span></span> 一個投資者想把 1 萬元投入到 3 個企業 $A_1,A_2,A_3$，所得的利潤率分別是 12%，15%，22%。他想得到 2000 元的利潤。</p>
+          <p><span class="en">An investor wants to put 10,000 yuan into three enterprises $A_1,A_2,A_3$ with profit rates 12%, 15%, 22%, aiming at a profit of 2000 yuan.</span></p>
+          <p>（1）如果投入到 $A_2$ 的錢是投入到 $A_1$ 的 2 倍，那麼應當分別給 $A_1,A_2,A_3$ 投資多少？<br>
+          <span class="en">(1) If the amount invested in $A_2$ is twice that in $A_1$, how much should be invested in each?</span></p>
+          <p>（2）可不可以投給 $A_3$ 的錢等於投給 $A_1$ 與 $A_2$ 的錢的和？<br>
+          <span class="en">(2) Can the amount invested in $A_3$ equal the sum of the amounts in $A_1$ and $A_2$?</span></p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">3. <span class="en">(3)</span></span> 解線性方程組 <span class="en">Solve the systems:</span></p>
+          <p>$(1)\ \begin{cases}2x_1-3x_2+\ x_3+5x_4=6,\\ -3x_1+\ x_2+2x_3-4x_4=5,\\ -\ x_1-2x_2+3x_3+\ x_4=-2;\end{cases}\qquad
+          (2)\ \begin{cases}2x_1-3x_2+\ x_3+5x_4=6,\\ -3x_1+\ x_2+2x_3-4x_4=5,\\ -x_1-2x_2+3x_3+\ x_4=11;\end{cases}$</p>
+          <p>$(3)\ \begin{cases}x_1-\ 5x_2-\ 2x_3=4,\\ 2x_1-\ 3x_2+\ x_3=7,\\ -x_1+12x_2+7x_3=-5,\\ x_1+16x_2+13x_3=-1;\end{cases}\qquad
+          (4)\ \begin{cases}x_1-\ 5x_2-\ 2x_3=4,\\ 2x_1-\ 3x_2+\ x_3=7,\\ -x_1+12x_2+7x_3=-5,\\ x_1+16x_2+13x_3=1.\end{cases}$</p>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="ch1.html"><span class="dir">上一頁 previous</span>章導讀</a>
+        <a href="ch1-s2.html"><span class="dir">下一頁 next</span>§2 解的情況及判別準則</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

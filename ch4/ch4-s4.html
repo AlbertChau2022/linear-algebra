@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§4 可逆矩陣 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch4.html">第四章</a>
+    <a href="ch4-s1.html">§1</a>
+    <a href="ch4-s2.html">§2</a>
+    <a href="ch4-s3.html">§3</a>
+    <a href="ch4-s4.html">§4</a>
+    <a href="ch4-s5.html">§5</a>
+    <a href="ch4-s6.html">§6</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§4 可逆矩陣</h2>
+    <div class="crumb">Invertible matrices</div>
+    <ul>
+      <li><a href="ch4.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch4-s3.html">§3 乘積的秩與行列式</a></li>
+      <li class="current"><a href="ch4-s4.html">§4 可逆矩陣</a></li>
+      <li><a href="#ex44">習題 4.4 Exercises</a></li>
+      <li><a href="ch4-s5.html">§5 矩陣的分塊</a></li>
+      <li><a href="ch4-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§4 可逆矩陣</h1>
+      <p class="page-subtitle">Invertible matrices <span class="en">（書頁 142–150）</span></p>
+
+      <h2 class="sec"><span class="tag tag-fenxi">分析</span> 可逆的定義與逆矩陣的惟一性 <span class="en">Definition and uniqueness of the inverse</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 1</span> <span class="en">Definition 1</span></div>
+        <p>對於數域 $K$ 上的矩陣 $A$，如果存在數域 $K$ 上的矩陣 $B$，使得</p>
+        $$AB=BA=I, \tag{1}$$
+        <p>則稱 $A$ 是<strong>可逆矩陣</strong> <span class="en">(invertible matrix)</span>（或<strong>非奇異矩陣</strong> <span class="en">(nonsingular matrix)</span>）。</p>
+        <p><strong>注：</strong>從 (1) 式看出，$A$ 與 $B$ 可交換，因此可逆矩陣一定是方陣，適合 (1) 式的矩陣 $B$ 也是方陣。如果 $A$ 是可逆矩陣，則適合 (1) 式的矩陣 $B$ 是惟一的：假如還有 $B_1$ 也適合 (1) 式，則 $B_1AB=(B_1A)B=IB=B$，另一方面 $B_1AB=B_1(AB)=B_1I=B_1$，因此 $B=B_1$。</p>
+      </div>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 2</span> <span class="en">Definition 2</span></div>
+        <p>如果 $A$ 是可逆矩陣，則適合 (1) 式的矩陣 $B$ 稱為 $A$ 的<strong>逆矩陣</strong> <span class="en">(inverse matrix)</span>，記作 $A^{-1}$。</p>
+        <p>於是，如果 $A$ 是可逆矩陣，則它有逆矩陣 $A^{-1}$ 使得</p>
+        $$AA^{-1}=A^{-1}A=I. \tag{2}$$
+        <p>從 (2) 式看出，此時 $A^{-1}$ 也是可逆矩陣，並且</p>
+        $$(A^{-1})^{-1}=A. \tag{3}$$
+      </div>
+      <p>是不是任何一個方陣都可逆？不是。例如，$n$ 階零矩陣就不是可逆矩陣，因為任何矩陣乘以零矩陣得零矩陣。那麼是不是非零方陣都可逆？我們先來求一個方陣為可逆矩陣的必要條件。</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">命題 1</span> <span class="en">Proposition 1</span></div>
+        <p>如果 $A$ 是可逆矩陣，則 $|A|\neq 0$。</p>
+        <p><strong>證明：</strong>如果 $A$ 是可逆矩陣，則它有逆矩陣 $A^{-1}$，使得 $AA^{-1}=I$。從而 $|AA^{-1}|=|I|$，即 $|A||A^{-1}|=1$，因此 $|A|\neq 0$。$\blacksquare$</p>
+      </div>
+
+      <h2 class="sec">伴隨矩陣與可逆判別 <span class="en">Adjugate matrix and the invertibility criterion</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 3</span> <span class="en">Definition 3</span></div>
+        <p>把 $n$ 階矩陣 $A$ 的第 1 行元素的<strong>代數餘子式</strong> <span class="en">(algebraic cofactor)</span>寫成第 1 列，$A$ 的第 2 行元素的代數餘子式寫成第 2 列，…，第 $n$ 行元素的代數餘子式寫成第 $n$ 列，組成一個矩陣</p>
+        $$\begin{bmatrix} A_{11}&A_{21}&\cdots&A_{n1}\\ A_{12}&A_{22}&\cdots&A_{n2}\\ \vdots&\vdots&&\vdots\\ A_{1n}&A_{2n}&\cdots&A_{nn}\end{bmatrix},$$
+        <p>稱它為 $A$ 的<strong>伴隨矩陣</strong> <span class="en">(adjugate matrix)</span>，記成 $A^*$。</p>
+        <p>利用行列式按 1 行展開的公式得出</p>
+        $$AA^*=\begin{bmatrix}|A|&0&\cdots&0\\ 0&|A|&\cdots&0\\ \vdots&\vdots&&\vdots\\ 0&0&\cdots&|A|\end{bmatrix}=|A|I. \tag{4}$$
+        <p>類似地，利用行列式按 1 列展開的公式得出 $A^*A=|A|I$。</p>
+      </div>
+      <p>於是，如果 $|A|\neq 0$，則從 (4) 式以及 $A^*A=|A|I$ 得出</p>
+      $$A\left(\frac{1}{|A|}A^*\right)=\left(\frac{1}{|A|}A^*\right)A=I,$$
+      <p>從而 $A$ 是可逆矩陣。這樣我們得到了下述定理：</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 2</span> <span class="en">Theorem 2</span></div>
+        <p>數域 $K$ 上 $n$ 階矩陣 $A$ 可逆的充分必要條件為 $|A|\neq 0$。當 $A$ 可逆時，</p>
+        $$A^{-1}=\frac{1}{|A|}A^*. \qquad\blacksquare$$
+        <p><strong>注：</strong>定理 2 給出了判斷一個矩陣是否可逆的一種方法，並且給出了求逆矩陣的一種方法，稱之為<strong>伴隨矩陣法</strong>。</p>
+      </div>
+      <div class="box example">
+        <div class="box-title">例 1</div>
+        <p>設 $A=\begin{bmatrix}a&b\\ c&d\end{bmatrix}$，問：當 $a,b,c,d$ 滿足什麼條件時，矩陣 $A$ 可逆？當 $A$ 可逆時，求 $A^{-1}$。</p>
+        <p><strong>解：</strong>$A$ 可逆 $\iff |A|\neq 0\iff ad-bc\neq 0$。當 $A$ 可逆時，</p>
+        $$A^{-1}=\frac{1}{|A|}A^*=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\ -c&a\end{bmatrix}=\begin{bmatrix}\dfrac{d}{ad-bc}&-\dfrac{b}{ad-bc\\[2pt] -\dfrac{c}{ad-bc}&\dfrac{a}{ad-bc}\end{bmatrix}.$$
+      </div>
+      <p>從定理 2 還可以推導出 $n$ 階矩陣 $A$ 可逆的其他一些充分必要條件：</p>
+      <ul>
+        <li><strong>推論 3：</strong>$n$ 階矩陣 $A$ 可逆的充分必要條件是 $\mathrm{rank}(A)=n$（即 $A$ 為滿秩矩陣）。</li>
+        <li><strong>推論 4：</strong>數域 $K$ 上 $n$ 階矩陣 $A$ 可逆的充分必要條件是 $A$ 的行（列）向量組線性無關。</li>
+      </ul>
+      <p>下面給出判斷一個矩陣是否可逆的更简便的方法。</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">命題 5</span> <span class="en">Proposition 5</span></div>
+        <p>設 $A$ 與 $B$ 都是 $n$ 階矩陣，如果 $AB=I$，則 $A$ 與 $B$ 都是可逆矩陣，並且 $A^{-1}=B$，$B^{-1}=A$。</p>
+        <p><strong>證明：</strong>因為 $AB=I$，所以 $|AB|=|I|$，從而 $|A||B|=1$。因此 $|A|\neq 0$，$|B|\neq 0$，於是 $A,B$ 都可逆。在 $AB=I$ 兩邊左乘 $A^{-1}$ 得 $A^{-1}AB=A^{-1}I$，由此得出 $B=A^{-1}$，從而 $B^{-1}=(A^{-1})^{-1}=A$。$\blacksquare$</p>
+      </div>
+
+      <h2 class="sec">可逆矩陣的性質 <span class="en">Properties of invertible matrices</span></h2>
+      <ul>
+        <li><strong>性質 1：</strong>單位矩陣 $I$ 可逆，並且 $I^{-1}=I$。</li>
+        <li><strong>性質 2：</strong>如果 $A$ 可逆，則 $A^{-1}$ 也可逆，並且 $(A^{-1})^{-1}=A$。</li>
+        <li><strong>性質 3：</strong>如果 $n$ 階矩陣 $A,B$ 都可逆，則 $AB$ 也可逆，並且 $(AB)^{-1}=B^{-1}A^{-1}$。<br>
+        <strong>證明：</strong>因為 $A,B$ 都可逆，所以有 $A^{-1},B^{-1}$，並且 $(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AIA^{-1}=I$，因此 $AB$ 可逆，並且 $(AB)^{-1}=B^{-1}A^{-1}$。此性質可推廣：如果 $A_1,A_2,\cdots,A_s$ 都可逆，則 $(A_1A_2\cdots A_s)^{-1}=A_s^{-1}\cdots A_2^{-1}A_1^{-1}$。</li>
+        <li><strong>性質 4：</strong>如果 $A$ 可逆，則 $A'$ 也可逆，並且 $(A')^{-1}=(A^{-1})'$。</li>
+        <li><strong>性質 5：</strong>可逆矩陣經過初等行變換化成的簡化行階梯形矩陣一定是單位矩陣。</li>
+        <li><strong>性質 6：</strong>矩陣 $A$ 可逆的充分必要條件是它可以表示成一些初等矩陣的乘積。</li>
+        <li><strong>性質 7：</strong>用一個可逆矩陣左（右）乘矩陣 $A$，不改變 $A$ 的秩（$\mathrm{rank}(PA)=\mathrm{rank}(A)$，$\mathrm{rank}(AQ)=\mathrm{rank}(A)$）。</li>
+      </ul>
+
+      <h2 class="sec">初等變換法求逆 <span class="en">Computing the inverse by elementary transformations</span></h2>
+      <p>設 $A$ 是 $n$ 階可逆矩陣，則從性質 6 的必要性的證明過程知道，有初等矩陣 $P_1,P_2,\cdots,P_t$，使得</p>
+      $$P_t\cdots P_2P_1A=I.\tag{5}$$
+      <p>由 (5) 式，根據命題 5 得</p>
+      $$A^{-1}=P_t\cdots P_2P_1,\qquad P_t\cdots P_2P_1I=A^{-1}.$$
+      <p>比較 (5) 式和上式得出，<strong>如果用一系列初等行變換把 $A$ 化成了單位矩陣 $I$，那麼同樣的這些初等行變換就把 $I$ 化成了 $A^{-1}$。</strong>因此我們可以把 $A$ 與 $I$ 並排放在一起，組成一個 $n\times 2n$ 級矩陣 $(A,I)$。對 $(A,I)$ 作一系列初等行變換，把它的左半部分化成 $I$，這時的右半部分就是 $A^{-1}$。即</p>
+      $$(A,I)\xrightarrow{\text{初等行變換}}(I,A^{-1}).\tag{6}$$
+      <p>這種求逆矩陣的方法稱為<strong>初等變換法</strong> <span class="en">(method of elementary transformations)</span>，這是最常用的方法。</p>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> 例 3、例 4、例 5 <span class="en">Examples 3–5</span></h2>
+      <div class="box example">
+        <div class="box-title">例 3</div>
+        <p>設 $A=\begin{bmatrix}4&1&2\\ 3&2&1\\ 5&-3&2\end{bmatrix}$，求 $A^{-1}$。</p>
+        <p><strong>解：</strong>對 $(A,I)$ 作初等行變換，把左邊化成 $I$，右邊即得</p>
+        $$A^{-1}=\begin{bmatrix} -\tfrac{7}{11} & \tfrac{8}{11} & \tfrac{3}{11} \\[2pt] \tfrac{1}{11} & \tfrac{2}{11} & -\tfrac{2}{11} \\[2pt] \tfrac{19}{11} & -\tfrac{17}{11} & -\tfrac{5}{11} \end{bmatrix}.$$
+      </div>
+      <div class="box example">
+        <div class="box-title">例 4、例 5：解矩陣方程</div>
+        <p><strong>例 4</strong> 解矩陣方程 $AX=B$，其中 $A=\begin{bmatrix}1&0&-2\\ -3&4&-1\\ 2&1&3\end{bmatrix}$，$B=\begin{bmatrix}5&-1\\ -2&3\\ 1&4\end{bmatrix}$。</p>
+        <p><strong>解：</strong>如果 $A$ 可逆，則在 $AX=B$ 兩邊左乘 $A^{-1}$ 得 $A^{-1}AX=A^{-1}B$，由此得出 $X=A^{-1}B$。先試求 $A^{-1}$（對 $(A,I)$ 作初等行變換）：</p>
+        $$\begin{bmatrix} 1&0&-2&1&0&0\\ -3&4&-1&0&1&0\\ 2&1&3&0&0&1\end{bmatrix}\rightarrow\begin{bmatrix} 1&0&0&\tfrac{13}{35}&-\tfrac{2}{35}&\tfrac{8}{35}\\ 0&1&0&\tfrac{7}{35}&\tfrac{7}{35}&\tfrac{7}{35}\\ 0&0&1&-\tfrac{11}{35}&-\tfrac{1}{35}&\tfrac{4}{35}\end{bmatrix},$$
+        $$X=A^{-1}B=\begin{bmatrix} \tfrac{11}{5} & \tfrac{13}{35} \\[2pt] \tfrac{4}{5} & \tfrac{6}{5} \\[2pt] -\tfrac{7}{5} & \tfrac{24}{35} \end{bmatrix}.$$
+        <p><strong>例 5</strong> 解矩陣方程 $XA=C$，其中 $A$ 同例 4，$C=\begin{bmatrix}-1&0&6\\ 2&1&0\end{bmatrix}$。</p>
+        <p><strong>解：</strong>在例 4 中已經知道 $A$ 可逆。在 $XA=C$ 的兩邊<strong>右乘</strong> $A^{-1}$ 得 $XAA^{-1}=CA^{-1}$，因此</p>
+        $$X=CA^{-1}=\begin{bmatrix} -\tfrac{79}{35} & -\tfrac{4}{35} & \tfrac{16}{35} \\[2pt] \tfrac{33}{35} & \tfrac{3}{35} & \tfrac{23}{35} \end{bmatrix}.$$
+        <p><strong>注：</strong>注意左乘與右乘的區別：$AX=B$ 用左乘 $A^{-1}$，$XA=C$ 用右乘 $A^{-1}$。矩陣乘法不適合交換律，次序不可顛倒。</p>
+      </div>
+
+      <h2 class="sec" id="ex44">習題 4.4</h2>
+      <div class="exercise">
+        <ol>
+          <li>數量矩陣 $kI$ 何時可逆？何時不可逆？當 $kI$ 可逆時，求它的逆矩陣。</li>
+          <li>下列矩陣可逆嗎？<span class="en-inline">Are the following matrices invertible?</span>
+            <p class="flow">(1)&nbsp; $\begin{bmatrix}1&0\\0&0\end{bmatrix}$;&nbsp; (2)&nbsp; $\begin{bmatrix}1&1\\1&1\end{bmatrix}$.</p>
+          </li>
+          <li>判斷下列矩陣是否可逆，若可逆，求它的逆矩陣：<span class="en-inline">Determine invertibility; if invertible, find the inverse:</span>
+            <p class="flow">(1)&nbsp; $\begin{bmatrix}5&7\\8&11\end{bmatrix}$;&nbsp; (2)&nbsp; $\begin{bmatrix}0&1\\1&0\end{bmatrix}$.</p>
+          </li>
+          <li>證明：如果矩陣 $A$ 可逆，則 $A^*$ 也可逆；並且求 $(A^*)^{-1}$。</li>
+          <li>證明：如果 $A^3=0$，則 $I-A$ 可逆；並且求 $(I-A)^{-1}$。</li>
+          <li>證明：如果 $n$ 階矩陣 $A$ 滿足 $A^3-2A^2+3A-I=0$，則 $A$ 可逆，並且求 $A^{-1}$。</li>
+          <li>證明：如果 $n$ 階矩陣 $A$ 滿足 $2A^4-5A^2+4A+2I=0$，則 $A$ 可逆，並且求 $A^{-1}$。</li>
+          <li>證明：可逆的對稱（斜對稱）矩陣的逆矩陣仍是對稱（斜對稱）矩陣。</li>
+          <li>求下列矩陣的逆矩陣：<span class="en-inline">Find the inverses:</span>
+            <p class="flow">(1)&nbsp; $\begin{bmatrix}1&0&-1\\ -2&1&3\\ 3&-1&2\end{bmatrix}$;&nbsp; (2)&nbsp; $\begin{bmatrix}1&-3&2\\ -3&0&1\\ 1&1&-1\end{bmatrix}$;</p>
+            <p class="flow">(3)&nbsp; $\begin{bmatrix}3&-2&-5\\ 2&-1&-3\\ -4&0&1\end{bmatrix}$;&nbsp; (4)&nbsp; $\begin{bmatrix}1&1&1&1\\ 1&1&-1&-1\\ 1&-1&1&-1\\ 1&-1&-1&1\end{bmatrix}$.</p>
+          </li>
+          <li>解下列矩陣方程：<span class="en-inline">Solve the matrix equations:</span>
+            <p class="flow">(1)&nbsp; $\begin{bmatrix}1&-2&0\\ 4&-2&-1\\ -3&1&2\end{bmatrix}X=\begin{bmatrix}-1&4\\ 2&5\\ 1&-3\end{bmatrix}$;&nbsp;
+            (2)&nbsp; $X\begin{bmatrix}3&-1&2\\ 1&0&-1\\ -2&1&4\end{bmatrix}=\begin{bmatrix}3&0&-2\\ -1&4&1\end{bmatrix}$;</p>
+            <p class="flow">(3)&nbsp; $\begin{bmatrix}1&-2&0\\ 4&-2&-1\\ -3&1&2\end{bmatrix}X\begin{bmatrix}3&-1&2\\ 1&0&-1\\ -2&1&4\end{bmatrix}=\begin{bmatrix}5&0&-1\\ 1&-3&0\\ -2&1&3\end{bmatrix}$.</p>
+          </li>
+          <li>證明：可逆的上（下）三角矩陣的逆矩陣仍是上（下）三角矩陣。</li>
+          <li>證明：如果 $A^k=0$，則 $I-A$ 可逆；並且求 $(I-A)^{-1}$。</li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch4-s3.html"><span class="dir">上一頁 previous</span>§3 矩陣乘積的秩與行列式</a>
+        <a href="ch4-s5.html"><span class="dir">下一頁 next</span>§5 矩陣的分塊</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

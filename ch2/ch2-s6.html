@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§6 行列式按 k 行（列）展開 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch2.html">第二章</a>
+    <a href="ch2-s1.html">§1</a>
+    <a href="ch2-s2.html">§2</a>
+    <a href="ch2-s3.html">§3</a>
+    <a href="ch2-s4.html">§4</a>
+    <a href="ch2-s5.html">§5</a>
+    <a href="ch2-s6.html">§6</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§6 按 <i>k</i> 行（列）展開</h2>
+    <div class="crumb">Expansion along <i>k</i> rows (columns) · Laplace</div>
+    <ul>
+      <li><a href="ch2.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch2-s5.html">§5 克萊姆法則</a></li>
+      <li class="current"><a href="ch2-s6.html">§6 按 <i>k</i> 行（列）展開</a></li>
+      <li><a href="#ex26">習題 2.6 Exercises</a></li>
+      <li><a href="ch2-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§6 行列式按 <i>k</i> 行（列）展開</h1>
+      <p class="page-subtitle">Expansion of a determinant along <i>k</i> rows (columns) — the Laplace theorem <span class="en">（書頁 59–64）</span></p>
+
+      <h2 class="sec">回顧 <span class="en">Recall</span></h2>
+      <p>我們在本章 §4 講了行列式按一行（列）展開定理。例如，3 階行列式按第 1 行展開得</p>
+      <div class="eqno">
+        <div>
+        $$\begin{vmatrix}a_{11}&a_{12}&a_{13}\\ a_{21}&a_{22}&a_{23}\\ a_{31}&a_{32}&a_{33}\end{vmatrix}
+        =a_{11}(-1)^{1+1}\begin{vmatrix}a_{22}&a_{23}\\ a_{32}&a_{33}\end{vmatrix}
+        +a_{12}(-1)^{1+2}\begin{vmatrix}a_{21}&a_{23}\\ a_{31}&a_{33}\end{vmatrix}
+        +a_{13}(-1)^{1+3}\begin{vmatrix}a_{21}&a_{22}\\ a_{31}&a_{32}\end{vmatrix},$$
+        </div>
+        <span class="no">(1)</span>
+      </div>
+      <p>其中 3 個二階行列式依次為 $(1,1)$ 元、$(1,2)$ 元、$(1,3)$ 元的<strong>餘子式</strong> <span class="en">(minors)</span>。現在我們反過來看，把這 3 個二階行列式都稱為 $|A|$ 的<strong>子式</strong> <span class="en">(a minor / sub-determinant)</span>，而把 3 個一階行列式 $|a_{11}|,|a_{12}|,|a_{13}|$ 分別叫做這 3 個子式的<strong>餘子式</strong>。$|A|$ 的子式</p>
+      <p>$$\begin{vmatrix}a_{22}&a_{23}\\ a_{32}&a_{33}\end{vmatrix}.\qquad(2)$$</p>
+      <p>是由 $|A|$ 的第 2,3 行與第 2,3 列交叉處的元素按原來的排法組成的二階行列式，我們把它記作</p>
+      <div class="eqno">
+        <div>
+        $$A\begin{pmatrix}2,3\\ 2,3\end{pmatrix}.\qquad(3)$$
+        </div>
+      </div>
+      <p>其中括號內上面一行是行指標，下面一行是列指標。子式 (3) 的餘子式 $|a_{11}|$ 是 $|A|$ 的 1 階子式，類似地把它記作 $A\binom{1}{1}$。</p>
+
+      <h2 class="sec">抽象 <span class="en">Abstraction</span></h2>
+      <p><i>n</i> 階行列式 $|A|$ 中任意取定 <i>k</i> 行、<i>k</i> 列（$1\leqslant k&lt;n$），位於這些行和列的交叉處的 $k^2$ 個元素按原來的排法組成的 <i>k</i> 階行列式，稱為 $|A|$ 的一個 <strong><i>k</i> 階子式</strong> <span class="en">(an order-<i>k</i> minor)</span>。如果取定第 $i_1,i_2,\cdots,i_k$ 行（$i_1&lt;i_2&lt;\cdots&lt;i_k$），取定第 $j_1,j_2,\cdots,j_k$ 列（$j_1&lt;j_2&lt;\cdots&lt;j_k$），則所得到的 <i>k</i> 階子式記作</p>
+      <div class="eqno">
+        <div>
+        $$A\begin{pmatrix}i_1,i_2,\cdots,i_k\\ j_1,j_2,\cdots,j_k\end{pmatrix}.\qquad(5)$$
+        </div>
+      </div>
+      <p>劃去子式 (5) 所在的第 $i_1,i_2,\cdots,i_k$ 行、第 $j_1,j_2,\cdots,j_k$ 列，剩下的元素按原來的排法組成的 $(n-k)$ 階行列式，稱為子式 (5) 的<strong>餘子式</strong> <span class="en">(complementary minor)</span>。它前面乘以</p>
+      <p>$$(-1)^{(i_1+i_2+\cdots+i_k)+(j_1+j_2+\cdots+j_k)}\qquad(6)$$</p>
+      <p>則稱為子式 (5) 的<strong>代數餘子式</strong> <span class="en">(algebraic complement / cofactor of a minor)</span>。</p>
+      <p>例如，5 階行列式</p>
+      <div class="eqno">
+        <div>
+        $$|A|=\begin{vmatrix}a_{11}&a_{12}&a_{13}&a_{14}&a_{15}\\ a_{21}&a_{22}&a_{23}&a_{24}&a_{25}\\ a_{31}&a_{32}&a_{33}&a_{34}&a_{35}\\ a_{41}&a_{42}&a_{43}&a_{44}&a_{45}\\ a_{51}&a_{52}&a_{53}&a_{54}&a_{55}\end{vmatrix}.\qquad(7)$$
+        </div>
+      </div>
+      <p>取定 $|A|$ 的 1,2 行，第 4,5 列得到的 2 階子式為</p>
+      <div class="eqno">
+        <div>
+        $$A\begin{pmatrix}1,2\\ 4,5\end{pmatrix}=\begin{vmatrix}a_{14}&a_{15}\\ a_{24}&a_{25}\end{vmatrix}.\qquad(8)$$
+        </div>
+      </div>
+      <p>子式 (8) 的餘子式為</p>
+      <div class="eqno">
+        <div>
+        $$A\begin{pmatrix}3,4,5\\ 1,2,3\end{pmatrix}=\begin{vmatrix}a_{31}&a_{32}&a_{33}\\ a_{41}&a_{42}&a_{43}\\ a_{51}&a_{52}&a_{53}\end{vmatrix}.\qquad(9)$$
+        </div>
+      </div>
+      <p>子式 (8) 的代數餘子式為</p>
+      <div class="eqno">
+        <div>
+        $$(-1)^{(1+2)+(4+5)}A\begin{pmatrix}3,4,5\\ 1,2,3\end{pmatrix}.\qquad(10)$$
+        </div>
+      </div>
+      <p>5 階行列式 $|A|$ 中，取定第 1,2 行，這兩行元素形成的 2 階子式的個數為</p>
+      <p>$$C_5^2=\frac{5\times4}{2!}=10.$$</p>
+      <p>當取定第 $j_1,j_2$ 列（$j_1&lt;j_2$）時，所得到的 2 階子式為 $A\binom{1,2}{j_1,j_2}$，其餘子式為 $A\binom{3,4,5}{j_1',j_2',j_3'}$，其中 $\{j_1',j_2',j_3'\}$ 是 $\{j_1,j_2\}$ 對於全集 $\{1,2,3,4,5\}$ 的補集，並且 $j_1'&lt;j_2'&lt;j_3'$。</p>
+
+      <h2 class="sec">論證 <span class="en">The Laplace theorem</span></h2>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 1（Laplace 拉普拉斯定理）</span> <span class="en">Theorem 1 (Laplace)</span></div>
+        <p>在 <i>n</i> 階行列式 $|A|$ 中，取定 <i>k</i> 行：第 $i_1,i_2,\cdots,i_k$ 行（$i_1&lt;i_2&lt;\cdots&lt;i_k$，且 $1\leqslant k&lt;n$），則這 <i>k</i> 行元素形成的所有 <i>k</i> 階子式與它們自己的代數餘子式的乘積之和等於 $|A|$。</p>
+        <p><span class="en">The sum of the products of all order-<i>k</i> minors formed from a fixed set of <i>k</i> rows and their algebraic complements equals $|A|$.</span></p>
+      </div>
+
+      <p>我們對於 5 階行列式 $|A|$ 來敘述證明的思路，這一思路對於 <i>n</i> 階行列式也行得通。</p>
+      <p>在 5 階行列式 $|A|$ 中，取定兩行：第 $i_1,i_2$ 行（$i_1&lt;i_2$），要證明下式成立：</p>
+      <p class="flow">
+      $$|A|=\sum_{1\leqslant j_1&lt;j_2\leqslant 5}A\begin{pmatrix}i_1,i_2\\ j_1,j_2\end{pmatrix}(-1)^{(i_1+i_2)+(j_1+j_2)}A\begin{pmatrix}i_1',i_2',i_3'\\ j_1',j_2',j_3'\end{pmatrix},\qquad(13)$$
+      </p>
+      <p>其中 $\{i_1',i_2',i_3'\}$ 是 $\{i_1,i_2\}$ 對於全集 $\{1,2,3,4,5\}$ 的補集，且 $i_1'&lt;i_2'&lt;i_3'$；$\{j_1',j_2',j_3'\}$ 是 $\{j_1,j_2\}$ 對於全集 $\{1,2,3,4,5\}$ 的補集，且 $j_1'&lt;j_2'&lt;j_3'$。</p>
+      <p>證明思路如下：(13) 式左端 $|A|$ 是 5! 項的代數和。我們來看右端是多少項的代數和。右端中的 2 階子式是 2! 項的代數和，3 階子式是 3! 項的代數和，它們的乘積展開後為 2!·3! 項的代數和。又由於右端連加號中求和的項數為 $C_5^2$，因此右端的代數和中的項數為</p>
+      <p>$$C_5^2\cdot 2!\,3!=\frac{5!}{2!\,3!}2!\,3!=5!.$$</p>
+      <p>這證明了 (13) 式右端的項數等於左端的項數。如果我們能進一步證明右端的每一項都是左端的某一項，那麼右端的 5! 項的代數和就正好是左端的 5! 項的代數和，從而右端與左端相等。這第二步的證明可以看丘維聲編著的《高等代數（上冊）》（高等教育出版社出版）的第 72～73 頁。</p>
+      <p>定理 1 稱為<strong>行列式按 k 行展開定理</strong>，也稱為<strong>拉普拉斯定理</strong> <span class="en">(the Laplace theorem)</span>。</p>
+      <p>由於行列式中行與列的地位對稱，因此也有行列式按 <i>k</i> 列展開定理：</p>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 2</span> <span class="en">Theorem 2</span></div>
+        <p><i>n</i> 階行列式 $|A|$ 中，取定 <i>k</i> 列，則這 <i>k</i> 列元素形成的所有 <i>k</i> 階子式與它們自己的代數餘子式的乘積之和等於 $|A|$。</p>
+      </div>
+
+      <p>行列式按 <i>k</i> 行（列）展開定理在計算某些特殊類型的行列式時发挥着重要作用。看下面的例子。</p>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> <span class="en">Demonstration</span></h2>
+      <div class="box example">
+        <div class="box-title">例 1 <span class="en">Example 1</span> 證明下式成立：<span class="en">Prove the block determinant formula</span></div>
+        <div class="eqno">
+          <div>
+          $$\begin{vmatrix}a_{11}&\cdots&a_{1k}&0&\cdots&0\\ \vdots&&\vdots&\vdots&&\vdots\\ a_{k1}&\cdots&a_{kk}&0&\cdots&0\\ c_{11}&\cdots&c_{1k}&b_{11}&\cdots&b_{1r}\\ \vdots&&\vdots&\vdots&&\vdots\\ c_{r1}&\cdots&c_{rk}&b_{r1}&\cdots&b_{rr}\end{vmatrix}
+          =\begin{vmatrix}a_{11}&\cdots&a_{1k}\\ \vdots&&\vdots\\ a_{k1}&\cdots&a_{kk}\end{vmatrix}\cdot
+          \begin{vmatrix}b_{11}&\cdots&b_{1r}\\ \vdots&&\vdots\\ b_{r1}&\cdots&b_{rr}\end{vmatrix}.$$
+          </div>
+          <span class="no">(14)</span>
+        </div>
+        <p><strong>證明 Proof.</strong> 把 (14) 式左端的行列式按前 <i>k</i> 行展開，這 <i>k</i> 行元素形成的 <i>k</i> 階子式中，只有左上角的 <i>k</i> 階子式的值可能不為零，其餘的 <i>k</i> 階子式一定包含零列，從而其值為零。左上角的 <i>k</i> 階子式的餘子式正好是右下角的 <i>r</i> 階子式，並且</p>
+        <p>$$(-1)^{(1+2+\cdots+k)+(1+2+\cdots+k)}=1,$$</p>
+        <p>因此 (14) 式成立。</p>
+      </div>
+
+      <p>令</p>
+      <p>$$A_1=\begin{bmatrix}a_{11}&\cdots&a_{1k}\\ \vdots&&\vdots\\ a_{k1}&\cdots&a_{kk}\end{bmatrix},\quad
+      A_2=\begin{bmatrix}b_{11}&\cdots&b_{1r}\\ \vdots&&\vdots\\ b_{r1}&\cdots&b_{rr}\end{bmatrix},\quad
+      C=\begin{bmatrix}c_{11}&\cdots&c_{1k}\\ \vdots&&\vdots\\ c_{r1}&\cdots&c_{rk}\end{bmatrix},$$</p>
+      <p>則 (14) 式可以簡潔地寫成</p>
+      <div class="eqno">
+        <div>
+        $$\begin{vmatrix}A_1&0\\ C&A_2\end{vmatrix}=|A_1|\,|A_2|.$$
+        </div>
+        <span class="no">(15)</span>
+      </div>
+      <p>注意 (15) 式中 $A_1,A_2$ 都必須是方陣。公式 (15) 是非常有用的。</p>
+
+      <h2 class="sec" id="ex26">習題 2.6 <span class="en">Exercises 2.6</span></h2>
+      <div class="exercises">
+        <div class="exercise">
+          <p><span class="ex-no">1.</span> 計算行列式<br>
+          <span class="en">Compute the determinant</span></p>
+          <p>$$\begin{vmatrix}2&3&0&0&0\\ -1&4&0&0&0\\ 37&85&1&2&0\\ 29&73&0&3&4\\ 19&67&1&0&2\end{vmatrix}.$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">2.</span> 計算行列式<br>
+          <span class="en">Compute the determinant</span></p>
+          <p>$$\begin{vmatrix}a_{11}&\cdots&a_{1k}&c_{11}&\cdots&c_{1r}\\ \vdots&&\vdots&\vdots&&\vdots\\ a_{k1}&\cdots&a_{kk}&c_{k1}&\cdots&c_{kr}\\ 0&\cdots&0&b_{11}&\cdots&b_{1r}\\ \vdots&&\vdots&\vdots&&\vdots\\ 0&\cdots&0&b_{r1}&\cdots&b_{rr}\end{vmatrix}.$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">*3.</span> 計算行列式<br>
+          <span class="en">Compute the determinant</span></p>
+          <p>$$\begin{vmatrix}0&\cdots&0&a_{11}&\cdots&a_{1k}\\ \vdots&&\vdots&\vdots&&\vdots\\ 0&\cdots&0&a_{k1}&\cdots&a_{kk}\\ b_{11}&\cdots&b_{1r}&c_{11}&\cdots&c_{1k}\\ \vdots&&\vdots&\vdots&&\vdots\\ b_{r1}&\cdots&b_{rr}&c_{r1}&\cdots&c_{rk}\end{vmatrix}.$$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">*4.</span> 設 $|A|$ 是關於 $1,2,\cdots,n$ 這 <i>n</i> 個數的范德蒙行列式。計算：<br>
+          <span class="en">Let $|A|$ be the Vandermonde determinant on $1,2,\cdots,n$. Compute:</span></p>
+          <p>$(1)\ A\begin{pmatrix}1,2,\cdots,n-1\\ 2,3,\cdots,n\end{pmatrix};\qquad
+          (2)\ A\begin{pmatrix}1,2,\cdots,n-1\\ 1,3,\cdots,n\end{pmatrix}.$</p>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="ch2-s5.html"><span class="dir">上一頁 previous</span>§5 克萊姆法則</a>
+        <a href="ch2-glossary.html"><span class="dir">下一頁 next</span>術語中英對照 Glossary</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

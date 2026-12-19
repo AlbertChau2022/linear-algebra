@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第四章 矩陣的運算 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch4.html">第四章</a>
+    <a href="ch4-s1.html">§1</a>
+    <a href="ch4-s2.html">§2</a>
+    <a href="ch4-s3.html">§3</a>
+    <a href="ch4-s4.html">§4</a>
+    <a href="ch4-s5.html">§5</a>
+    <a href="ch4-s6.html">§6</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>第四章 矩陣的運算</h2>
+    <div class="crumb">Operations on matrices</div>
+    <ul>
+      <li class="current"><a href="ch4.html">章導讀 Chapter opening</a></li>
+      <li class="section-label">§1</li>
+      <li><a href="ch4-s1.html">矩陣的運算 Matrix operations</a></li>
+      <li><a href="ch4-s1.html#ex41">習題 4.1 Exercises</a></li>
+      <li class="section-label">§2</li>
+      <li><a href="ch4-s2.html">特殊矩陣 Special matrices</a></li>
+      <li><a href="ch4-s2.html#ex42">習題 4.2 Exercises</a></li>
+      <li class="section-label">§3</li>
+      <li><a href="ch4-s3.html">矩陣乘積的秩與行列式 Rank &amp; determinant of a product</a></li>
+      <li><a href="ch4-s3.html#ex43">習題 4.3 Exercises</a></li>
+      <li class="section-label">§4</li>
+      <li><a href="ch4-s4.html">可逆矩陣 Invertible matrices</a></li>
+      <li><a href="ch4-s4.html#ex44">習題 4.4 Exercises</a></li>
+      <li class="section-label">§5</li>
+      <li><a href="ch4-s5.html">矩陣的分塊 Block matrices</a></li>
+      <li><a href="ch4-s5.html#ex45">習題 4.5 Exercises</a></li>
+      <li class="section-label">§6</li>
+      <li><a href="ch4-s6.html">正交矩陣 Orthogonal matrices</a></li>
+      <li><a href="ch4-s6.html#ex46">習題 4.6 Exercises</a></li>
+      <li class="section-label">附錄</li>
+      <li><a href="ch4-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">第四章 矩陣的運算</h1>
+      <p class="page-subtitle">Chapter 4 Operations on matrices <span class="en">（書頁 117–167）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 矩陣無所不在 <span class="en">Matrices everywhere</span></h2>
+      <p><strong>例 1</strong> 數域 $K$ 上 $n$ 元線性方程組可以用它的增廣矩陣來表示。判斷它有沒有解，只要去比較它的係數矩陣的秩與增廣矩陣的秩是否相等。</p>
+      <p><strong>例 2</strong> 某公司有三個商場銷售電視機、電冰箱、洗衣機、音響。2001 年 9 月份的銷售金額可以用一個矩陣表示：</p>
+      <div class="eqno">
+        <div>$$\begin{bmatrix} a_{11}&a_{12}&a_{13}&a_{14}\\ a_{21}&a_{22}&a_{23}&a_{24}\\ a_{31}&a_{32}&a_{33}&a_{34}\end{bmatrix},\tag{1}$$</div>
+      </div>
+      <p>其中 $a_{i1},a_{i2},a_{i3},a_{i4}$ 分別表示第 $i$ 個商場 9 月份銷售電視機、電冰箱、洗衣機、音響的金額。</p>
+      <p><strong>例 3</strong> 平面上取定一個直角坐標系 $Oxy$，所有以原點為起點的組成的集合記作 $V$。讓 $V$ 中每個向量繞原點 $O$ 旋轉角度 $\theta$（圖 4-1）。設 $\overrightarrow{OP}$ 的坐標為 $(x,y)$，它在旋轉下的像 $\overrightarrow{OP'}$ 的坐標為 $(x',y')$。由三角函數的定義得</p>
+      <div class="eqno">
+        <div>$$\begin{cases} x'=x\cos\theta-y\sin\theta,\\ y'=x\sin\theta+y\cos\theta,\end{cases}\tag{2}$$</div>
+      </div>
+      <p>把 (2) 式中的係數排成一張表</p>
+      $$\begin{bmatrix} \cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix},$$
+      <p>則此矩陣就表示了轉角為 $\theta$ 的旋轉。</p>
+      <p><strong>例 4</strong> 設有 7 個水稻品種 $P_i\ (i=1,2,\cdots,7)$，想通過種試驗田來比較它們的優劣。為了減少土壤肥力不均匀的影響，選擇 7 塊試驗田（區組），每個區組均勻分成 3 小塊，每一小塊種一個品種。可以構造一個<strong>關聯矩陣</strong> <span class="en">(incidence matrix)</span> $M$ 來表示試驗方案：令</p>
+      $$M(i,j)\stackrel{\text{def}}{=}\begin{cases}1, & \text{當 } P_i \text{ 安排在 } B_j \text{ 裡},\\ 0, & \text{否則},\end{cases}$$
+      <p>從關聯矩陣 $M$ 不難看出每兩個品種恰好相遇在一個區組裡。</p>
+
+      <h2 class="sec"><span class="tag tag-sikao">思考</span> 矩陣有哪些運算？ <span class="en">What operations do matrices have?</span></h2>
+      <p>從上述例子看到，不同領域中的問題都可以用矩陣來表示。進一步問：在例 2 裡，如果某公司三個商場 10 月份銷售四種家用電產品的金額也用矩陣表示，那麼 9、10 月份銷售金額的和與這兩個矩陣有什麼關係？在例 3 裡，如果轉角為 $\varphi$ 的旋轉 $\tau$ 也用矩陣表示，那麼繼相作旋轉 $\sigma$ 與 $\tau$，它們的總效果如何用 $\sigma$ 的矩陣與 $\tau$ 的矩陣表示？在例 4 裡，如何運用關聯矩陣使得更直截了當地看出每兩個品種恰好相遇在一個區組裡？所有這些問題都要求對矩陣進行運算。這一章我們就來討論矩陣有哪些運算、這些運算滿足哪些運算法則、有哪些性質。</p>
+
+      <h2 class="sec"><span class="tag tag-xiaojie">本章總結</span> Chapter summary <span class="en">總結</span></h2>
+      <ul>
+        <li><strong>§1 矩陣的運算：</strong>加法、數量乘法、乘法、轉置。乘法適合結合律、分配律，但<strong>不適合交換律</strong>，也<strong>不適合消去律</strong>。</li>
+        <li><strong>§2 特殊矩陣：</strong>對角矩陣、上（下）三角矩陣、基本矩陣 $E_{ij}$、初等矩陣、對稱矩陣、斜對稱矩陣。</li>
+        <li><strong>§3 秩與行列式：</strong>$\mathrm{rank}(AB)\leqslant\min\{\mathrm{rank}(A),\mathrm{rank}(B)\}$；$|AB|=|A||B|$；Binet–Cauchy 公式。</li>
+        <li><strong>§4 可逆矩陣：</strong>$A$ 可逆 $\iff |A|\neq 0 \iff \mathrm{rank}(A)=n$；求逆的初等變換法；$(AB)^{-1}=B^{-1}A^{-1}$。</li>
+        <li><strong>§5 分塊：</strong>分塊相加、相乘按普通矩陣方式進行，只要分法匹配。</li>
+        <li><strong>§6 正交矩陣：</strong>$AA'=I$；行（列）向量組是標準正交基；施密特（Schmidt）正交化過程。</li>
+      </ul>
+
+      <div class="pager">
+        <a href="../ch3/ch3-glossary.html"><span class="dir">上一章 previous</span>第三章 術語表</a>
+        <a href="ch4-s1.html"><span class="dir">下一頁 next</span>§1 矩陣的運算</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

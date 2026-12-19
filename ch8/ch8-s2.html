@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§2 線性映射的矩陣表示 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch8.html">第八章</a>
+    <a href="ch8-s1.html">§1</a>
+    <a href="ch8-s2.html">§2</a>
+    <a href="ch8-s3.html">§3</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§2 線性映射的矩陣表示</h2>
+    <div class="crumb">Matrix representation of linear mappings</div>
+    <ul>
+      <li><a href="ch8.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch8-s1.html">§1 線性映射及其運算</a></li>
+      <li class="current"><a href="ch8-s2.html">§2 線性映射的矩陣表示</a></li>
+      <li><a href="#ex82">習題 8.2 Exercises</a></li>
+      <li><a href="ch8-s3.html">§3 約當（Jordan）標準形</a></li>
+      <li><a href="ch8-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§2 線性映射的矩陣表示</h1>
+      <p class="page-subtitle">Matrix representation of linear mappings <span class="en">（書頁 252–262）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 線性變換與矩陣 <span class="en">Observation</span></h2>
+      <p>數域 $K$ 上 $n$ 維線性空間 $V$ 上的線性變換有加法和數量乘法、乘法三種運算。數域 $K$ 上 $n$ 級矩陣也有這三種運算。線性變換與矩陣之間是不是有某種聯繫？本節就來研究這個問題。</p>
+
+      <h2 class="sec"><span class="tag tag-fenxi">分析</span> 線性變換的矩陣 <span class="en">Matrix of a linear transformation</span></h2>
+      <p>設 $V$ 是數域 $K$ 上的 $n$ 維線性空間，$\mathcal{A}$ 是 $V$ 上的一個線性變換。我們知道，$\mathcal{A}$ 被它在 $V$ 的一個基上的作用決定。於是取 $V$ 的一個基 $\alpha_1,\alpha_2,\cdots,\alpha_n$。由於 $\mathcal{A}\alpha_i\in V$，因此 $\mathcal{A}\alpha_i$ 可以被 $V$ 的這個基 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 惟一地表成：</p>
+      <div class="eqno">$$\begin{cases}\mathcal{A}\alpha_1=a_{11}\alpha_1+a_{21}\alpha_2+\cdots+a_{n1}\alpha_n,\\ \mathcal{A}\alpha_2=a_{12}\alpha_1+a_{22}\alpha_2+\cdots+a_{n2}\alpha_n,\\ \qquad\qquad\cdots\\ \mathcal{A}\alpha_n=a_{1n}\alpha_1+a_{2n}\alpha_2+\cdots+a_{nn}\alpha_n,\end{cases}\tag{1}$$<span class="no">(1)</span></div>
+      <p>按照形式寫法，(1) 式可以寫成</p>
+      <div class="eqno">$$(\mathcal{A}\alpha_1,\mathcal{A}\alpha_2,\cdots,\mathcal{A}\alpha_n)=(\alpha_1,\alpha_2,\cdots,\alpha_n)\begin{bmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ a_{21}&a_{22}&\cdots&a_{2n}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{bmatrix}.\tag{2}$$<span class="no">(2)</span></div>
+      <p>我們把 (2) 式右端的 $n$ 級矩陣 $(a_{ij})$ 記作 $A$，把 $A$ 稱為<strong>線性變換 $\mathcal{A}$ 在基 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 下的矩陣</strong> <span class="en">(matrix of a linear transformation)</span>。$A$ 的第 $j$ 列是 $\mathcal{A}\alpha_j$ 在基 $\alpha_1,\cdots,\alpha_n$ 下的坐標，$j=1,2,\cdots,n$。因此 $A$ 被線性變換 $\mathcal{A}$ 惟一決定。</p>
+      <div class="box pingzhu">
+        <p>我們把 $(\mathcal{A}\alpha_1,\mathcal{A}\alpha_2,\cdots,\mathcal{A}\alpha_n)$ 簡記成 $\mathcal{A}(\alpha_1,\alpha_2,\cdots,\alpha_n)$。於是從 (2) 式得，$n$ 級矩陣 $A$ 是 $V$ 上線性變換 $\mathcal{A}$ 在基 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 下的矩陣當且僅當下式成立：</p>
+        <div class="eqno">$$\mathcal{A}(\alpha_1,\alpha_2,\cdots,\alpha_n)=(\alpha_1,\alpha_2,\cdots,\alpha_n)A.\tag{3}$$<span class="no">(3)</span></div>
+      </div>
+      <div class="box example">
+        <h3>例 1 <span class="en">Example 1</span></h3>
+        <p>在 $\boldsymbol{R}^{\boldsymbol{R}}$ 中，設</p>
+        <div class="eqno">$$V=\langle 1,\sin x,\cos x\rangle.$$<span class="no"></span></div>
+        <p>求導數 $D$ 是 $V$ 上的線性變換（因為 $D(k_1\cdot 1+k_2\sin x+k_3\cos x)=k_2\cos x-k_3\sin x\in V$）；$1,\sin x,\cos x$ 是 $V$ 的一個基（因為它們線性無關）。寫出 $D$ 在基 $1,\sin x,\cos x$ 下的矩陣。</p>
+        <p><strong>解：</strong>因為</p>
+        <div class="eqno">$$\begin{cases}D(1)=0=0\cdot 1+0\cdot\sin x+0\cdot\cos x,\\ D(\sin x)=\cos x=0\cdot 1+0\cdot\sin x+1\cdot\cos x,\\ D(\cos x)=-\sin x=0\cdot 1+(-1)\sin x+0\cdot\cos x,\end{cases}$$<span class="no"></span></div>
+        <p>所以 $D$ 在基 $1,\sin x,\cos x$ 下的矩陣是</p>
+        <div class="eqno">$$D=\begin{bmatrix}0&0&0\\ 0&0&-1\\ 0&1&0\end{bmatrix}.$$<span class="no"></span></div>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-fenxi">分析</span> 兩個空間之間的線性映射 <span class="en">Mappings between two spaces</span></h2>
+      <p>設 $V$ 和 $V'$ 分別為數域 $K$ 上 $n$ 維、$s$ 維線性空間，$\mathcal{A}$ 是 $V$ 到 $V'$ 的一個線性映射。在 $V$ 中取一個基 $\alpha_1,\alpha_2,\cdots,\alpha_n$；在 $V'$ 中取一個基 $\gamma_1,\gamma_2,\cdots,\gamma_s$。由於 $\mathcal{A}\alpha_i\in V'$，因此 $\mathcal{A}\alpha_i$ 可以由 $V'$ 的基 $\gamma_1,\gamma_2,\cdots,\gamma_s$ 惟一地表成：</p>
+      <div class="eqno">$$\begin{cases}\mathcal{A}\alpha_1=a_{11}\gamma_1+a_{21}\gamma_2+\cdots+a_{s1}\gamma_s,\\ \mathcal{A}\alpha_2=a_{12}\gamma_1+a_{22}\gamma_2+\cdots+a_{s2}\gamma_s,\\ \qquad\qquad\cdots\\ \mathcal{A}\alpha_n=a_{1n}\gamma_1+a_{2n}\gamma_2+\cdots+a_{sn}\gamma_s,\end{cases}\tag{4}$$<span class="no">(4)</span></div>
+      <p>按照形式寫法，(4) 式可以寫成</p>
+      <div class="eqno">$$(\mathcal{A}\alpha_1,\mathcal{A}\alpha_2,\cdots,\mathcal{A}\alpha_n)=(\gamma_1,\gamma_2,\cdots,\gamma_s)\begin{bmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ a_{21}&a_{22}&\cdots&a_{2n}\\ \vdots&\vdots&&\vdots\\ a_{s1}&a_{s2}&\cdots&a_{sn}\end{bmatrix}.\tag{5}$$<span class="no">(5)</span></div>
+      <p>我們把 (5) 式右端的 $s\times n$ 矩陣 $(a_{ij})$ 記作 $A$，稱 $A$ 是<strong>線性映射 $\mathcal{A}$ 在 $V$ 的基 $\alpha_1,\cdots,\alpha_n$ 和 $V'$ 的基 $\gamma_1,\cdots,\gamma_s$ 下的矩陣</strong>。$A$ 的第 $j$ 列是 $\mathcal{A}\alpha_j$ 在基 $\gamma_1,\cdots,\gamma_s$ 下的坐標，因此 $A$ 被線性映射 $\mathcal{A}$ 惟一決定。從 (5) 式得 $s\times n$ 矩陣 $A$ 是 $V$ 到 $V'$ 的線性映射 $\mathcal{A}$ 的矩陣當且僅當下式成立：</p>
+      <div class="eqno">$$\mathcal{A}(\alpha_1,\alpha_2,\cdots,\alpha_n)=(\gamma_1,\gamma_2,\cdots,\gamma_s)A.\tag{6}$$<span class="no">(6)</span></div>
+
+      <h2 class="sec"><span class="tag tag-sikao">思考</span> $\mathrm{Hom}(V,V')$ 與 $M_{s\times n}(K)$ 的關係 <span class="en">Thinking</span></h2>
+      <p>從上面看到，數域 $K$ 上 $n$ 維線性空間 $V$ 到 $s$ 維線性空間 $V'$ 的每一個線性映射 $\mathcal{A}$ 可以用一個 $s\times n$ 矩陣 $A$ 來表示。我們在本章第 1 節已經知道，$V$ 到 $V'$ 的所有線性映射組成的集合 $\mathrm{Hom}(V,V')$ 是數域 $K$ 上的一個線性空間。我們又知道，$K$ 上所有 $s\times n$ 矩陣組成的集合 $M_{s\times n}(K)$ 也是數域 $K$ 上一個線性空間。試問：這兩個線性空間之間有什麼關係？</p>
+      <p>在 $V$ 中取一個基 $\alpha_1,\cdots,\alpha_n$；在 $V'$ 中取一個基 $\gamma_1,\cdots,\gamma_s$。令</p>
+      <div class="eqno">$$\sigma:\mathrm{Hom}(V,V')\to M_{s\times n}(K),\qquad \mathcal{A}\mapsto A,$$<span class="no"></span></div>
+      <p>其中 $A$ 是線性映射 $\mathcal{A}$ 在所述的兩個基下的矩陣。明顯，$\sigma$ 是單射：如果 $A=B$，由於 $A$ 的第 $j$ 列是 $\mathcal{A}\alpha_j$ 的坐標，$B$ 的第 $j$ 列是 $\mathcal{B}\alpha_j$ 的坐標，因此 $\mathcal{A}\alpha_j=\mathcal{B}\alpha_j$，$j=1,\cdots,n$。從而對一切 $\alpha\in V$，有 $\mathcal{A}\alpha=\mathcal{B}\alpha$，因此 $\mathcal{A}=\mathcal{B}$。</p>
+      <p>再看 $\sigma$ 是否滿射。任給 $C\in M_{s\times n}(K)$，令</p>
+      <div class="eqno">$$(\gamma_1,\gamma_2,\cdots,\gamma_s)=(\eta_1,\eta_2,\cdots,\eta_s)C,\tag{7}$$<span class="no">(7)</span></div>
+      <p>利用 §1 的 (4) 式和 (5) 式知道，存在 $V$ 到 $V'$ 的一個線性映射 $\mathcal{C}$，使得 $\mathcal{C}\alpha_j=\gamma_j$，$j=1,\cdots,n$，於是</p>
+      <div class="eqno">$$\mathcal{C}(\alpha_1,\cdots,\alpha_n)=(\gamma_1,\cdots,\gamma_s)=(\eta_1,\cdots,\eta_s)C.\tag{8}$$<span class="no">(8)</span></div>
+      <p>(8) 式表明，$C$ 是線性映射 $\mathcal{C}$ 的矩陣，因此 $\sigma(\mathcal{C})=C$。這表明 $\sigma$ 是滿射。上述表明 $\sigma$ 是 $\mathrm{Hom}(V,V')$ 到 $M_{s\times n}(K)$ 的一個雙射。再驗證 $\sigma$ 保持加法與數量乘法：設 $\sigma(\mathcal{A})=A$，$\sigma(\mathcal{B})=B$。由於</p>
+      <div class="eqno">\begin{align*}(\mathcal{A}+\mathcal{B})(\alpha_1,\cdots,\alpha_n)&=(\mathcal{A}\alpha_1+\mathcal{B}\alpha_1,\cdots,\mathcal{A}\alpha_n+\mathcal{B}\alpha_n)\\ &=(\mathcal{A}\alpha_1,\cdots,\mathcal{A}\alpha_n)+(\mathcal{B}\alpha_1,\cdots,\mathcal{B}\alpha_n)\\ &=(\gamma_1,\cdots,\gamma_s)A+(\gamma_1,\cdots,\gamma_s)B=(\gamma_1,\cdots,\gamma_s)(A+B),\end{align*}</div>
+      <p>因此線性映射 $\mathcal{A}+\mathcal{B}$ 的矩陣是 $A+B$。從而</p>
+      <div class="eqno">$$\sigma(\mathcal{A}+\mathcal{B})=A+B=\sigma(\mathcal{A})+\sigma(\mathcal{B}),$$<span class="no"></span></div>
+      <p>這表明 $\sigma$ 保持加法運算。又由於</p>
+      <div class="eqno">$$(k\mathcal{A})(\alpha_1,\cdots,\alpha_n)=(k\mathcal{A}\alpha_1,\cdots,k\mathcal{A}\alpha_n)=k(\mathcal{A}\alpha_1,\cdots,\mathcal{A}\alpha_n)=k[(\gamma_1,\cdots,\gamma_s)A]=(\gamma_1,\cdots,\gamma_s)(kA),\tag{9}$$<span class="no">(9)</span></div>
+      <p>因此線性映射 $k\mathcal{A}$ 的矩陣是 $kA$。從而</p>
+      <div class="eqno">$$\sigma(k\mathcal{A})=kA=k\sigma(\mathcal{A}),\tag{9}$$<span class="no">(9)</span></div>
+      <p>這表明 $\sigma$ 保持數量乘法運算。綜上述，$\sigma$ 是線性空間 $\mathrm{Hom}(V,V')$ 到 $M_{s\times n}(K)$ 的一個同構映射。因此我們得到下述結論：</p>
+      <div class="box theorem">
+        <h3>定理 1 <span class="en">Theorem 1</span></h3>
+        <p><strong>設 $V$ 和 $V'$ 分別是數域 $K$ 上 $n$ 維、$s$ 維線性空間，則</strong></p>
+        <div class="eqno">$$\mathrm{Hom}(V,V')\cong M_{s\times n}(K),\tag{10}$$<span class="no">(10)</span></div>
+        <div class="eqno">$$\text{從而}\qquad \dim\mathrm{Hom}(V,V')=\dim M_{s\times n}(K)=sn=(\dim V)(\dim V').\tag{11}$$<span class="no">(11)</span></div>
+      </div>
+      <div class="box theorem">
+        <h3>推論 2 <span class="en">Corollary 2</span></h3>
+        <p><strong>設 $V$ 是數域 $K$ 上的 $n$ 維線性空間，則</strong></p>
+        <div class="eqno">$$\mathrm{Hom}(V,V)\cong M_n(K),\qquad \dim\mathrm{Hom}(V,V)=(\dim V)^2.\tag{12,13}$$<span class="no">(12)(13)</span></div>
+      </div>
+      <p>在 $\mathrm{Hom}(V,V)$ 與 $M_n(K)$ 中，都有乘法運算。我們可以進一步證明：把線性變換 $\mathcal{A}$ 對應到它在 $V$ 的基下的矩陣 $A$ 的映射 $\sigma$ 還保持乘法運算：設線性變換 $\mathcal{B}$ 在基下的矩陣是 $B=(b_{ij})$。由於</p>
+      <div class="eqno">\begin{align*}(\mathcal{AB})(\alpha_1,\cdots,\alpha_n)&=\mathcal{A}(\mathcal{B}\alpha_1,\mathcal{B}\alpha_2,\cdots,\mathcal{B}\alpha_n)\\ &=\mathcal{A}[(\alpha_1,\cdots,\alpha_n)B]\\ &=\mathcal{A}\big(b_{11}\alpha_1+b_{21}\alpha_2+\cdots+b_{n1}\alpha_n,\ \cdots,\ b_{1n}\alpha_1+\cdots+b_{nn}\alpha_n\big)\\ &=(b_{11}\mathcal{A}\alpha_1+b_{21}\mathcal{A}\alpha_2+\cdots+b_{n1}\mathcal{A}\alpha_n,\ \cdots)\\ &=(\mathcal{A}\alpha_1,\cdots,\mathcal{A}\alpha_n)\begin{bmatrix}b_{11}&\cdots&b_{1n}\\ \vdots&&\vdots\\ b_{n1}&\cdots&b_{nn}\end{bmatrix}=[\mathcal{A}(\alpha_1,\cdots,\alpha_n)]B\\ &=[(\alpha_1,\cdots,\alpha_n)A]B=(\alpha_1,\cdots,\alpha_n)(AB),\tag{14}\end{align*}</div>
+      <p>因此 $\mathcal{AB}$ 在基下的矩陣是 $AB$。從而</p>
+      <div class="eqno">$$\sigma(\mathcal{AB})=AB=\sigma(\mathcal{A})\sigma(\mathcal{B}),\tag{15}$$<span class="no">(15)</span></div>
+      <p>這表明 $\sigma$ 保持乘法運算。從 (14) 式的推導過程中還可看到</p>
+      <div class="eqno">$$\mathcal{A}[(\alpha_1,\cdots,\alpha_n)B]=[\mathcal{A}(\alpha_1,\cdots,\alpha_n)]B.\tag{16}$$<span class="no">(16)</span></div>
+      <p>明顯，$V$ 上的恒等變換 $I$ 在基下的矩陣是單位矩陣 $I$，因此 $\sigma(I)=I$。</p>
+      <p>設 $V$ 上線性變換 $\mathcal{A}$ 在基下的矩陣是 $A$，由於</p>
+      <div class="eqno">\begin{align*}\mathcal{A}\text{ 可逆}\iff&\ \text{存在 }V\text{ 上的線性變換 }\mathcal{B}\text{ 使得 }\mathcal{AB}=\mathcal{BA}=I\\ \iff&\ \text{存在 }\mathcal{B}\text{ 使得 }\sigma(\mathcal{A})\sigma(\mathcal{B})=\sigma(\mathcal{B})\sigma(\mathcal{A})=\sigma(I)\\ \iff&\ \text{存在 }K\text{ 上 }n\text{ 級矩陣 }B\text{ 使得 }AB=BA=I\iff\text{矩陣 }A\text{ 可逆，}\end{align*}</div>
+      <p>因此，$V$ 上線性變換 $\mathcal{A}$ 可逆當且僅當它在 $V$ 的一個基下的矩陣 $A$ 可逆。從上述推導過程還可看到，設線性變換 $\mathcal{A},\mathcal{B}$ 在 $V$ 的一個基下的矩陣分別為 $A,B$，則 $\mathcal{B}$ 是可線性變換 $\mathcal{A}$ 的逆變換當且僅當 $B$ 是可逆矩陣 $A$ 的逆矩陣。</p>
+
+      <h2 class="sec"><span class="tag tag-pingzhu">評註</span> 坐標的矩陣表達 <span class="en">Comment</span></h2>
+      <p>設 $\mathcal{A}$ 是數域 $K$ 上 $n$ 維線性空間 $V$ 的一個線性變換，且 $\mathcal{A}$ 在 $V$ 的一個基 $\alpha_1,\cdots,\alpha_n$ 下的矩陣是 $A$。$V$ 中任一向量 $\alpha$ 在基 $\alpha_1,\cdots,\alpha_n$ 下的坐標記作 $X$，問：$\mathcal{A}\alpha$ 在基下的坐標是什麼？由於 $\alpha=(\alpha_1,\cdots,\alpha_n)X$，因此利用 (16) 式，得到</p>
+      <div class="eqno">$$\mathcal{A}\alpha=\mathcal{A}[(\alpha_1,\cdots,\alpha_n)X]=[\mathcal{A}(\alpha_1,\cdots,\alpha_n)]X=[(\alpha_1,\cdots,\alpha_n)A]X=(\alpha_1,\cdots,\alpha_n)(AX).$$<span class="no"></span></div>
+      <p>這表明 <strong>$\mathcal{A}\alpha$ 在基下的坐標是 $AX$</strong>。</p>
+      <p>由於 $V$ 中兩個向量相等當且僅當它們在 $V$ 的一個基下的坐標相等，因此，如果向量 $\gamma$ 在基下的坐標為 $Y$，則</p>
+      <div class="eqno">$$\mathcal{A}\alpha=\gamma\iff AX=Y.\tag{17}$$<span class="no">(17)</span></div>
+
+      <h2 class="sec"><span class="tag tag-sikao">思考</span> 不同基下的矩陣有什麼關係？ <span class="en">Similarity</span></h2>
+      <div class="box theorem">
+        <h3>定理 3 <span class="en">Theorem 3</span></h3>
+        <p><strong>設 $V$ 是數域 $K$ 上 $n$ 維線性空間，$V$ 上的一個線性變換 $\mathcal{A}$ 在 $V$ 的兩個基 $\alpha_1,\cdots,\alpha_n$ 與 $\eta_1,\cdots,\eta_n$ 下的矩陣分別為 $A,B$。從基 $\alpha_1,\cdots,\alpha_n$ 到基 $\eta_1,\cdots,\eta_n$ 的過渡矩陣是 $S$，則</strong></p>
+        <div class="eqno">$$B=S^{-1}AS.\tag{18}$$<span class="no">(18)</span></div>
+      </div>
+      <p><strong>證明：</strong>由已知條件，我們有</p>
+      <div class="eqno">$$\mathcal{A}(\alpha_1,\cdots,\alpha_n)=(\alpha_1,\cdots,\alpha_n)A,\qquad \mathcal{A}(\eta_1,\cdots,\eta_n)=(\eta_1,\cdots,\eta_n)B,\qquad (\eta_1,\cdots,\eta_n)=(\alpha_1,\cdots,\alpha_n)S,$$<span class="no"></span></div>
+      <p>於是</p>
+      <div class="eqno">$$(\eta_1,\cdots,\eta_n)S^{-1}=[(\alpha_1,\cdots,\alpha_n)S]S^{-1}=(\alpha_1,\cdots,\alpha_n)(SS^{-1})=(\alpha_1,\cdots,\alpha_n),$$<span class="no"></span></div>
+      <p>從而</p>
+      <div class="eqno">\begin{align*}\mathcal{A}(\eta_1,\cdots,\eta_n)&=\mathcal{A}[(\alpha_1,\cdots,\alpha_n)S]=[\mathcal{A}(\alpha_1,\cdots,\alpha_n)]S=[(\alpha_1,\cdots,\alpha_n)A]S\\ &=(\alpha_1,\cdots,\alpha_n)(AS)=[(\eta_1,\cdots,\eta_n)S^{-1}](AS)=(\eta_1,\cdots,\eta_n)(S^{-1}AS),\tag{19}\end{align*}</div>
+      <p>(19) 式表明，$\mathcal{A}$ 在基 $\eta_1,\cdots,\eta_n$ 下的矩陣是 $S^{-1}AS$。由於 $B$ 是惟一的，因此 $B=S^{-1}AS$。$\blacksquare$</p>
+      <div class="box pingzhu">
+        <p>定理 3 表明，同一個線性變換 $\mathcal{A}$ 在 $V$ 的不同基下的矩陣是<strong>相似</strong> <span class="en">(similar)</span>的。由於相似的矩陣有相同的行列式、蹟、特徵多項式、特徵值，因此我們可以把線性變換 $\mathcal{A}$ 在一個基下的矩陣 $A$ 的行列式（蹟、特徵多項式、特徵值）稱為<strong>線性變換 $\mathcal{A}$ 的行列式（蹟、特徵多項式、特徵值）</strong>。</p>
+      </div>
+      <p>為了更好地理解線性變換的特徵值的幾何意義，以及對無限維線性空間上的線性變換也考慮它的特徵值，我們給出如下的定義：</p>
+      <div class="box definition">
+        <h3>定義 1 <span class="en">Definition 1</span></h3>
+        <p>設 $\mathcal{A}$ 是數域 $K$ 上線性空間 $V$ 上的一個線性變換，如果 $V$ 中存在一個非零向量 $\xi$，使得</p>
+        <div class="eqno">$$\mathcal{A}\xi=\lambda_0\xi,\qquad \lambda_0\in K,\tag{20}$$<span class="no">(20)</span></div>
+        <p>則稱 $\lambda_0$ 是 $\mathcal{A}$ 的一個<strong>特徵值</strong> <span class="en">(eigenvalue)</span>，稱 $\xi$ 是 $\mathcal{A}$ 的屬於特徵值 $\lambda_0$ 的一個<strong>特徵向量</strong> <span class="en">(eigenvector)</span>。</p>
+      </div>
+      <p>從定義 1 看出，線性變換 $\mathcal{A}$ 的特徵向量 $\xi$ 有這样的「幾何意義」：$\mathcal{A}$ 對 $\xi$ 的作用是把 $\xi$「拉伸（或壓縮）」$\lambda_0$ 倍，這個倍數 $\lambda_0$ 就是 $\mathcal{A}$ 的一個特徵值。</p>
+      <p>現在設 $V$ 是數域 $K$ 上 $n$ 維線性空間，$V$ 中取定一個基 $\alpha_1,\cdots,\alpha_n$。$V$ 上的一個線性變換 $\mathcal{A}$ 在基下的矩陣是 $A$，向量 $\xi$ 在基下的坐標是 $X$，$\lambda_0\in K$。從 (17) 式得出</p>
+      <div class="eqno">$$\mathcal{A}\xi=\lambda_0\xi\iff AX=\lambda_0X.\tag{21}$$<span class="no">(21)</span></div>
+      <p>由此得出</p>
+      <div class="eqno">$$\lambda_0\text{ 是 }\mathcal{A}\text{ 的一個特徵值}\iff\lambda_0\text{ 是 }A\text{ 的一個特徵值};\tag{22}$$<span class="no">(22)</span></div>
+      <div class="eqno">$$\xi\text{ 是 }\mathcal{A}\text{ 的屬於特徵值 }\lambda_0\text{ 的特徵向量}\iff\xi\text{ 的坐標 }X\text{ 是 }A\text{ 的屬於 }\lambda_0\text{ 的特徵向量。}\tag{23}$$<span class="no">(23)</span></div>
+      <p>(22) 式說明，對於有限維線性空間，用線性變換的矩陣的特徵值定義線性變換的特徵值，與定義 1 是一致的。(22) 式和 (23) 式給出了求有限維線性空間上的線性變換 $\mathcal{A}$ 的全部特徵值和特徵向量的方法：只要去求 $A$ 在 $V$ 的一個基下的矩陣 $A$ 的全部特徵值和特徵向量。但是要注意：矩陣 $A$ 的特徵向量 $X$ 是線性變換 $\mathcal{A}$ 的特徵向量 $\xi$ 的坐標。</p>
+
+      <div class="box example">
+        <h3>例 2 <span class="en">Example 2</span></h3>
+        <p>設 $V$ 是數域 $K$ 上 3 維線性空間，$\mathcal{A}$ 是 $V$ 上一個線性變換，$\mathcal{A}$ 在 $V$ 的一個基 $\alpha_1,\alpha_2,\alpha_3$ 下的矩陣是</p>
+        <div class="eqno">$$A=\begin{bmatrix}2&-2&2\\ -2&-1&4\\ 2&4&-1\end{bmatrix},$$<span class="no"></span></div>
+        <p>求 $\mathcal{A}$ 的全部特徵值和特徵向量。</p>
+        <p><strong>解：</strong>$A$ 的特徵多項式為</p>
+        <div class="eqno">$$|\lambda I-A|=\begin{vmatrix}\lambda-2&2&-2\\ 2&\lambda+1&-4\\ -2&-4&\lambda+1\end{vmatrix}=(\lambda-3)^2(\lambda+6),$$<span class="no"></span></div>
+        <p>於是 $A$ 的全部特徵值是 $3$（二重）、$-6$。</p>
+        <p>對於特徵值 $3$，解齊次線性方程組 $(3I-A)X=0$，得到一個基礎解系：</p>
+        <div class="eqno">$$\begin{bmatrix}-2\\ 1\\ 0\end{bmatrix},\qquad\begin{bmatrix}2\\ 0\\ 1\end{bmatrix}.$$<span class="no"></span></div>
+        <p>令</p>
+        <div class="eqno">$$\xi_1=-2\alpha_1+\alpha_2,\qquad \xi_2=2\alpha_1+\alpha_3,$$<span class="no"></span></div>
+        <p>則 $\mathcal{A}$ 的屬於特徵值 3 的全部特徵向量是</p>
+        <div class="eqno">$$\{k_1\xi_1+k_2\xi_2\mid k_1,k_2\in K\text{，且 }k_1,k_2\text{ 不全為 }0\}.$$<span class="no"></span></div>
+        <p>對於特徵值 $-6$，求出 $(-6I-A)X=0$ 的一個基礎解系：</p>
+        <div class="eqno">$$\begin{bmatrix}1\\ 2\\ -2\end{bmatrix}.$$<span class="no"></span></div>
+        <p>令</p>
+        <div class="eqno">$$\xi_3=\alpha_1+2\alpha_2-2\alpha_3,$$<span class="no"></span></div>
+        <p>則 $\mathcal{A}$ 的屬於特徵值 $-6$ 的全部特徵向量是</p>
+        <div class="eqno">$$\{k\xi_3\mid k\in K\text{，且 }k\neq 0\}.$$<span class="no"></span></div>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-fenxi">分析</span> 特徵子空間・可對角化 <span class="en">Eigenspaces &amp; diagonalization</span></h2>
+      <p>設 $\mathcal{A}$ 是數域 $K$ 上線性空間 $V$ 上的一個線性變換，$\lambda_0$ 是 $\mathcal{A}$ 的一個特徵值。令</p>
+      <div class="eqno">$$V_{\lambda_0}\overset{\mathrm{def}}{=}\{\alpha\mid\mathcal{A}\alpha=\lambda_0\alpha,\alpha\in V\},\tag{24}$$<span class="no">(24)</span></div>
+      <p>則易驗證 $V_{\lambda_0}$ 是 $V$ 的一個子空間，稱 $V_{\lambda_0}$ 是 $\mathcal{A}$ 的屬於特徵值 $\lambda_0$ 的<strong>特徵子空間</strong> <span class="en">(eigenspace)</span>。$V_{\lambda_0}$ 中的全部非零向量就是 $\mathcal{A}$ 的屬於 $\lambda_0$ 的全部特徵向量。</p>
+      <p>無論是理論上，還是實際應用上，都希望對於線性變換 $\mathcal{A}$，在 $V$ 中能找到一個適當的基，使得 $\mathcal{A}$ 在這個基下的矩陣具有最簡單的形式。由於 $\mathcal{A}$ 在 $V$ 的不同基下的矩陣是相似的，因此這個問題也就是求 $\mathcal{A}$ 在一個基下的矩陣 $A$ 的相似標準形。如果 $V$ 中存在一個基，使得線性變換 $\mathcal{A}$ 在這個基下的矩陣是對角矩陣，則稱 $\mathcal{A}$ <strong>可對角化</strong> <span class="en">(diagonalizable)</span>。</p>
+      <p>設線性變換 $\mathcal{A}$ 在 $V$ 的一個基下的矩陣為 $A$，則 $\mathcal{A}$ 可對角化當且僅當 $A$ 可對角化。於是從 $n$ 級矩陣可對角化的充分必要條件，以及 $V$ 與 $K^n$ 同構的性質，可以得出線性變換 $\mathcal{A}$ 可對角化的充分必要條件如下：</p>
+      <div class="box theorem">
+        <h3>定理 4 <span class="en">Theorem 4</span></h3>
+        <p><strong>設 $\mathcal{A}$ 是數域 $K$ 上 $n$ 維線性空間 $V$ 上的一個線性變換，則</strong></p>
+        <div class="eqno">$$\mathcal{A}\text{ 可對角化}\iff\mathcal{A}\text{ 有 }n\text{ 個線性無關的特徵向量}\iff V\text{ 中存在由 }\mathcal{A}\text{ 的特徵向量組成的的一個基}$$<span class="no"></span></div>
+        <div class="eqno">$$\iff\mathcal{A}\text{ 的屬於不同特徵值的特徵子空間的維數之和等於 }n\iff V=V_{\lambda_1}\oplus V_{\lambda_2}\oplus\cdots\oplus V_{\lambda_s},$$<span class="no"></span></div>
+        <p><strong>其中 $\lambda_1,\lambda_2,\cdots,\lambda_s$ 是 $\mathcal{A}$ 的所有不同的特徵值。</strong></p>
+      </div>
+      <p>如果 $\mathcal{A}$ 可對角化，則 $\mathcal{A}$ 有 $n$ 個線性無關的特徵向量 $\xi_1,\xi_2,\cdots,\xi_n$，其中 $\mathcal{A}\xi_i=\lambda_i\xi_i$，$i=1,2,\cdots,n$。於是</p>
+      <div class="eqno">$$\mathcal{A}(\xi_1,\xi_2,\cdots,\xi_n)=(\xi_1,\xi_2,\cdots,\xi_n)\begin{bmatrix}\lambda_1&0&0&\cdots&0\\ 0&\lambda_2&0&\cdots&0\\ \vdots&\vdots&\vdots&&\vdots\\ 0&0&0&\cdots&\lambda_n\end{bmatrix}.\tag{25}$$<span class="no">(25)</span></div>
+      <p>從 (25) 式看出，其右端的對角矩陣的主對角元恰好是 $\mathcal{A}$ 的全部特徵值（重根按重數計算）。因此這個對角矩陣除了主對角線上元素的排列次序外，是由線性變換 $\mathcal{A}$ 惟一決定的，我們把這個對角矩陣稱為<strong>線性變換 $\mathcal{A}$ 的標準形</strong> <span class="en">(canonical form of a linear transformation)</span>。</p>
+      <div class="box example">
+        <h3>例 3 <span class="en">Example 3</span></h3>
+        <p>例 2 中的線性變換 $\mathcal{A}$ 是否可對角化？如果可對角化，求 $\mathcal{A}$ 的標準形。</p>
+        <p><strong>解：</strong>在例 2 中已求出 $\mathcal{A}$ 的屬於特徵值 3 的兩個線性無關的特徵向量 $\xi_1,\xi_2$，$\mathcal{A}$ 的屬於 $-6$ 的一個特徵向量 $\xi_3$。我們從第五章 §4 知道，矩陣的屬於不同特徵值的特徵向量是線性無關的。利用線性空間同構的性質得出，$\xi_1,\xi_2,\xi_3$ 也是線性無關的。因此 $\mathcal{A}$ 可對角化。</p>
+        <p>由於 $\mathcal{A}$ 的全部特徵值是 $3$（二重）、$-6$，因此 $\mathcal{A}$ 的標準形是</p>
+        <div class="eqno">$$\begin{bmatrix}3&0&0\\ 0&3&0\\ 0&0&-6\end{bmatrix}.$$<span class="no"></span></div>
+      </div>
+      <p>對於不可以對角化的線性變換 $\mathcal{A}$，能不能在 $V$ 中找到一個適當的基，使得 $\mathcal{A}$ 在這個基下的矩陣具有最簡單形式呢？這個最簡單形式當然不是對角矩陣了，那麼它是什么样的矩陣呢？這個問題在下一節來討論。</p>
+
+      <h2 class="sec" id="ex82">習題 8.2</h2>
+      <div class="exercise">
+        <ol>
+          <li>設 $\mathcal{A}$ 是 $K^3$ 上的一個線性變換：<br>
+            $$\mathcal{A}\begin{bmatrix}x_1\\ x_2\\ x_3\end{bmatrix}=\begin{bmatrix}x_1+2x_2\\ x_3-x_2\\ x_2-x_3\end{bmatrix},$$
+            求 $\mathcal{A}$ 在標準基 $\epsilon_1,\epsilon_2,\epsilon_3$ 下的矩陣。<br><span class="en-inline">Find the matrix of $\mathcal{A}$ in the standard basis.</span></li>
+          <li>在 $\boldsymbol{R}^{\boldsymbol{R}}$ 中，由下述兩個函數生成的 2 維子空間記作 $V$：<br>
+            $$f_1=\mathrm{e}^{ax}\cos bx,\qquad f_2=\mathrm{e}^{ax}\sin bx$$
+            說明求導數 $D$ 是 $V$ 上的一個線性變換，並且求 $D$ 在 $V$ 的一個基 $f_1,f_2$ 下的矩陣。<br><span class="en-inline">Show differentiation is a linear transformation on $V$; find its matrix in the basis $f_1,f_2$.</span></li>
+          <li>$\mathcal{A}$ 是 $M_2(K)$ 上的一個線性變換：$\mathcal{A}(X)=\begin{bmatrix}a&b\\ c&d\end{bmatrix}X$，$\forall\,X\in M_2(K)$，求 $\mathcal{A}$ 在基 $E_{11},E_{12},E_{21},E_{22}$ 下的矩陣。<br><span class="en-inline">Find the matrix of $\mathcal{A}$ in the basis of matrix units.</span></li>
+          <li>設 $V$ 是數域 $K$ 上的 $n$ 維線性空間，有 $V$ 上的線性變換 $\mathcal{A}$ 與 $V$ 中的向量 $\alpha$，使得 $\mathcal{A}^{n-1}\alpha\neq 0$，且 $\mathcal{A}^n\alpha=0$。證明：$V$ 中存在一個基，使得 $\mathcal{A}$ 在這個基下的矩陣是<br>
+            $$\begin{bmatrix}0&1&0&\cdots&0\\ 0&0&1&\cdots&0\\ \vdots&\vdots&\vdots&&\vdots\\ 0&0&0&\cdots&1\\ 0&0&0&\cdots&0\end{bmatrix}.$$<br><span class="en-inline">Prove: there is a basis in which $\mathcal{A}$ has this companion-type matrix.</span></li>
+          <li>*設 $\mathcal{A}$ 是數域 $K$ 上 $n$ 維線性空間 $V$ 上的一個線性變換。證明：在 $K[x]$ 中存在一個次數不超过 $n^2$ 的非零多项式 $f(x)$，使得 $f(\mathcal{A})=0$。<br><span class="en-inline">Prove: there is a nonzero polynomial $f(x)$ of degree at most $n^2$ with $f(\mathcal{A})=0$.</span></li>
+          <li>設 $V$ 是數域 $K$ 上 $n$ 維線性空間，$K$ 可看成是自身上的線性空間，$V$ 到 $K$ 的線性映射稱為 $V$ 上的線性函數。把 $\mathrm{Hom}(V,K)$ 記成 $V^*$，稱 $V^*$ 是 $V$ 的<strong>對偶空間</strong> <span class="en">(dual space)</span>。證明：$V^*\cong V$。<br><span class="en-inline">Prove: the dual space $V^*$ is isomorphic to $V$.</span></li>
+          <li>設 $\mathcal{A}$ 是數域 $K$ 上 $n$ 維線性空間 $V$ 上的一個線性變換，$\mathcal{A}$ 在 $V$ 的一個基下的矩陣是 $A$。證明：$\mathcal{A}$ 是<strong>冪等變換</strong> <span class="en">(idempotent transformation)</span>當且僅當 $A$ 是<strong>冪等矩陣</strong> <span class="en">(idempotent matrix)</span>。<br><span class="en-inline">Prove: $\mathcal{A}$ is idempotent iff its matrix is idempotent.</span></li>
+          <li>已知 $K^3$ 上線性變換 $\mathcal{A}$ 在標準基 $\epsilon_1,\epsilon_2,\epsilon_3$ 下的矩陣是<br>
+            $$A=\begin{bmatrix}15&-11&5\\ 20&-15&8\\ 8&-7&6\end{bmatrix},$$
+            設 $\eta_1=(2,3,1)'$，$\eta_2=(3,4,1)'$，$\eta_3=(1,2,2)'$，求 $\mathcal{A}$ 在基 $\eta_1,\eta_2,\eta_3$ 下的矩陣 $B$。<br><span class="en-inline">Find the matrix $B$ of $\mathcal{A}$ in the basis $\eta_1,\eta_2,\eta_3$.</span></li>
+          <li>設 $V$ 是數域 $K$ 上 3 維線性空間，$V$ 上的一個線性變換 $\mathcal{A}$ 在 $V$ 的一個基 $\alpha_1,\alpha_2,\alpha_3$ 下的矩陣為 $A$，求 $\mathcal{A}$ 的全部特徵值和特徵向量：<br>
+            (1) $A=\begin{bmatrix}2&2&-2\\ 2&5&-4\\ -2&-4&5\end{bmatrix}$；(2) $A=\begin{bmatrix}2&3&2\\ 1&8&2\\ -2&-14&-3\end{bmatrix}$。<br><span class="en-inline">Find all eigenvalues and eigenvectors of $\mathcal{A}$.</span></li>
+          <li>第 9 題中的線性變換 $\mathcal{A}$ 是否可對角化？如果可對角化，求 $\mathcal{A}$ 的標準形。<br><span class="en-inline">Is $\mathcal{A}$ diagonalizable? If so, find its canonical form.</span></li>
+          <li>設 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 是數域 $K$ 上 4 維線性空間 $V$ 的一個基，$V$ 上的線性變換 $\mathcal{A}$ 在這個基下的矩陣為<br>
+            $$A=\begin{bmatrix}1&0&0&0\\ 0&0&0&0\\ 1&0&0&0\\ 0&0&0&1\end{bmatrix}.$$
+            (1) 求 $\mathcal{A}$ 的全部特徵值與特徵向量；(2) 求 $V$ 的一個基，使得 $\mathcal{A}$ 在這個基下的矩陣為對角矩陣，並且寫出這個對角矩陣。<br><span class="en-inline">(1) Find all eigenvalues and eigenvectors; (2) find a basis diagonalizing $\mathcal{A}$.</span></li>
+          <li>*設 $V$ 是數域 $K$ 上任意一個線性空間（可以是無限維的），$\mathcal{A}$ 是 $V$ 上的一個線性變換。證明：$\mathcal{A}$ 的屬於不同特徵值的特徵向量是線性無關的。<br><span class="en-inline">Prove: eigenvectors belonging to distinct eigenvalues are linearly independent (any dimension).</span></li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch8-s1.html"><span class="dir">上一頁 previous</span>§1 線性映射及其運算</a>
+        <a href="ch8-s3.html"><span class="dir">下一頁 next</span>§3 約當（Jordan）標準形</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

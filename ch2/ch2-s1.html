@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§1 n 元排列 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch2.html">第二章</a>
+    <a href="ch2-s1.html">§1</a>
+    <a href="ch2-s2.html">§2</a>
+    <a href="ch2-s3.html">§3</a>
+    <a href="ch2-s4.html">§4</a>
+    <a href="ch2-s5.html">§5</a>
+    <a href="ch2-s6.html">§6</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§1 <i>n</i> 元排列</h2>
+    <div class="crumb">Permutations of <i>n</i> elements</div>
+    <ul>
+      <li><a href="ch2.html">章導讀 Chapter opening</a></li>
+      <li class="current"><a href="ch2-s1.html">§1 <i>n</i> 元排列</a></li>
+      <li><a href="#ex21">習題 2.1 Exercises</a></li>
+      <li><a href="ch2-s2.html">§2 <i>n</i> 階行列式的定義</a></li>
+      <li><a href="ch2-s3.html">§3 行列式的性質</a></li>
+      <li><a href="ch2-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§1 <i>n</i> 元排列</h1>
+      <p class="page-subtitle">Permutations of <i>n</i> elements <span class="en">（書頁 24–26）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 2 階行列式 <span class="en">The 2-order determinant</span></h2>
+      <div class="eqno">
+        <div>
+        $$\begin{vmatrix}a_{11}&a_{12}\\ a_{21}&a_{22}\end{vmatrix}=a_{11}a_{22}-a_{12}a_{21},$$
+        </div>
+        <span class="no">(1)</span>
+      </div>
+      <p>表達式的第 1 項前面帶正號，第 2 項前面帶負號，這是由什麼決定的？第 1 項中兩個數乘積 $a_{11}a_{22}$ 其行指標依次是 1,2，列指標依次是 1,2；而第 2 項中 $a_{12}a_{21}$ 的行指標依次是 1,2，列指標卻依次是 2,1。由此看出，當每一項的兩個數按照行指標由小到大排好後，它的列指標形成的<strong>排列</strong> <span class="en">(permutation)</span>決定了該項前面所帶的符號。這啟發我們，為了得到 <i>n</i> 階行列式的概念，需要首先討論 <i>n</i> 個自然數組成的全排列的性質。</p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">抽象</span> 排列與逆序數 <span class="en">Permutations and inversion numbers</span></h2>
+      <div class="box definition">
+        <div class="box-title"><span class="tag tag-dingyi">定義 1</span> <span class="en">Definition 1</span></div>
+        <p><i>n</i> 個不同的自然數的一個全排列稱為一個 <strong><i>n</i> 元排列</strong> <span class="en">(a permutation of <i>n</i> elements)</span>。</p>
+      </div>
+      <p>例如，自然數 1,2,3 形成的 3 元排列有</p>
+      <p>123，132，213，231，312，321。</p>
+      <p>給定 <i>n</i> 個不同的自然數，它們形成的全排列有 <i>n</i>! 個。因此對於給定的 <i>n</i> 個不同的自然數，<i>n</i> 元排列的總數是 <i>n</i>!。</p>
+      <p>我們在大多數情形下，考慮的是自然數 $1,2,\cdots,n$ 形成的 <i>n</i> 元排列，在某些情形下也需要考慮某 <i>n</i> 個不同的自然數形成的 <i>n</i> 元排列。下面討論的 <i>n</i> 元排列的性質，如果沒有特別聲明，考慮的是 $1,2,\cdots,n$ 形成的 <i>n</i> 元排列，但對任意 <i>n</i> 個不同的自然數形成的 <i>n</i> 元排列也成立。</p>
+      <p>4 元排列 2341 中，2 與 3 形成的數對 23，小的數在前，大的數在後，此時稱這一對數構成一個<strong>順序</strong> <span class="en">(an in-order pair)</span>；而 2 與 1 形成的數對 21，大的數在前，小的數在後，此時稱這一對數構成一個<strong>逆序</strong> <span class="en">(an inversion / out-of-order pair)</span>。排列 2341 中，構成逆序的數對有 21,31,41，共 3 對，此時我們稱排列 2341 的<strong>逆序數</strong> <span class="en">(inversion number)</span> 是 3，記作 $\tau(2341)=3$。</p>
+      <p>上述順序、逆序、逆序數的概念也適用於任一 <i>n</i> 元排列。</p>
+      <p>4 元排列 2143 中，構成逆序的數對有 21,43，共 2 對。於是</p>
+      <p>$$\tau(2143)=2.$$</p>
+      <p>逆序數為奇數的排列稱為<strong>奇排列</strong> <span class="en">(odd permutation)</span>，逆序數為偶數的排列稱為<strong>偶排列</strong> <span class="en">(even permutation)</span>。</p>
+      <p>上述例子中，2341 是奇排列，2143 是偶排列。</p>
+      <p>把排列 2341 的 3 和 1 互換位置，其餘數不動，便得到排列 2143。像這樣的變換稱為一個<strong>對換</strong> <span class="en">(a transposition)</span>，記作 $(3,1)$。對換的概念也適用於 <i>n</i> 元排列。</p>
+      <p>奇排列 2341 經過對換 $(3,1)$ 變成的排列 2143 是偶排列。由此猜想有下述結論：</p>
+
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 1</span> <span class="en">Theorem 1</span></div>
+        <p>對換改變 <i>n</i> 元排列的奇偶性。<br>
+        <span class="en">A transposition changes the parity (odd/even nature) of a permutation.</span></p>
+        <p><strong>證明 Proof.</strong> 先看對換的兩個數在 <i>n</i> 元排列中相鄰的情形：</p>
+        <p>······ <i>i</i> <i>j</i> ······&nbsp;&nbsp;(Ⅰ)<br>
+        ↓<i>(i,j)</i><br>
+        ······ <i>j</i> <i>i</i> ······&nbsp;&nbsp;(Ⅱ)</p>
+        <p><i>i</i> 和 <i>j</i> 以外的數構成的數對是順序還是逆序，在 (Ⅰ) 與 (Ⅱ) 中是一樣的；<i>i</i> 和 <i>j</i> 以外的數與 <i>i</i>（或 <i>j</i>）構成的數對是順序還是逆序，在 (Ⅰ) 與 (Ⅱ) 中也是一樣的。只有數對 <i>ij</i>，如果它在 (Ⅰ) 中是順序，那麼它在 (Ⅱ) 中是逆序；如果它在 (Ⅰ) 中是逆序，那麼它在 (Ⅱ) 中是順序。前一情形，(Ⅱ) 比 (Ⅰ) 多一個逆序；後一情形，(Ⅱ) 比 (Ⅰ) 少一個逆序。因此 (Ⅰ) 與 (Ⅱ) 的奇偶性相反。</p>
+        <p>再看一般情形：</p>
+        <p>······ <i>i</i> <i>k</i><sub>1</sub> ··· <i>k</i><sub><i>s</i></sub> <i>j</i> ······&nbsp;&nbsp;(Ⅲ)<br>
+        ↓<i>(i,j)</i><br>
+        ······ <i>j</i> <i>k</i><sub>1</sub> ··· <i>k</i><sub><i>s</i></sub> <i>i</i> ······&nbsp;&nbsp;(Ⅳ)</p>
+        <p>從 (Ⅲ) 變成 (Ⅳ) 可以經過下列相鄰兩數的對換來實現：</p>
+        <p>$(i,k_1),\cdots,(i,k_s),(i,j),(k_s,j),\cdots,(k_1,j)$。</p>
+        <p>這一共作了 $s+1+s=2s+1$ 次相鄰兩數的對換。由於奇數次相鄰兩數的對換會改變排列的奇偶性，因此 (Ⅲ) 與 (Ⅳ) 的奇偶性相反。</p>
+      </div>
+
+      <p>有時需要把一個 <i>n</i> 元排列經過若干次對換變成自然序排列 $123\cdots n$。這是否總能辦到？先看一個 5 元排列的例子：</p>
+      <p class="flow">
+      $$34521\xrightarrow{(5,1)}34125\xrightarrow{(4,2)}32145\xrightarrow{(3,1)}12345.$$
+      </p>
+      <p>上述過程的第一步是作一個對換，把 5 換到最後的位置，第二步作一個對換，把 4 放到倒數第二個位置，依次類推。顯然這一方法對於任何一個 <i>n</i> 元排列也適用。這就肯定地回答了上述問題。</p>
+      <p>進一步我們看到把排列 34521 變成 12345 共作了 3 次對換，而 $\tau(34521)=7$。這表明在這個例子中，所作對換的次數與原來的排列有相同的奇偶性。這個結論對於任意 <i>n</i> 元排列也成立，理由如下：</p>
+      <p>設 <i>n</i> 元排列 $j_1j_2\cdots j_n$ 經過 <i>s</i> 次對換變成 $123\cdots n$。顯然 $123\cdots n$ 是偶排列。因此如果 $j_1j_2\cdots j_n$ 是奇排列，則 <i>s</i> 必為奇數，才能把奇排列變成偶排列；如果 $j_1j_2\cdots j_n$ 是偶排列，則 <i>s</i> 必為偶數，才能保持排列的奇偶性不變。</p>
+      <p>顯然，如果 <i>n</i> 元排列 $j_1j_2\cdots j_n$ 經過 <i>s</i> 次對換變成自然序排列 $123\cdots n$，那麼 $123\cdots n$ 經過上述 <i>s</i> 次對換（次序相反）就變成排列 $j_1j_2\cdots j_n$。</p>
+      <p>綜上所述得：</p>
+      <div class="box theorem">
+        <div class="box-title"><span class="tag tag-dingli">定理 2</span> <span class="en">Theorem 2</span></div>
+        <p>任一 <i>n</i> 元排列與排列 $123\cdots n$ 可以經過一系列對換互變，並且所作對換的次數與這個 <i>n</i> 元排列有相同的奇偶性。</p>
+        <p><span class="en">Any permutation of <i>n</i> elements can be transformed into the identity permutation <i>12⋯n</i> by a sequence of transpositions, and the number of transpositions used has the same parity as the permutation.</span></p>
+      </div>
+
+      <h2 class="sec" id="ex21">習題 2.1 <span class="en">Exercises 2.1</span></h2>
+      <div class="exercises">
+        <div class="exercise">
+          <p><span class="ex-no">1.</span> 求下列各個排列的逆序數，並且指出它們的奇偶性：<br>
+          <span class="en">Find the inversion number and parity of each permutation:</span></p>
+          <p>(1) 315462； (2) 365412； (3) 654321； (4) 7654321； (5) 87654321； (6) 987654321； (7) 123456789； (8) 518394267； (9) 518694237。</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">2.</span> 求下列 <i>n</i> 元排列的逆序數：<br>
+          <span class="en">Find the inversion number of the following permutations:</span></p>
+          <p>(1) $(n-1)(n-2)\cdots 21n$； (2) $23\cdots(n-1)n1$。</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">3.</span> 寫出把排列 315462 變成排列 123456 的那些對換。<br>
+          <span class="en">Write out transpositions turning 315462 into 123456.</span></p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">4.</span> 求 <i>n</i> 元排列 $n(n-1)\cdots 321$ 的逆序數，並且討論它的奇偶性。<br>
+          <span class="en">Find the inversion number of $n(n-1)\cdots 321$ and discuss its parity.</span></p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">*5.</span> 如果 <i>n</i> 元排列 $j_1j_2\cdots j_{n-1}j_n$ 的逆序數為 $r$，求 <i>n</i> 元排列 $j_nj_{n-1}\cdots j_2j_1$ 的逆序數。<br>
+          <span class="en">If the inversion number of $j_1\cdots j_n$ is <i>r</i>, find the inversion number of the reversed permutation.</span></p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">6.</span> 計算下列 2 階行列式：<br>
+          <span class="en">Compute the following 2-order determinants:</span></p>
+          <p>$(1)\ \begin{vmatrix}3&-1\\ 5&2\end{vmatrix};\qquad
+          (2)\ \begin{vmatrix}0&0\\ 1&4\end{vmatrix};\qquad
+          (3)\ \begin{vmatrix}-2&5\\ 4&-10\end{vmatrix}.$</p>
+        </div>
+        <div class="exercise">
+          <p><span class="ex-no">7.</span> 利用 2 階行列式，判斷下述二元一次方程組是否有惟一解？並且當有惟一解時，求出這個解。<br>
+          <span class="en">Use 2-order determinants to decide whether the system has a unique solution; if so, find it.</span></p>
+          <p>$$\begin{cases}2x_1-3x_2=7,\\ 5x_1+4x_2=6.\end{cases}$$</p>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="ch2.html"><span class="dir">上一頁 previous</span>章導讀</a>
+        <a href="ch2-s2.html"><span class="dir">下一頁 next</span>§2 <i>n</i> 階行列式的定義</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

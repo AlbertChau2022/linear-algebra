@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§5 矩陣的分塊 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch4.html">第四章</a>
+    <a href="ch4-s1.html">§1</a>
+    <a href="ch4-s2.html">§2</a>
+    <a href="ch4-s3.html">§3</a>
+    <a href="ch4-s4.html">§4</a>
+    <a href="ch4-s5.html">§5</a>
+    <a href="ch4-s6.html">§6</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§5 矩陣的分塊</h2>
+    <div class="crumb">Block matrices</div>
+    <ul>
+      <li><a href="ch4.html">章導讀 Chapter opening</a></li>
+      <li><a href="ch4-s4.html">§4 可逆矩陣</a></li>
+      <li class="current"><a href="ch4-s5.html">§5 矩陣的分塊</a></li>
+      <li><a href="#ex45">習題 4.5 Exercises</a></li>
+      <li><a href="ch4-s6.html">§6 正交矩陣</a></li>
+      <li><a href="ch4-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§5 矩陣的分塊</h1>
+      <p class="page-subtitle">Block matrices <span class="en">（書頁 151–157）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 分塊矩陣 <span class="en">Partitioning a matrix</span></h2>
+      <p>由矩陣 $A$ 的若干行、若干列的交叉位置元素按原來順序排成的矩陣稱為 $A$ 的一個<strong>子矩陣</strong> <span class="en">(submatrix)</span>。把一個矩陣 $A$ 的行分成若干組，列也分成若干組，從而 $A$ 被分成若干個子矩陣，把 $A$ 看成是由這些子矩陣組成的，這稱為<strong>矩陣的分塊</strong> <span class="en">(partitioning of a matrix)</span>。這種由子矩陣組成的矩陣稱為<strong>分塊矩陣</strong> <span class="en">(block matrix)</span>。</p>
+      <p>從矩陣加法定義容易看出，兩個具有相同分法的分塊矩陣相加，只要把對應的子矩陣相加。從矩陣的數量乘法的定義容易看出，數 $k$ 乘一個分塊矩陣，只要把 $k$ 去乘每一個子矩陣。</p>
+      <p>分塊矩陣的乘法如何進行？我們以下面兩個分塊矩陣為例：設 $A=(a_{ij})_{s\times n}$，$B=(b_{ij})_{n\times m}$，把 $A,B$ 寫成分塊矩陣：</p>
+      $$A=\begin{bmatrix}A_{11}&A_{12}\\ A_{21}&A_{22}\end{bmatrix},\qquad B=\begin{bmatrix}B_{11}&B_{12}\\ B_{21}&B_{22}\end{bmatrix},$$
+      <p>其中 $A$ 按行分成 2 組、列分成 2 組；$B$ 的行分組數要與 $A$ 的列分組數一致。我們猜測分塊矩陣的乘法可以按普通矩陣的乘法定義進行。因此我們考慮</p>
+      $$C=\begin{bmatrix}A_{11}B_{11}+A_{12}B_{21} & A_{11}B_{12}+A_{12}B_{22}\\ A_{21}B_{11}+A_{22}B_{21} & A_{21}B_{12}+A_{22}B_{22}\end{bmatrix}.$$
+      <p>現在我們來證明 $AB=C$：考慮 $(AB)(i;j)=\sum_{k=1}^{n}a_{ik}b_{kj}$，不妨設 $i\leqslant s_1$，$j=m_1+t\ (0<t\leqslant m_2)$，這時 $C$ 的 $(i,j)$ 元就是 $A_{11}B_{12}+A_{12}B_{22}$ 的 $(i;t)$ 元，逐項驗證即得</p>
+      $$C(i;j)=(A_{11}B_{12}+A_{12}B_{22})(i;t)=\sum_{k=1}^{n_1}a_{ik}b_{k,j}+\sum_{l=n_1+1}^{n}a_{il}b_{lj}=(AB)(i;j).$$
+      <p>對於 $i,j$ 的其餘情形也可以類似證得。從而 $AB=C$。$\blacksquare$</p>
+      <p>類似地可以證明：對於兩個分塊矩陣，只要它們的分法滿足下述條件，則它們的乘法就可以按照普通矩陣的乘法定義進行：</p>
+      <ul>
+        <li>1° 左矩陣的列組數等於右矩陣的行組數；</li>
+        <li>2° 左矩陣的每個列組所含列數等於右矩陣的相應行組所含行數。</li>
+      </ul>
+      <p>總而言之，左矩陣的列的分法應當與右矩陣的行的分法一致。還要注意：子矩陣之間的乘法應當是左分塊矩陣的子矩陣在左邊，右分塊矩陣的子矩陣在右邊，不能顛倒次序。</p>
+
+      <h2 class="sec"><span class="tag tag-shifan">示範</span> 分塊乘法的應用 <span class="en">Applications of block multiplication</span></h2>
+      <div class="box example">
+        <div class="box-title">例 1</div>
+        <p>設 $A$ 是 $s\times n$ 矩陣，$B$ 是 $n\times m$ 矩陣，$B$ 的列向量組為 $\beta_1,\beta_2,\cdots,\beta_m$，則</p>
+        $$AB=(A\beta_1,A\beta_2,\cdots,A\beta_m). \tag{1}$$
+        <p><strong>證明：</strong>把 $A$ 的所有行作為一組，所有列作為一組；把 $B$ 的所有行作為一組，列分成 $m$ 組，每組含 1 列，則</p>
+        $$AB=(A)(\beta_1,\beta_2,\cdots,\beta_m)=(A\beta_1,A\beta_2,\cdots,A\beta_m).\ \blacksquare$$
+        <p><strong>注：</strong>公式 (1) 是非常有用的。看下面的例 2。</p>
+      </div>
+      <div class="box example">
+        <div class="box-title">例 2</div>
+        <p>設 $A_{s\times n}\neq 0$，$B_{n\times m}$ 的列向量組是 $\beta_1,\beta_2,\cdots,\beta_m$，則</p>
+        $$AB=0\iff \beta_1,\beta_2,\cdots,\beta_m\ \text{都是齊次線性方程組}\ AX=0\ \text{的解}.$$
+        <p><strong>證明：</strong>由題設條件</p>
+        $$AB=0\iff (A\beta_1,A\beta_2,\cdots,A\beta_m)=0\iff A\beta_1=0,\ A\beta_2=0,\ \cdots,\ A\beta_m=0$$
+        $$\iff \beta_1,\beta_2,\cdots,\beta_m\ \text{都是齊次線性方程組}\ AX=0\ \text{的解}.\ \blacksquare$$
+        <p>例 2 使得我們可以利用齊次線性方程組的理論去解決矩陣理論中涉及到 $AB=0$ 的一類問題。</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-pingzhu">評註</span> 分塊轉置、分塊對角與分塊上三角 <span class="en">Block transpose, block diagonal, block upper triangular</span></h2>
+      <p>分塊矩陣的轉置不僅要把第 $i$ 行組寫成第 $i$ 列組，而且要把每個子矩陣轉置。例如</p>
+      $$\begin{bmatrix}A_1&A_2\\ A_3&A_4\end{bmatrix}'=\begin{bmatrix}A_1'&A_3'\\ A_2'&A_4'\end{bmatrix}. \tag{2}$$
+      <p>主對角線上的所有子矩陣都是方陣，其餘子矩陣全為 0 的分塊矩陣稱為<strong>分塊對角矩陣</strong> <span class="en">(block diagonal matrix)</span>，它形如</p>
+      $$\begin{bmatrix} A_1&0&0&\cdots&0\\ 0&A_2&0&\cdots&0\\ \vdots&\vdots&\vdots&&\vdots\\ 0&0&0&\cdots&A_t\end{bmatrix},\tag{3}$$
+      <p>其中 $A_1,A_2,\cdots,A_t$ 都是方陣。分塊對角矩陣 (3) 可簡寫成 $\mathrm{diag}\{A_1,A_2,\cdots,A_t\}$。主對角線上方的所有子矩陣都是方陣，而位於主對角線下方的所有子矩陣都為 0 的分塊矩陣稱為<strong>分塊上三角矩陣</strong> <span class="en">(block upper triangular matrix)</span>，它形如</p>
+      $$\begin{bmatrix} A_{11}&A_{12}&\cdots&A_{1s}\\ 0&A_{22}&\cdots&A_{2s}\\ \vdots&\vdots&&\vdots\\ 0&0&\cdots&A_{ss}\end{bmatrix},\tag{4}$$
+      <p>其中 $A_{11},A_{12},\cdots,A_{ss}$ 都是方陣。</p>
+
+      <h2 class="sec">分塊矩陣的初等變換 <span class="en">Elementary block operations</span></h2>
+      <p>下述三種變換稱為<strong>分塊矩陣的初等行變換</strong>：</p>
+      <ul>
+        <li>1° 把一個塊行的左 $P$ 倍（$P$ 是矩陣）加到另一個塊行上，例如
+        $$\begin{bmatrix}A_{11}&A_{12}\\ A_{21}&A_{22}\end{bmatrix}\xrightarrow{\ ②+P\cdot\text{①}\ }\begin{bmatrix}A_{11}&A_{12}\\[2pt] PA_{11}+A_{21}&PA_{12}+A_{22}\end{bmatrix};$$</li>
+        <li>2° 兩個塊行互換位置；</li>
+        <li>3° 用一個可逆矩陣左乘某一塊行。</li>
+      </ul>
+      <p>類似地有<strong>分塊矩陣的初等列變換</strong>，但要注意，這時 1° 型和 3° 型都要<strong>右乘</strong>。分塊單位矩陣（把單位矩陣分塊得到的分塊矩陣）經過一次分塊矩陣的初等行（列）變換得到的矩陣稱為<strong>分塊初等矩陣</strong>。例如</p>
+      $$\begin{bmatrix}I&0\\ P&I\end{bmatrix}\xleftarrow{\ ②+P\cdot①\ }\begin{bmatrix}I&0\\ 0&I\end{bmatrix}.\tag{5}$$
+      <p>我們有</p>
+      $$\begin{bmatrix}I&0\\ P&I\end{bmatrix}\begin{bmatrix}A_{11}&A_{12}\\ A_{21}&A_{22}\end{bmatrix}=\begin{bmatrix}A_{11}&A_{12}\\[2pt] PA_{11}+A_{21}&PA_{12}+A_{22}\end{bmatrix}.\tag{6}$$
+      <p>把 (6) 式與分塊初等行變換比較得出：對一個分塊矩陣 $A$ 作一次 1° 型分塊矩陣的初等行變換，就相當於用一個相應的分塊初等矩陣<strong>左乘</strong> $A$。對於 2° 型、3° 型分塊矩陣的初等行變換也有類似結論。對於分塊矩陣的初等列變換也有類似結論（這時要用相應的分塊初等矩陣<strong>右乘</strong> $A$）。</p>
+      <div class="box example">
+        <div class="box-title">例 3</div>
+        <p>設 $A,B$ 分別是 $s\times n$，$n\times s$ 矩陣，則</p>
+        $$\begin{vmatrix}I_n&B\\ A&I_s\end{vmatrix}=|I_s-AB|=|I_n-BA|. \tag{7}$$
+        <p><strong>證明：</strong>設法把 (7) 式左端變成分塊上三角矩陣的行列式。為此作分塊矩陣的初等行變換：</p>
+        $$\begin{bmatrix}I_n&B\\ A&I_s\end{bmatrix}\xrightarrow{\ ②+(-A)\cdot①\ }\begin{bmatrix}I_n&B\\ 0&I_s-AB\end{bmatrix},$$
+        <p>於是</p>
+        $$\begin{bmatrix}I_n&0\\ -A&I_s\end{bmatrix}\begin{bmatrix}I_n&B\\ A&I_s\end{bmatrix}=\begin{bmatrix}I_n&B\\ 0&I_s-AB\end{bmatrix},$$
+        <p>在等式兩邊取行列式，得</p>
+        $$\begin{vmatrix}I_n&0\\ -A&I_s\end{vmatrix}\begin{vmatrix}I_n&B\\ A&I_s\end{vmatrix}=\begin{vmatrix}I_n&B\\ 0&I_s-AB\end{vmatrix}.$$
+        <p>由此得出 $|I_n||I_s|\begin{vmatrix}I_n&B\\ A&I_s\end{vmatrix}=|I_n||I_s-AB|$，從而 (7) 式成立。$\blacksquare$</p>
+      </div>
+
+      <h2 class="sec" id="ex45">習題 4.5</h2>
+      <div class="exercise">
+        <ol>
+          <li>證明：設 $A,B$ 分別是 $s\times n$，$n\times m$ 矩陣。如果 $AB=0$，則 <span class="en-inline">Prove: if $AB=0$ then</span> $\mathrm{rank}(A)+\mathrm{rank}(B)\leqslant n$。</li>
+          <li>設 $A$ 是 $n$ 階矩陣，且 $A\neq 0$。證明：存在一個 $n\times m$ 非零矩陣 $B$，使 $AB=0$ 的充分必要條件為 $|A|=0$。</li>
+          <li>設 $B$ 為 $n$ 階矩陣，$C$ 為 $n\times m$ 行滿秩矩陣。證明：<span class="en-inline">Prove:</span>
+            <p>（1）如果 $BC=0$，則 $B=0$；（2）如果 $BC=C$，則 $B=I$。</p>
+          </li>
+          <li>證明：如果 $n$ 階矩陣 $A$ 滿足 $A^2=I$（此時稱 $A$ 是<strong>對合矩陣</strong> <span class="en">(involutory matrix)</span>），則 <span class="en-inline">Prove:</span> $\mathrm{rank}(I+A)+\mathrm{rank}(I-A)=n$。</li>
+          <li>證明：如果 $n$ 階矩陣 $A$ 滿足 $A^2=A$（此時稱 $A$ 是<strong>冪等矩陣</strong> <span class="en">(idempotent matrix)</span>），則 <span class="en-inline">Prove:</span> $\mathrm{rank}(A)+\mathrm{rank}(I-A)=n$。</li>
+          <li>設 $A$ 是實數域上的 $s\times n$ 矩陣，$\beta$ 是 $\mathbb{R}^s$ 的任意一個列向量。證明：$n$ 元線性方程組 <span class="en-inline">Prove: the system</span> $A'AX=A'\beta$ <span class="en-inline">一定是有解的</span> <span class="en-inline">is always solvable.</span></li>
+          <li>設 $A$ 是一個 $n$ 階方陣，且 $\mathrm{rank}(A)=1$。證明：<span class="en-inline">Prove:</span>
+            <p>（1）$A$ 能表示成一個列向量與一個行向量的乘積；</p>
+            <p>（2）$A^2=kA$，其中 $k$ 是某個數。</p>
+          </li>
+          <li>設 $A$ 是 $n$ 階矩陣（$n\geqslant 2$），證明：$|A^*|=|A|^{n-1}$。</li>
+          <li>設 $A$ 是 $n$ 階矩陣（$n\geqslant 2$），證明：<span class="en-inline">Prove:</span>
+            $$\mathrm{rank}(A^*)=\begin{cases}n, & \text{當 }\mathrm{rank}(A)=n,\\ 1, & \text{當 }\mathrm{rank}(A)=n-1,\\ 0, & \text{當 }\mathrm{rank}(A)<n-1.\end{cases}$$
+          </li>
+          <li>證明：分塊對角矩陣 $A=\mathrm{diag}\{A_1,A_2,\cdots,A_t\}$ 可逆的充分必要條件是它的主對角線上每個子矩陣 $A_i$ 可逆，並且當 $A$ 可逆時，有 <span class="en-inline">Prove: the block diagonal matrix is invertible iff each diagonal block is; then</span> $A^{-1}=\mathrm{diag}\{A_1^{-1},A_2^{-1},\cdots,A_t^{-1}\}$。</li>
+          <li>設 $A=\begin{bmatrix}A_{11}&A_{12}\\ 0&A_{22}\end{bmatrix}$，其中 $A_{11},A_{22}$ 分別為 $r$ 階，$s$ 階方陣。證明：$A$ 可逆當且僅當 $A_{11}$ 與 $A_{22}$ 都可逆，並且當 $A$ 可逆時，有 <span class="en-inline">Prove: $A$ is invertible iff $A_{11}$ and $A_{22}$ are; then</span>
+            $$A^{-1}=\begin{bmatrix}A_{11}^{-1}&-A_{11}^{-1}A_{12}A_{22}^{-1\\ 0&A_{22}^{-1}\end{bmatrix}.$$
+          </li>
+          <li>設 $B=\begin{bmatrix}0&B_1\\ B_2&0\end{bmatrix}$，其中 $B_1,B_2$ 分別為 $r$ 階，$s$ 階方陣，證明：$B$ 可逆當且僅當 $B_1,B_2$ 都可逆，並且當 $B$ 可逆時，有 <span class="en-inline">Prove: $B$ is invertible iff $B_1$ and $B_2$ are; then</span> $B^{-1}=\begin{bmatrix}0&B_2^{-1\\ B_1^{-1}&0\end{bmatrix}$。</li>
+          <li>設 $A,B$ 分別是 $s\times n$，$n\times s$ 矩陣，證明：<span class="en-inline">Prove:</span> $\begin{vmatrix}I_n&B\\ A&I_s\end{vmatrix}=|I_n-BA|$。</li>
+          <li>設 $A,B$ 分別是 $s\times n$，$n\times s$ 矩陣，證明：<span class="en-inline">Prove:</span> $|I_s-AB|=|I_n-BA|$。</li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch4-s4.html"><span class="dir">上一頁 previous</span>§4 可逆矩陣</a>
+        <a href="ch4-s6.html"><span class="dir">下一頁 next</span>§6 正交矩陣</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>

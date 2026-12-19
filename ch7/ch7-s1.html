@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>§1 線性空間的結構 — 簡明線性代數</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">簡明線性代數</span>
+  <span class="brand-en">Concise Linear Algebra · 丘維聲 編著</span>
+  <nav>
+    <a href="../index.html">目錄</a>
+    <a href="ch7.html">第七章</a>
+    <a href="ch7-s1.html">§1</a>
+    <a href="ch7-s2.html">§2</a>
+    <a href="ch7-s3.html">§3</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>§1 線性空間的結構</h2>
+    <div class="crumb">Structure of linear spaces</div>
+    <ul>
+      <li><a href="ch7.html">章導讀 Chapter opening</a></li>
+      <li class="current"><a href="ch7-s1.html">§1 線性空間的結構</a></li>
+      <li><a href="#ex71">習題 7.1 Exercises</a></li>
+      <li><a href="ch7-s2.html">§2 子空間的交與和·直和</a></li>
+      <li><a href="ch7-glossary.html">術語中英對照 Glossary</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="content">
+      <h1 class="page-title">§1 線性空間的結構</h1>
+      <p class="page-subtitle">Structure of linear spaces <span class="en">（書頁 217–228）</span></p>
+
+      <h2 class="sec"><span class="tag tag-guancha">觀察</span> 三個例子的共同點 <span class="en">Observation</span></h2>
+      <p>前面講的幾何空間中的向量、$n$ 維向量、矩陣三個例子有共同之處：一個集合，一個數域，兩種運算（加法與數量乘法），8 條運算法則。由此抽象出<strong>線性空間</strong> <span class="en">(linear space)</span> 的概念。</p>
+      <p>為了把運算這個概念精確化，我們先簡單介紹<strong>映射</strong> <span class="en">(mapping)</span> 的概念：設 $S$ 和 $S'$ 是兩個集合，如果存在一個法則 $f$，使得 $S$ 中每一個元素 $a$，都有 $S'$ 中惟一確定的元素 $b$ 與它對應，則稱 $f$ 是 $S$ 到 $S'$ 的一個映射，記作</p>
+      <div class="eqno">$$f:S\to S',\qquad a\mapsto b,$$<span class="no"></span></div>
+      <p>其中 $b$ 稱為 $a$ 在 $f$ 下的<strong>像</strong> <span class="en">(image)</span>，$a$ 稱為 $b$ 在 $f$ 下的一個<strong>原像</strong> <span class="en">(preimage)</span>。設 $V$ 是一個非空集合，令</p>
+      <div class="eqno">$$V\times V\overset{\mathrm{def}}{=}\{(\alpha,\beta)\mid\alpha,\beta\in V\},$$<span class="no"></span></div>
+      <p>集合 $V\times V$ 到 $V$ 的一個映射稱為 $V$ 上的一個<strong>代數運算</strong> <span class="en">(algebraic operation)</span>。</p>
+
+      <div class="box definition">
+        <h3>定義 1 <span class="en">Definition 1</span></h3>
+        <p>設 $V$ 是一個非空集合，$K$ 是一個數域。在 $V$ 上定義了一種代數運算：$(\alpha,\beta)\mapsto\gamma$，叫做<strong>加法</strong> <span class="en">(addition)</span>，把 $\gamma$ 稱為 $\alpha$ 與 $\beta$ 的<strong>和</strong>，記作 $\gamma=\alpha+\beta$。在 $K$ 與 $V$ 之間定義了一種運算，即 $K\times V$ 到 $V$ 的一個映射：$(k,\alpha)\mapsto\delta$，叫做<strong>數量乘法</strong> <span class="en">(scalar multiplication)</span>，把 $\delta$ 稱為 $k$ 與 $\alpha$ 的數量乘積，記作 $\delta=k\alpha$。如果加法和數量乘法滿足下述 <strong>8 條運算法則</strong>：對任意的 $\alpha,\beta,\gamma\in V$，任意的 $k,l\in K$，有</p>
+        <div class="eqno">$$1^\circ\ \alpha+\beta=\beta+\alpha\ \text{（加法交換律）};\qquad 2^\circ\ (\alpha+\beta)+\gamma=\alpha+(\beta+\gamma)\ \text{（加法結合律）};$$<span class="no"></span></div>
+        <div class="eqno">$$3^\circ\ V\text{ 中有一個元素，記作 }0\text{，使得 }\alpha+0=\alpha,\ \forall\,\alpha\in V\ \text{（零元素）};$$<span class="no"></span></div>
+        <div class="eqno">$$4^\circ\ \text{對於 }\alpha\in V\text{，存在 }\beta\in V\text{，使得 }\alpha+\beta=0\ \text{（負元素）};$$<span class="no"></span></div>
+        <div class="eqno">$$5^\circ\ 1\alpha=\alpha;\qquad 6^\circ\ (kl)\alpha=k(l\alpha);\qquad 7^\circ\ (k+l)\alpha=k\alpha+l\alpha;\qquad 8^\circ\ k(\alpha+\beta)=k\alpha+k\beta,$$<span class="no"></span></div>
+        <p>則稱 $V$ 是數域 $K$ 上的一個<strong>線性空間</strong> <span class="en">(linear space)</span>。</p>
+      </div>
+      <p>借助幾何語言，把線性空間的元素稱為<strong>向量</strong> <span class="en">(vector)</span>，線性空間又可稱為<strong>向量空間</strong> <span class="en">(vector space)</span>。數域 $K$ 上線性空間 $V$ 的加法與數量乘法運算統稱為<strong>線性運算</strong> <span class="en">(linear operations)</span>。</p>
+
+      <h2 class="sec"><span class="tag tag-chouxiang">例子</span> 線性空間的例子 <span class="en">Examples</span></h2>
+      <p>幾何空間中以原點為起點的所有向量組成的集合，對於向量的加法與數量乘法運算，成為實數域 $\boldsymbol{R}$ 上的一個線性空間。數域 $K$ 上所有 $n$ 元有序數組組成的集合 $K^n$，是 $K$ 上的線性空間（第三章的 $n$ 維向量空間）。數域 $K$ 上所有 $s\times n$ 矩陣組成的集合，記作 $M_{s\times n}(K)$，也是一個線性空間。</p>
+      <div class="box example">
+        <h3>例 1–5 <span class="en">Examples 1–5</span></h3>
+        <p><strong>例 1：</strong>設 $X$ 為實數域 $\boldsymbol{R}$ 的任一非空子集，定義域為 $X$ 的所有實值函數組成的集合記作 $\boldsymbol{R}^X$，它對於函數的加法，以及實數與函數的數量乘法，成為 $\boldsymbol{R}$ 上的一個線性空間。</p>
+        <p><strong>例 2：</strong>設 $X$ 為任意一個非空集合，$K$ 是一個數域，從 $X$ 到 $K$ 的每一個映射稱為 $X$ 上的一個 <strong>$K$ 值函數</strong> <span class="en">($K$-valued function)</span>。$X$ 上的所有 $K$ 值函數組成的集合記作 $K^X$。規定 $(f+g)(x)\overset{\mathrm{def}}{=}f(x)+g(x)$，$(kf)(x)\overset{\mathrm{def}}{=}k(f(x))$。容易驗證它們滿足 8 條運算法則，因此 $K^X$ 是 $K$ 上的一個線性空間。$K^X$ 的零元素是零函數，記作 $0$，即 $0(x)=0,\ \forall x\in X$。</p>
+        <p><strong>例 3：</strong>數域 $K$ 上所有<strong>一元多項式</strong> <span class="en">(polynomials)</span>組成的集合記作 $K[x]$，它對於多項式的加法，以及 $K$ 中元素與多項式的數量乘法，成為 $K$ 上的一個線性空間。</p>
+        <p><strong>例 4：</strong>複數域 $\boldsymbol{C}$ 可以看成是實數域 $\boldsymbol{R}$ 上的一個線性空間，其加法是復數的加法，其數量乘法是實數 $a$ 與復數 $z$ 相乘。</p>
+        <p><strong>例 5：</strong>數域 $K$ 可以看成是自身上的線性空間，其加法就是 $K$ 中的加法，數量乘法就是 $K$ 中的乘法。</p>
+      </div>
+      <p>上述例子表明，線性空間這一數學模型適用性很廣。從现在開始，我們從線性空間的定義出發，作邏輯推理，深入揭示線性空間的性質和結構，它們對於所有具體的線性空間都成立。</p>
+
+      <h2 class="sec"><span class="tag tag-fenxi">分析</span> 基本性質 <span class="en">Basic properties</span></h2>
+      <p>設 $V$ 是數域 $K$ 上的任一線性空間。</p>
+      <div class="box pingzhu">
+        <p><strong>1. $V$ 中零元素是惟一的。</strong> 證明 假設 $0_1,0_2$ 是 $V$ 中兩個零元素，則</p>
+        <div class="eqno">$$0_1+0_2=0_1,\qquad 0_1+0_2=0_2+0_1=0_2,$$<span class="no"></span></div>
+        <p>因此 $0_1=0_2$。$\blacksquare$</p>
+        <p><strong>2. $V$ 中每個元素 $\alpha$ 的負元素是惟一的。</strong> 證明 假設 $\beta_1,\beta_2$ 都是 $\alpha$ 的負元素，則</p>
+        <div class="eqno">$$(\beta_1+\alpha)+\beta_2=(\alpha+\beta_1)+\beta_2=0+\beta_2=\beta_2+0=\beta_2,$$<span class="no"></span></div>
+        <div class="eqno">$$\beta_1+(\alpha+\beta_2)=\beta_1+0=\beta_1.$$<span class="no"></span></div>
+        <p>根據加法結合律，得 $\beta_1=\beta_2$。$\blacksquare$ 今後把 $\alpha$ 的惟一的負元素記作 $-\alpha$。利用負元素，可以在 $V$ 中定義<strong>減法</strong> <span class="en">(subtraction)</span>：對於 $\alpha,\beta\in V$，</p>
+        <div class="eqno">$$\alpha-\beta\overset{\mathrm{def}}{=}\alpha+(-\beta).$$<span class="no"></span></div>
+        <p><strong>3. $0\alpha=0$，$\forall\,\alpha\in V$。</strong> 證明 $0\alpha+\alpha=0\alpha+1\alpha=(0+1)\alpha=1\alpha=\alpha$。上式兩邊加上 $(-\alpha)$，並用加法結合律與 $4^\circ,3^\circ$，得 $0\alpha=0$。$\blacksquare$</p>
+        <p><strong>4. $k0=0$，$\forall\,k\in K$。</strong> 證明 $k0+k0=k(0+0)=k0$。兩邊加上 $-k0$，得 $k0=0$。$\blacksquare$</p>
+        <p><strong>5. 如果 $k\alpha=0$，那麼 $k=0$ 或 $\alpha=0$。</strong> 證明 假設 $k\neq 0$，則</p>
+        <div class="eqno">$$\alpha=1\alpha=(k^{-1}k)\alpha=k^{-1}(k\alpha)=k^{-1}0=0.\qquad\blacksquare$$<span class="no"></span></div>
+        <p><strong>6. $(-1)\alpha=-\alpha$，$\forall\,\alpha\in V$。</strong> 證明 $\alpha+(-1)\alpha=1\alpha+(-1)\alpha=[1+(-1)]\alpha=0\alpha=0$。從 $\alpha$ 的負元素的惟一性，得 $(-1)\alpha=-\alpha$。$\blacksquare$</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-dingyi">定義</span> 線性組合、線性相關 <span class="en">Linear combinations &amp; dependence</span></h2>
+      <p>設 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 是 $V$ 中一個向量組，任給 $K$ 中一組數 $k_1,k_2,\cdots,k_s$，向量</p>
+      <div class="eqno">$$k_1\alpha_1+k_2\alpha_2+\cdots+k_s\alpha_s$$<span class="no"></span></div>
+      <p>稱為 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 的一個<strong>線性組合</strong> <span class="en">(linear combination)</span>，其中 $k_1,k_2,\cdots,k_s$ 稱為<strong>係數</strong> <span class="en">(coefficients)</span>。</p>
+      <p>對於 $\beta\in V$，如果有 $K$ 中一組數 $c_1,c_2,\cdots,c_s$，使得</p>
+      <div class="eqno">$$\beta=c_1\alpha_1+c_2\alpha_2+\cdots+c_s\alpha_s,$$<span class="no"></span></div>
+      <p>則稱 $\beta$ 可以由 $\alpha_1,\alpha_2,\cdots,\alpha_s$ <strong>線性表出</strong> <span class="en">(linearly expressed)</span>。</p>
+      <div class="box definition">
+        <h3>定義 2 <span class="en">Definition 2</span></h3>
+        <p>$V$ 中向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s\ (s\geqslant 1)$ 稱為是<strong>線性相關的</strong> <span class="en">(linearly dependent)</span>，如果有 $K$ 中不全為零的數 $k_1,k_2,\cdots,k_s$，使得</p>
+        <div class="eqno">$$k_1\alpha_1+k_2\alpha_2+\cdots+k_s\alpha_s=0.\tag{1}$$<span class="no">(1)</span></div>
+        <p>否則，向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 稱為是<strong>線性無關的</strong> <span class="en">(linearly independent)</span>。即如果從</p>
+        <div class="eqno">$$k_1\alpha_1+k_2\alpha_2+\cdots+k_s\alpha_s=0$$<span class="no"></span></div>
+        <p>可以推出 $k_1=k_2=\cdots=k_s=0$，則稱向量組線性無關。我們把對應於 $s=0$ 的空向量組定義成線性無關的，這可以為今後的討論帶來方便。</p>
+      </div>
+      <p>$V$ 的非空有限子集 $W$ 稱為是線性相關（線性無關）的，如果對於 $W$ 中元素的一種編號（從而每一種編號）所得的向量組是線性相關（線性無關）的。</p>
+      <div class="box definition">
+        <h3>定義 3 <span class="en">Definition 3</span></h3>
+        <p>設 $W$ 是 $V$ 的任一无限子集，如果 $W$ 有一個有限子集是線性相關的，則稱 $W$ 是<strong>線性相關的</strong>；如果 $W$ 的任何有限子集都是線性無關的，則稱 $W$ 是<strong>線性無關的</strong>。</p>
+      </div>
+      <p><strong>例 6</strong> 單個向量 $\alpha$ 線性相關 $\iff\alpha=0$。<strong>例 7</strong> 包含零向量的向量組一定線性相關。</p>
+      <p>與第三章 §2 的方法類似，我們可以證明下述結論：</p>
+      <div class="box theorem">
+        <h3>命題 1 <span class="en">Proposition 1</span></h3>
+        <p><strong>元素個數大於或等於 2 的向量組 $W$ 線性相關當且僅當 $W$ 中至少有一個向量可以由其餘向量中的有限個線性表出。</strong></p>
+      </div>
+      <div class="box theorem">
+        <h3>命題 2 <span class="en">Proposition 2</span></h3>
+        <p><strong>設向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 線性無關，則向量 $\beta$ 可以由 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 線性表出的充分必要條件是 $\alpha_1,\alpha_2,\cdots,\alpha_s,\beta$ 線性相關。</strong></p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-dingyi">定義</span> 向量組的等價・秩 <span class="en">Equivalence &amp; rank</span></h2>
+      <div class="box definition">
+        <h3>定義 4 <span class="en">Definition 4</span></h3>
+        <p>設 $W_1,W_2$ 都是 $V$ 的非空子集，如果 $W_1$ 中每一個向量都可以由 $W_2$ 中有限多個向量線性表出，則稱 $W_1$ 可以由 $W_2$ 線性表出。如果 $W_1$ 與 $W_2$ 可以互相線性表出，則稱 $W_1$ 與 $W_2$ 是<strong>等價的</strong> <span class="en">(equivalent)</span>。</p>
+      </div>
+      <p>容易證明，線性表出有傳遞性，從而 $V$ 中向量組的等價具有傳遞性。顯然，向量組的等價有反身性和對稱性。</p>
+      <div class="box theorem">
+        <h3>引理 1 <span class="en">Lemma 1</span></h3>
+        <p><strong>設向量組 $\beta_1,\beta_2,\cdots,\beta_r$ 可以由向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 線性表出。如果 $r>s$，那麼向量組 $\beta_1,\beta_2,\cdots,\beta_r$ 線性相關。</strong></p>
+      </div>
+      <div class="box theorem">
+        <h3>推論 3 <span class="en">Corollary 3</span></h3>
+        <p><strong>設向量組 $\beta_1,\cdots,\beta_r$ 可以由向量組 $\alpha_1,\cdots,\alpha_s$ 線性表出。如果 $\beta_1,\cdots,\beta_r$ 線性無關，則 $r\leqslant s$。</strong></p>
+      </div>
+      <div class="box theorem">
+        <h3>推論 4 <span class="en">Corollary 4</span></h3>
+        <p><strong>等價的線性無關的向量組所含向量的個數相等。</strong></p>
+      </div>
+      <div class="box definition">
+        <h3>定義 5 <span class="en">Definition 5</span></h3>
+        <p>向量組（集）的一個部分組（子集）稱為一個<strong>極大線性無關組（集）</strong> <span class="en">(maximal linearly independent subset)</span>，如果這個部分組（子集）本身是線性無關的，但是從這個向量組（集）的其餘向量（如果還有的話）中任取一個添進去，得到的新的部分組（子集）都線性相關。</p>
+      </div>
+      <div class="box theorem">
+        <h3>推論 5・6 <span class="en">Corollaries 5–6</span></h3>
+        <p><strong>向量組（集）與它的極大線性無關組（集）等價。從而向量組的任意兩個極大線性無關組所含向量的個數相等。</strong></p>
+      </div>
+      <div class="box definition">
+        <h3>定義 6 <span class="en">Definition 6</span></h3>
+        <p>向量組的一個極大線性無關組所含向量的個數稱為這個<strong>向量組的秩</strong> <span class="en">(rank of a vector system)</span>。全由零向量組成的向量組的秩為零。向量組 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 的秩記作 $\mathrm{rank}\{\alpha_1,\alpha_2,\cdots,\alpha_s\}$。</p>
+      </div>
+      <div class="box theorem">
+        <h3>命題 7・8 <span class="en">Propositions 7–8</span></h3>
+        <p><strong>向量組線性無關的充分必要條件是它的秩等於它所含向量的個數。如果向量組（Ⅰ）可以由向量組（Ⅱ）線性表出，則（Ⅰ）的秩 $\leqslant$（Ⅱ）的秩。</strong></p>
+      </div>
+      <div class="box theorem">
+        <h3>推論 9 <span class="en">Corollary 9</span></h3>
+        <p><strong>等價的向量組有相同的秩。</strong></p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-dingli">論證</span> 基與維數 <span class="en">Basis and dimension</span></h2>
+      <p>幾何空間的結構被它的一個基（3 個不共面的向量）決定。數域 $K$ 上 $n$ 元齊次線性方程組的解空間的結構被它的一個基（一個基礎解系）決定。數域 $K$ 上 $n$ 維向量空間 $K^n$ 的任一非零子空間 $U$ 的結構被 $U$ 的一個基決定。由這些受到啟發，猜想數域 $K$ 上任一線性空間 $V$ 也有基，且 $V$ 的結構由它的一個基決定。</p>
+      <div class="box definition">
+        <h3>定義 7 <span class="en">Definition 7</span></h3>
+        <p>$V$ 中的向量集 $S$ 如果滿足下述兩個條件：</p>
+        <p>$1^\circ$ 向量集 $S$ 是線性無關的；$2^\circ$ $V$ 中每一個向量可以由 $S$ 中有限多個向量線性表出，</p>
+        <p>則稱 $S$ 是 $V$ 的一個<strong>基</strong> <span class="en">(basis)</span>。只含有零向量的線性空間的基為空集。可以證明：數域 $K$ 上任一線性空間 $V$ 都有基。</p>
+      </div>
+      <div class="box example">
+        <h3>例 8 <span class="en">Example 8</span></h3>
+        <p>數域 $K$ 上所有 $s\times n$ 矩陣形成的線性空間 $M_{s\times n}(K)$ 中，所有<strong>基本矩陣</strong> <span class="en">(matrix units)</span>組成的子集</p>
+        <div class="eqno">$$\{E_{11},E_{12},\cdots,E_{1n},\cdots,E_{s1},E_{s2},\cdots,E_{sn}\}$$<span class="no"></span></div>
+        <p>是 $M_{s\times n}(K)$ 的一個基。</p>
+        <p><strong>證明：</strong>每個 $s\times n$ 矩陣 $A=(a_{ij})$ 可以表示成</p>
+        <div class="eqno">$$A=\sum_{i=1}^{s}\sum_{j=1}^{n}a_{ij}E_{ij}.$$<span class="no"></span></div>
+        <p>假如 $\sum_{i=1}^{s}\sum_{j=1}^{n}k_{ij}E_{ij}=0$，則矩陣 $(k_{ij})$ 是零矩陣，從而 $k_{ij}=0$，$1\leqslant i\leqslant s$，$1\leqslant j\leqslant n$。因此該子集線性無關，從而它是 $M_{s\times n}(K)$ 的一個基。$\blacksquare$</p>
+      </div>
+      <div class="box example">
+        <h3>例 9 <span class="en">Example 9</span></h3>
+        <p>數域 $K$ 上所有<strong>一元多项式</strong>形成的線性空間 $K[x]$ 中，子集</p>
+        <div class="eqno">$$S=\{1,x,x^2,\cdots,x^n,\cdots\}$$<span class="no"></span></div>
+        <p>是 $K[x]$ 的一個基。</p>
+        <p><strong>證明：</strong>$K$ 上每一個一元多项式 $f(x)$ 可以寫成 $f(x)=a_0+a_1x+\cdots+a_nx^n$。任取 $S$ 的一個有限子集 $\{x^{i_1},x^{i_2},\cdots,x^{i_m}\}$。假設</p>
+        <div class="eqno">$$k_1x^{i_1}+k_2x^{i_2}+\cdots+k_mx^{i_m}=0,$$<span class="no"></span></div>
+        <p>則据一元多项式的定義得，$k_1=k_2=\cdots=k_m=0$，從而這個子集線性無關，因此 $S$ 線性無關，於是 $S$ 是 $K[x]$ 的一個基。$\blacksquare$</p>
+      </div>
+      <div class="box definition">
+        <h3>定義 8 <span class="en">Definition 8</span></h3>
+        <p>$V$ 稱為<strong>有限維的</strong> <span class="en">(finite-dimensional)</span>，如果 $V$ 有一個基包含有限多個向量；否則，$V$ 稱為<strong>無限維的</strong> <span class="en">(infinite-dimensional)</span>。</p>
+      </div>
+      <p>例 8 中的 $M_{s\times n}(K)$ 是有限維的，例 9 中的 $K[x]$ 是無限維的（容易看出，$K[x]$ 不可能有一個基是包含有限多個元素）。</p>
+      <div class="box theorem">
+        <h3>定理 10 <span class="en">Theorem 10</span></h3>
+        <p><strong>如果 $V$ 是有限維的，則 $V$ 的任意兩個基所含向量的個數相等。</strong> <span class="en">Any two bases of a finite-dimensional space have the same number of vectors.</span></p>
+      </div>
+      <p><strong>證明：</strong>由定義 8 知，$V$ 有一個基包含有限多個向量：$\alpha_1,\alpha_2,\cdots,\alpha_n$。設向量組 $S$ 是 $V$ 的另一個基。假如 $S$ 包含的向量個數多於 $n$ 個，則 $S$ 中可取出 $n+1$ 個向量：$\beta_1,\beta_2,\cdots,\beta_{n+1}$。它們可以由 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 線性表出。據引理 1 得，$\beta_1,\beta_2,\cdots,\beta_{n+1}$ 線性相關。這與 $S$ 線性無關矛盾，因此 $|S|\leqslant n$。設 $S=\{\beta_1,\beta_2,\cdots,\beta_m\}$。據推論 4 得，$m=n$。$\blacksquare$</p>
+      <div class="box definition">
+        <h3>定義 9 <span class="en">Definition 9</span></h3>
+        <p>設 $V$ 是有限維的，則 $V$ 的一個基所含向量的個數稱為 $V$ 的<strong>維數</strong> <span class="en">(dimension)</span>，記作 $\dim_K V$，簡記作 $\dim V$。只含零向量的線性空間的維數為 0。由例 8 知道，$\dim M_{s\times n}(K)=sn$。維數對於研究有限維線性空間的結構起著重要的作用。</p>
+      </div>
+      <div class="box theorem">
+        <h3>命題 11・12 <span class="en">Propositions 11–12</span></h3>
+        <p><strong>如果 $\dim V=n$，則 $V$ 中任意 $n+1$ 個向量都線性相關。從而：如果 $\dim V=n$，則 $V$ 中任意 $n$ 個線性無關的向量都是 $V$ 的一個基。</strong></p>
+      </div>
+      <p><strong>命題 12 證明：</strong>在 $V$ 中任取 $n$ 個線性無關的向量 $\alpha_1,\alpha_2,\cdots,\alpha_n$。對於任意 $\beta\in V$，據命題 11 得，$\alpha_1,\alpha_2,\cdots,\alpha_n,\beta$ 線性相關。從而據命題 2 得，$\beta$ 可以由 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 線性表出。因此 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 是 $V$ 的一個基。$\blacksquare$</p>
+      <div class="box theorem">
+        <h3>命題 13 <span class="en">Proposition 13</span></h3>
+        <p><strong>設 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 是 $V$ 的一個基，則 $V$ 中每一個向量 $\alpha$ 可以惟一地表成 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 的線性組合。</strong> 我們把這個 $n$ 元有序數組 $(a_1,a_2,\cdots,a_n)$ 稱為 $\alpha$ 在基 $\alpha_1,\cdots,\alpha_n$ 下的<strong>坐標</strong> <span class="en">(coordinates)</span>。通常把向量 $\alpha$ 的坐標寫成列向量形式。</p>
+      </div>
+
+      <h2 class="sec"><span class="tag tag-sikao">思考</span> 坐標變換・過渡矩陣 <span class="en">Change of coordinates</span></h2>
+      <p>$n$ 維線性空間 $V$ 中給定兩個基，$V$ 中每一個向量分別在這兩個基下的坐標有什麼關係？</p>
+      <p>設 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 與 $\beta_1,\beta_2,\cdots,\beta_n$ 是 $V$ 的兩個基。$V$ 中向量 $\alpha$ 這兩下的坐標分別為</p>
+      <div class="eqno">$$X=(x_1,x_2,\cdots,x_n)',\qquad Y=(y_1,y_2,\cdots,y_n)'.$$<span class="no"></span></div>
+      <p>由於 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 是 $V$ 的一個基，因此有</p>
+      <div class="eqno">$$\begin{cases}\beta_1=a_{11}\alpha_1+a_{21}\alpha_2+\cdots+a_{n1}\alpha_n,\\ \beta_2=a_{12}\alpha_1+a_{22}\alpha_2+\cdots+a_{n2}\alpha_n,\\ \qquad\qquad\cdots\\ \beta_n=a_{1n}\alpha_1+a_{2n}\alpha_2+\cdots+a_{nn}\alpha_n.\end{cases}\tag{2}$$<span class="no">(2)</span></div>
+      <p>為了使推導過程簡潔，我們引進一種形式寫法：</p>
+      <div class="eqno">$$x_1\alpha_1+x_2\alpha_2+\cdots+x_n\alpha_n\overset{\mathrm{def}}{=}(\alpha_1,\alpha_2,\cdots,\alpha_n)\begin{bmatrix}x_1\\ x_2\\ \vdots\\ x_n\end{bmatrix}.\tag{3}$$<span class="no">(3)</span></div>
+      <p>進而可以把 (2) 式寫成</p>
+      <div class="eqno">$$(\beta_1,\beta_2,\cdots,\beta_n)=(\alpha_1,\alpha_2,\cdots,\alpha_n)\begin{bmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ a_{21}&a_{22}&\cdots&a_{2n}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{bmatrix}.\tag{4}$$<span class="no">(4)</span></div>
+      <p>我們把 (4) 式右端的 $n$ 級矩陣記作 $A$，稱它是基 $\alpha_1,\cdots,\alpha_n$ 到基 $\beta_1,\cdots,\beta_n$ 的<strong>過渡矩陣</strong> <span class="en">(transition matrix)</span>。於是 (4) 式可寫成</p>
+      <div class="eqno">$$(\beta_1,\beta_2,\cdots,\beta_n)=(\alpha_1,\alpha_2,\cdots,\alpha_n)A.\tag{5}$$<span class="no">(5)</span></div>
+      <p>形式寫法是模仿矩陣乘法的定義，因此類似於矩陣乘法的結合律、左（右）分配律、乘法與數量乘法的關係的證明方法，可以證明形式寫法滿足以下規則：設 $\alpha_1,\cdots,\alpha_n$ 與 $\beta_1,\cdots,\beta_n$ 是 $V$ 中兩個向量組，$A,B$ 是 $K$ 上兩個 $n$ 級矩陣，$k\in K$，則</p>
+      <div class="eqno">$$[(\alpha_1,\cdots,\alpha_n)A]B=(\alpha_1,\cdots,\alpha_n)(AB),\qquad (\alpha_1,\cdots,\alpha_n)A+(\alpha_1,\cdots,\alpha_n)B=(\alpha_1,\cdots,\alpha_n)(A+B),$$<span class="no"></span></div>
+      <div class="eqno">$$(\alpha_1,\cdots,\alpha_n)A+(\beta_1,\cdots,\beta_n)A=(\alpha_1+\beta_1,\alpha_2+\beta_2,\cdots,\alpha_n+\beta_n)A,\qquad [k(\alpha_1,\cdots,\alpha_n)]A=k[(\alpha_1,\cdots,\alpha_n)A],$$<span class="no"></span></div>
+      <div class="box theorem">
+        <h3>命題 14 <span class="en">Proposition 14</span></h3>
+        <p><strong>設 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 是 $V$ 的一個基，且 $(\beta_1,\beta_2,\cdots,\beta_n)=(\alpha_1,\alpha_2,\cdots,\alpha_n)A$，則 $\beta_1,\beta_2,\cdots,\beta_n$ 是 $V$ 的一個基當且僅當 $A$ 是可逆矩陣。</strong></p>
+      </div>
+      <p><strong>證明：</strong>由於 $\alpha_1,\cdots,\alpha_n$ 線性無關，並且有</p>
+      <div class="eqno">$$k_1\beta_1+k_2\beta_2+\cdots+k_n\beta_n=(\beta_1,\cdots,\beta_n)\begin{bmatrix}k_1\\ \vdots\\ k_n\end{bmatrix}=(\alpha_1,\cdots,\alpha_n)A\begin{bmatrix}k_1\\ \vdots\\ k_n\end{bmatrix},$$<span class="no"></span></div>
+      <p>因此</p>
+      <div class="eqno">\begin{align*}\beta_1,\cdots,\beta_n\text{ 是基}\iff&\ \beta_1,\cdots,\beta_n\text{ 線性無關}\\ \iff&\ \text{從 }k_1\beta_1+\cdots+k_n\beta_n=0\text{ 可推出 }k_1=\cdots=k_n=0\\ \iff&\ \text{從 }(\alpha_1,\cdots,\alpha_n)A Z=0\text{ 可推出 }Z=0\iff\text{從 }AZ=0\text{ 可推出 }Z=0\\ \iff&\ \text{齊次線性方程組 }AZ=0\text{ 只有零解}\iff |A|\neq 0\iff A\text{ 是可逆矩陣。}\qquad\blacksquare\end{align*}</div>
+      <p>命題 14 必要性表明：基 $\alpha_1,\cdots,\alpha_n$ 到基 $\beta_1,\cdots,\beta_n$ 的過渡矩陣 $A$ 是可逆矩陣。</p>
+      <p>現在可以給出向量 $\alpha$ 分別在基 $\alpha_1,\cdots,\alpha_n$ 與基 $\beta_1,\cdots,\beta_n$ 下的坐標 $X,Y$ 之間的關係：由於</p>
+      <div class="eqno">$$\alpha=(\alpha_1,\cdots,\alpha_n)X,\qquad \alpha=(\beta_1,\cdots,\beta_n)Y,$$<span class="no"></span></div>
+      <p>並且基 $\alpha_1,\cdots,\alpha_n$ 到基 $\beta_1,\cdots,\beta_n$ 的過渡矩陣是 $A$，因此</p>
+      <div class="eqno">$$(\alpha_1,\cdots,\alpha_n)X=(\beta_1,\cdots,\beta_n)Y=(\alpha_1,\cdots,\alpha_n)AY.$$<span class="no"></span></div>
+      <p>由於同一個向量由基 $\alpha_1,\cdots,\alpha_n$ 線性表出的方式惟一，從上式得</p>
+      <div class="eqno">$$X=AY.\tag{12}$$<span class="no">(12)</span></div>
+      <p>從 (12) 式得</p>
+      <div class="eqno">$$Y=A^{-1}X.\tag{13}$$<span class="no">(13)</span></div>
+
+      <h2 class="sec" id="ex71">習題 7.1</h2>
+      <div class="exercise">
+        <ol>
+          <li>判斷下述集合對於所指的運算是否形成實數域 $\boldsymbol{R}$ 上的線性空間：<br><span class="en-inline">Determine whether each set forms a real linear space.</span><br>
+            (1) $\boldsymbol{R}[x]$ 中所有 2 次多项式組成的集合，對於多项式的加法與數量乘法；(2) 所有正實數組成的集合 $\boldsymbol{R}^+$，加法與數量乘法分別定義為 $a\oplus b=ab,\ \forall a,b\in\boldsymbol{R}^+$，$k\odot a=a^k,\ \forall a\in\boldsymbol{R}^+,\ k\in\boldsymbol{R}$；(3) 區間 $[a,b]$ 上的所有連續函數組成的集合，記作 $C[a,b]$，對於函數的加法與數量乘法。</li>
+          <li>判斷實數域 $\boldsymbol{R}$ 上的線性空間 $\boldsymbol{R}^{\boldsymbol{R}}$ 中的下列函數組是否線性無關：<br><span class="en-inline">Determine whether each function system is linearly independent.</span><br>
+            (1) $1,\cos^2 x,\cos 2x$；(2) $1,\cos x,\cos 2x,\cos 3x$；(3) $1,\sin x,\cos x$；(4) $\sin x,\cos x,\sin^2 x,\cos^2 x$；(5) $1,\mathrm{e}^x,\mathrm{e}^{2x},\mathrm{e}^{3x},\cdots,\mathrm{e}^{nx}$；(6) $x^2,x|x|$。</li>
+          <li>求第 1 題的 (2) 小題中線性空間的一個基和維數。<br><span class="en-inline">Find a basis and the dimension of the space in Exercise 1(2).</span></li>
+          <li>把復數域 $\boldsymbol{C}$ 看成實數域 $\boldsymbol{R}$ 上的線性空間，求它的一個基和維數，以及每個復數 $z=a+bi$ 在這個基下的坐標。<br><span class="en-inline">View $\boldsymbol{C}$ as a real linear space; find a basis, the dimension, and coordinates of $z=a+bi$.</span></li>
+          <li>把數域 $K$ 看成自身上的線性空間，求它的一個基和維數。<br><span class="en-inline">View $K$ as a linear space over itself; find a basis and the dimension.</span></li>
+          <li>說明數域 $K$ 上所有 $n$ 級對稱矩陣組成的集合 $V_1$，對於矩陣的加法與數量乘法，形成 $K$ 上一個線性空間，求 $V_1$ 的一個基和維數。<br><span class="en-inline">Show the symmetric $n\times n$ matrices form a linear space; find a basis and the dimension.</span></li>
+          <li>說明數域 $K$ 上所有 $n$ 級<strong>斜對稱矩陣</strong>組成的集合 $V_2$，對於矩陣的加法與數量乘法，形成 $K$ 上一個線性空間，求 $V_2$ 的一個基和維數。<br><span class="en-inline">Same for skew-symmetric matrices; find a basis and the dimension.</span></li>
+          <li>說明數域 $K$ 上所有 $n$ 級上三角矩陣組成的集合 $W$，對於矩陣的加法與數量乘法，形成 $K$ 上一個線性空間，求 $W$ 的一個基和維數。<br><span class="en-inline">Same for upper triangular matrices; find a basis and the dimension.</span></li>
+          <li>在 $K^3$ 中，設 $\alpha_1=(1,0,-1)'$，$\alpha_2=(2,1,1)'$，$\alpha_3=(1,1,1)'$；$\beta_1=(0,1,1)'$，$\beta_2=(-1,1,0)'$，$\beta_3=(1,2,1)'$。求基 $\alpha_1,\alpha_2,\alpha_3$ 到基 $\beta_1,\beta_2,\beta_3$ 的過渡矩陣，並且求向量 $\alpha=(2,5,3)'$ 分別在這兩個基下的坐標 $X,Y$。<br><span class="en-inline">Find the transition matrix from basis $\{\alpha_i\}$ to $\{\beta_j\}$, and the coordinates of $\alpha$ in both bases.</span></li>
+          <li>*證明：在數域 $K$ 上的 $n$ 維線性空間 $V$ 中，如果每一個向量都可由 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 線性表出，則 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 是 $V$ 的一個基。<br><span class="en-inline">Prove: if every vector is expressible by $n$ vectors, they form a basis.</span></li>
+        </ol>
+      </div>
+
+      <div class="pager">
+        <a href="ch7.html"><span class="dir">上一章 previous</span>章導讀 Chapter opening</a>
+        <a href="ch7-s2.html"><span class="dir">下一頁 next</span>§2 子空間的交與和·直和</a>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="site-footer">簡明線性代數 學習網站 · Linear Algebra learning site</footer>
+</body>
+</html>
